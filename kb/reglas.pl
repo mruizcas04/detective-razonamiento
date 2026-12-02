@@ -81,8 +81,9 @@ posible(take(P, Arma, Sala), T) :-
     holdsAt(at(P, Sala), T),
     holdsAt(arma_en(Arma, Sala), T).
 
-% Solo dejas un arma que llevas, en la sala donde estás
+% Solo dejas un arma que llevas, en la sala donde estás, y si estás vivo
 posible(drop(P, Arma, Sala), T) :-
+    holdsAt(alive(P), T),
     holdsAt(at(P, Sala), T),
     holdsAt(has(P, Arma), T).
 

@@ -1,0 +1,132 @@
+# Resolutor v2 (CLP(FD))
+
+Fichero: `kb/resolutor_v2.pl`. Se ejecuta con `swipl resolver_v2.pl` y `?- resolver_v2.`
+
+## Idea
+
+El **v1** razona con pares de observaciones: si dos afirmaciones sobre la misma persona están
+más lejos en el mapa que los intervalos que hay entre ellas, una es falsa. Nunca construye
+una historia.
+
+El **v2** busca una **noche completa** que cumpla todas las reglas a la vez. Cada dato
+desconocido es una variable de CLP(FD) y cada regla de `reglas.pl` es una restricción.
+
+- Un sospechoso **pudo hacerlo** si existe al menos una noche completa en la que mata a la víctima.
+- Queda **descartado** si no existe ninguna.
+
+La abducción es la misma que en el v1: se prueba con 0, 1 y 2 mentirosos, y nos quedamos con
+el menor número que deja algún culpable posible. Los testimonios de los mentirosos no se usan.
+
+## Variables (instantes 0..8)
+
+| Variable | Dominio | Significado |
+|---|---|---|
+| `Pos[P,T]` | 1..6 | sala de la persona P en T (también la víctima) |
+| `Sala[A,T]` | 1..6 | sala donde está físicamente el arma A |
+| `Portador[A,T]` | 0..5 | quién la lleva (0 = nadie, está en el suelo) |
+| `Culpable` | sospechosos | quién mata |
+
+Los eventos no son variables: se deducen comparando T con T+1. Si la sala de una persona
+cambia, hay un `move`. Si el portador pasa de 0 a i, hay un `take`. Si pasa de i a 0, hay un `drop`.
+
+## Restricciones y regla del Event Calculus de la que salen
+
+| Restricción en CLP(FD) | Regla |
+|---|---|
+| `tuples_in` con los pares (sala, sala) permitidos: misma sala o conectada | `posible(move)` |
+| `element/3`: si `Portador = i`, `Sala[A] = Pos[i]` | llevar un arma |
+| Tabla de transiciones del arma `(P0, P1, S0, S1)`: en el suelo no se mueve; coger y dejar no la mueven; si la llevas se mueve contigo; no pasa de mano en mano | `take`, `drop`, inercia de `arma_en` |
+| Coger exige estar en la sala del arma | `posible(take)` |
+| Suma de booleanos `mueve + coge + deja + mata ≤ 1` por persona e intervalo | una acción por intervalo |
+| La víctima no hace nada desde la hora del crimen | `alive` |
+| Culpable y víctima en la sala del cuerpo a la hora del crimen; el culpable lleva el arma | `posible(kill)` y pistas |
+| `initially/1` fija los valores en T = 0 | estado inicial |
+| Testigo que no miente: la persona y el testigo están en esa sala | testimonios |
+
+## Búsqueda: el orden de las variables
+
+La propagación no basta para saber si existe una noche: hay que asignar valor a todas las
+variables (`labeling`) hasta encontrar una. El orden de asignación lo decide todo:
+
+| Estrategia | Resultado (caso 1) |
+|---|---|
+| `labeling([ff], ...)`: primero la variable con menos valores | encontrar la noche de Ana: **más de 10 s** |
+| Cronológica: todo el instante 0, luego el 1... | 0,03 s, pero algunas comprobaciones del tablero sobre armas tardan minutos |
+| **Primero las armas implicadas, luego las personas implicadas, luego el resto** (la que usamos) | todas las comprobaciones en menos de 0,2 s (caso 1) |
+
+Por qué funciona la última: las personas solo se influyen entre sí a través de las armas. Al
+decidir quién lleva un arma, la sala de esa persona queda fijada, y si no puede estar allí se
+detecta enseguida. Con las armas fijadas, cada persona es una cadena de restricciones entre
+instantes seguidos y se resuelve casi sin volver atrás.
+
+También ayudó **reforzar la propagación de las armas**. Al principio había implicaciones
+sueltas, `(Portador #= i) #==> (Sala #= Pos_i)`. Al pasar a `element/3` y a una tabla de
+transiciones (`tuples_in`), el tablero del caso 2 pasó de 51 s a 9 s, con el mismo resultado.
+
+## Por qué se descarta a alguien (núcleo de hechos)
+
+Para un sospechoso descartado, `motivo_v2/3` busca un **conjunto mínimo de hechos del caso**
+que, junto con las reglas y las pistas, lo hace imposible. Se prueba a quitar cada hecho: si
+sin él sigue sin haber noche, sobra. Lo que queda es irreducible: si se quita cualquiera de
+esos hechos, ya hay una noche posible. Esta técnica se suele llamar "subconjunto
+insatisfacible mínimo" (MUS) por eliminación.
+
+A diferencia del v1, no solo detecta motivos de distancia. También detecta motivos como
+"el arma estaba en otra sala y no pudo cogerla a tiempo", o que alguien la tenía.
+
+## Reconstrucción de la noche (tablero)
+
+`tablero_v2/3` da, para cada persona y arma en cada instante, todo lo que es posible en
+**alguna** noche compatible con el caso:
+
+1. La propagación ya elimina casi todo lo imposible. Lo que queda son los candidatos.
+2. Cada noche encontrada demuestra muchos candidatos a la vez.
+3. Para cada candidato aún sin demostrar se busca una noche que lo cumpla.
+
+Si queda una sola opción, es un hecho seguro. Por ejemplo, en el caso 1 Luis tuvo que estar
+en el invernadero a las 22:15. Si quedan varias, el caso no permite saber cuál fue.
+
+`noche_v2/3` devuelve una de esas noches como `happens/2`. Prefiere las noches "tranquilas":
+primero asigna a 0 las acciones, así que nadie hace nada que no sea necesario. En el caso 1
+coincide evento por evento con `solucion_01.pl`.
+
+## Pruebas
+
+`swipl -g pruebas -t halt pruebas.pl` ejecuta, para cada caso:
+
+1. `comprobar` con la solución, sin ningún ERROR.
+2. El v1 encuentra el culpable de la solución.
+3. El v2 encuentra el culpable de la solución.
+4. **Prueba cruzada:** la noche que reconstruye el v2 se pasa a `verificacion.pl` y no puede
+   dar ningún ERROR. Así se comprueba que el modelo de CLP(FD) y las reglas del Event
+   Calculus dicen lo mismo.
+
+## Comparación con el v1 (para el informe)
+
+| | v1 | v2 |
+|---|---|---|
+| Qué construye | nada, compara pares de observaciones | noches completas |
+| Disponibilidad del arma (otra persona la coge antes) | no la tiene en cuenta | sí |
+| Una acción por intervalo (coger y moverse a la vez) | parcial | sí |
+| La víctima tiene que estar en la sala del crimen | no | sí |
+| Motivo de descarte | distancia | conjunto mínimo de hechos |
+| Tiempo, veredicto, caso 1 / caso 2 | ~0 s / ~0 s | 0,2 s / 0,7 s |
+| Tiempo, salida completa con tablero | — | ~11 s / ~23 s |
+
+En los dos casos actuales los dos resolutores dan el mismo culpable. Los casos en los que
+el v2 descarta a alguien que el v1 no descarta servirán para la evaluación.
+
+## Limitaciones conocidas
+
+- El tablero es lo más lento, sobre todo para armas que ningún hecho del caso menciona. El
+  generador solo necesita `solucion_unica_v2/2`, que tarda menos de un segundo.
+- El núcleo de hechos es *un* motivo mínimo, no el único. Si dos testimonios dicen lo mismo,
+  aparece solo uno de ellos.
+- Si la víctima lleva un arma cuando la matan, el arma se queda con ella (los muertos no
+  pueden dejar armas; en `reglas.pl` se añadió `alive` a `posible(drop)`).
+
+## Nota técnica: lambdas de `library(yall)`
+
+En `[X]>>memberchk(X, Lista)`, `Lista` se copia como una variable nueva salvo que se declare
+con `\` o `/`. Por eso `memberchk` siempre tenía éxito. Este fallo hizo que una versión
+intermedia tardara minutos. En el código no usamos lambdas.

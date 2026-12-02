@@ -22,11 +22,14 @@ Un único sistema inteligente con dos tareas sobre la misma base de conocimiento
 kb/escenario_mansion.pl   Escenario: salas, mapa, personajes, armas, tiempo
 kb/reglas.pl              Reglas generales del mundo (Event Calculus): efectos y precondiciones
 kb/resolutor.pl           Resolutor v1 (distancias entre pares de observaciones + abducción de mentirosos)
+kb/resolutor_v2.pl        Resolutor v2 (CLP(FD)): reconstruye la noche completa (ver docs/resolutor_v2.md)
 kb/verificacion.pl        Comprueba que una solución respeta las reglas y cuadra con su caso
 cases/caso_XX.pl          Lo que ve el resolutor: initially/1, testimonio/3, pista/1
 cases/solucion_XX.pl      La verdad: happens/2, culpable/1, mentiroso/1
 comprobar.pl              Carga escenario + reglas + verificación + caso + solución
 resolver.pl               Carga escenario + reglas + resolutor + caso (sin solución)
+resolver_v2.pl            Igual, con el resolutor v2
+pruebas.pl                Pruebas obligatorias de todos los casos
 docs/                     Especificación y documentación del diseño
 ```
 
@@ -50,7 +53,13 @@ docs/                     Especificación y documentación del diseño
 ```bash
 swipl comprobar.pl      # luego: ?- comprobar.
 swipl resolver.pl       # luego: ?- resolver.
+swipl resolver_v2.pl    # luego: ?- resolver_v2.
+swipl -g pruebas -t halt pruebas.pl   # todas las pruebas de todos los casos
 ```
+
+API del v2 (para Python y el generador): `solucion_unica_v2(C, Ms)` (mismo contrato que el v1),
+`explicaciones_v2(Expls)`, `motivo_v2(Ms, P, Hechos)`, `tablero_v2(Ms, C, Tablero)`,
+`noche_v2(Ms, C, Eventos)`. Devuelven términos; el texto solo lo genera `resolver_v2/0`.
 
 Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
 
@@ -58,16 +67,17 @@ Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
 
 Para cada caso `XX`:
 1. `comprobar` no da ningún `ERROR` con `caso_XX` + `solucion_XX`.
-2. El resolutor, cargando solo `caso_XX`, llega al mismo culpable que `solucion_XX`
-   (`solucion_unica(C, Ms)` con `C` = `culpable/1`).
+2. Los resolutores v1 y v2, cargando solo `caso_XX`, llegan al mismo culpable que `solucion_XX`
+   (`solucion_unica(C, Ms)` y `solucion_unica_v2(C, Ms)` con `C` = `culpable/1`).
+3. La noche que reconstruye el v2 (`noche_v2/3`) pasa `comprobar` sin ningún `ERROR`.
 
-Cualquier cambio en `kb/` debe mantener todos los casos en verde.
+Todo esto lo hace `pruebas.pl`. Cualquier cambio en `kb/` debe mantener todos los casos en verde.
 
 ## Hoja de ruta
 
-1. **Resolutor v2 con CLP(FD)** (`kb/resolutor_v2.pl`): reconstruye la noche completa
-   (sala de cada persona y posición de cada arma en cada instante) con restricciones.
-   Mantener el v1 para compararlos en el informe.
+1. ~~**Resolutor v2 con CLP(FD)**~~ (hecho, `kb/resolutor_v2.pl`, diseño en `docs/resolutor_v2.md`):
+   reconstruye la noche completa (sala de cada persona y posición de cada arma en cada instante)
+   con restricciones. Se mantiene el v1 para compararlos en el informe.
 2. **Testimonios más variados:** negativos ("no vi a nadie"), avistamientos de armas,
    hora del crimen como intervalo. Decidir la lista cerrada antes de implementar.
 3. **Generador** en Python (`generator/`) a partir de una especificación parcial de caso.
