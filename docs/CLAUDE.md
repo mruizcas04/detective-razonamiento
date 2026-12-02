@@ -1,0 +1,83 @@
+# Detective: generación y resolución de misterios tipo Cluedo
+
+Proyecto en pareja de la asignatura **Modelos de Razonamiento** (Máster en IA, UPM).
+Tipo 2.3: aplicación en forma de sistema inteligente.
+
+Título: *Sistema inteligente para la generación y resolución de misterios tipo Cluedo mediante Event Calculus*.
+
+## Qué hace el sistema
+
+Un único sistema inteligente con dos tareas sobre la misma base de conocimiento:
+
+- **Resolutor (análisis):** recibe un caso (estado inicial, testimonios, pistas) y deduce
+  quién miente y quién es el culpable, explicando por qué descarta a cada sospechoso.
+  Razonamiento temporal y abductivo con Event Calculus.
+- **Generador (síntesis):** recibe una especificación de caso (ver `docs/especificacion_caso.md`),
+  inventa una historia real, genera testimonios (con mentiras) y usa el resolutor para
+  comprobar que el caso tiene un único culpable.
+
+## Estructura
+
+```
+kb/escenario_mansion.pl   Escenario: salas, mapa, personajes, armas, tiempo
+kb/reglas.pl              Reglas generales del mundo (Event Calculus): efectos y precondiciones
+kb/resolutor.pl           Resolutor v1 (distancias entre pares de observaciones + abducción de mentirosos)
+kb/verificacion.pl        Comprueba que una solución respeta las reglas y cuadra con su caso
+cases/caso_XX.pl          Lo que ve el resolutor: initially/1, testimonio/3, pista/1
+cases/solucion_XX.pl      La verdad: happens/2, culpable/1, mentiroso/1
+comprobar.pl              Carga escenario + reglas + verificación + caso + solución
+resolver.pl               Carga escenario + reglas + resolutor + caso (sin solución)
+docs/                     Especificación y documentación del diseño
+```
+
+## Convenciones (no romperlas sin hablarlo)
+
+- **Tiempo discreto:** instantes enteros de 0 (21:00) a 8 (23:00), cada uno 15 minutos.
+  `hora(T, H)` convierte a texto.
+- **Un evento en el instante T tiene efecto a partir de T+1.**
+- **Como mucho una acción por persona y por intervalo;** moverse solo a salas conectadas.
+- **Eventos:** `move(P, De, A)`, `take(P, Arma, Sala)`, `drop(P, Arma, Sala)`, `kill(P, V, Arma, Sala)`.
+- **Fluentes:** `at(P, Sala)`, `has(P, Arma)`, `arma_en(Arma, Sala)`, `alive(P)`.
+- **Testimonios:** `testimonio(Testigo, at(Persona, Sala), T)`. Si el testigo habla de otra
+  persona, afirma también que él estaba en esa sala.
+- **Pistas fiables:** `pista(cuerpo(V, Sala, T))`, `pista(hora_crimen(T))`, `pista(arma_homicida(A))`.
+- **El resolutor nunca carga `solucion_XX.pl`.**
+- Ficheros Prolog con `:- encoding(utf8).`; nombres de predicados y comentarios en español.
+- Los mensajes que se imprimen van **sin tildes** (la consola de Windows las muestra mal).
+
+## Cómo ejecutar
+
+```bash
+swipl comprobar.pl      # luego: ?- comprobar.
+swipl resolver.pl       # luego: ?- resolver.
+```
+
+Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
+
+## Pruebas obligatorias
+
+Para cada caso `XX`:
+1. `comprobar` no da ningún `ERROR` con `caso_XX` + `solucion_XX`.
+2. El resolutor, cargando solo `caso_XX`, llega al mismo culpable que `solucion_XX`
+   (`solucion_unica(C, Ms)` con `C` = `culpable/1`).
+
+Cualquier cambio en `kb/` debe mantener todos los casos en verde.
+
+## Hoja de ruta
+
+1. **Resolutor v2 con CLP(FD)** (`kb/resolutor_v2.pl`): reconstruye la noche completa
+   (sala de cada persona y posición de cada arma en cada instante) con restricciones.
+   Mantener el v1 para compararlos en el informe.
+2. **Testimonios más variados:** negativos ("no vi a nadie"), avistamientos de armas,
+   hora del crimen como intervalo. Decidir la lista cerrada antes de implementar.
+3. **Generador** en Python (`generator/`) a partir de una especificación parcial de caso.
+4. **Traducción de lenguaje natural a especificación** con un LLM gratuito, con validador.
+5. **Evaluación:** casos generados por dificultad; resolutor frente a LLMs; precisión de la traducción.
+6. **Interfaz** en Streamlit.
+
+## Cómo trabajar con nosotras
+
+- Somos estudiantes y tenemos que **entender y defender todo el código** en la presentación:
+  explica los cambios importantes de razonamiento, no solo los hagas.
+- Cambios pequeños y probados; ejecuta las pruebas después de cada cambio en `kb/`.
+- Si un cambio afecta a las convenciones de arriba, avisa antes de hacerlo.
