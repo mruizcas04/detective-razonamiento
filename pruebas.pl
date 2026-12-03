@@ -9,7 +9,8 @@
 %
 %  Para cada cases/caso_XX.pl con su cases/solucion_XX.pl:
 %   1. comprobar: la solución respeta las reglas y cuadra con el caso.
-%   2. El resolutor v1 llega al culpable de la solución.
+%   2. El resolutor v1 llega al culpable de la solución (solo en los
+%      casos que entiende; en el resto su respuesta es informativa).
 %   3. El resolutor v2 llega al culpable de la solución.
 %   4. Prueba cruzada: la noche que reconstruye el v2 pasa comprobar
 %      (el modelo CLP(FD) y las reglas del Event Calculus coinciden).
@@ -26,7 +27,8 @@ pruebas :-
     maplist(probar_caso, Casos, Resultados),
     append(Resultados, Todos),
     include(==(fallo), Todos, Fallos),
-    length(Todos, N), length(Fallos, NF),
+    exclude(==(info), Todos, Contadas),
+    length(Contadas, N), length(Fallos, NF),
     format("~n=== Resumen: ~w pruebas, ~w fallos ===~n", [N, NF]),
     NF =:= 0.
 
@@ -44,7 +46,14 @@ probar_caso(FCaso, [R1, R2, R3, R4]) :-
     unload_file(FSol),
     % --- 2 y 3. Los dos resolutores
     medir(solucion_unica(C1, _), T1),
-    prueba_culpable('resolutor v1', T1, C1, Real, R2),
+    (   caso_para_v1
+    ->  prueba_culpable('resolutor v1', T1, C1, Real, R2)
+    ;   % El v1 no entiende este caso: su respuesta solo es informativa
+        ( var(C1) -> Txt1 = 'sin solucion unica' ; Txt1 = C1 ),
+        format("  info   resolutor v1: ~w (no cuenta: el caso usa testimonios o pistas que el v1 no entiende)~n",
+               [Txt1]),
+        R2 = info
+    ),
     medir(solucion_unica_v2(C2, Ms2), T2),
     prueba_culpable('resolutor v2', T2, C2, Real, R3),
     % --- 4. Prueba cruzada
@@ -61,6 +70,11 @@ probar_caso(FCaso, [R1, R2, R3, R4]) :-
     ;   prueba('noche del v2 pasa comprobar', fail, R4)
     ),
     unload_file(FCaso).
+
+% El v1 solo entiende testimonios at/2 y una hora del crimen exacta
+caso_para_v1 :-
+    forall(testimonio(_, F, _), F = at(_, _)),
+    pista(hora_crimen(_)).
 
 % Ejecuta comprobar sin mostrarlo y cuenta las líneas con ERROR
 errores_comprobar(N) :-

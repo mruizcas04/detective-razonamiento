@@ -43,6 +43,29 @@ cambia, hay un `move`. Si el portador pasa de 0 a i, hay un `take`. Si pasa de i
 | `initially/1` fija los valores en T = 0 | estado inicial |
 | Testigo que no miente: la persona y el testigo están en esa sala | testimonios |
 
+### Tipos de testimonio
+
+Cada testimonio de un testigo que no miente es una restricción:
+
+| Afirmación | Restricción |
+|---|---|
+| `at(P, S)` | `Pos[P,T] = S` y `Pos[W,T] = S` |
+| `no(at(P, S))` | `Pos[P,T] ≠ S` y `Pos[W,T] = S` |
+| `solo(S)` | `Pos[W,T] = S` y `Pos[Q,T] ≠ S` para todos los demás (víctima incluida) |
+| `arma_en(A, S)` | `Portador[A,T] = 0`, `Sala[A,T] = S` y `Pos[W,T] = S` |
+| `no(arma_en(A, S))` | `Portador[A,T] ≠ 0 ∨ Sala[A,T] ≠ S` y `Pos[W,T] = S` |
+| `has(P, A)` | `Portador[A,T] = P` y `Pos[W,T] = Pos[P,T]` |
+
+Si el testigo habla de sí mismo, solo se impone la primera parte. En `verificacion.pl` se
+comprueba lo mismo con `holdsAt/2`.
+
+### Hora del crimen como intervalo
+
+La hora del crimen no es una variable de CLP(FD): se crea un modelo para cada instante del
+intervalo del forense, igual que se prueba con cada sospechoso. Así el resto del modelo no
+cambia. Además, el tablero dice a qué horas pudo ser el crimen. En el caso 4, si quien miente
+es Ana, el crimen tuvo que ser a las 22:30.
+
 ## Búsqueda: el orden de las variables
 
 La propagación no basta para saber si existe una noche: hay que asignar valor a todas las
@@ -86,6 +109,11 @@ A diferencia del v1, no solo detecta motivos de distancia. También detecta moti
 Si queda una sola opción, es un hecho seguro. Por ejemplo, en el caso 1 Luis tuvo que estar
 en el invernadero a las 22:15. Si quedan varias, el caso no permite saber cuál fue.
 
+Para las armas, el tablero solo incluye las que menciona el caso: el arma homicida y las que
+aparecen en testimonios. De las demás solo se sabe dónde empezaron, y casi cualquiera pudo
+moverlas. Demostrar cada imposibilidad sobre ellas era lo más lento del tablero (hasta 2 s
+por casilla) y no aportaba información.
+
 `noche_v2/3` devuelve una de esas noches como `happens/2`. Prefiere las noches "tranquilas":
 primero asigna a 0 las acciones, así que nadie hace nada que no sea necesario. En el caso 1
 coincide evento por evento con `solucion_01.pl`.
@@ -110,16 +138,28 @@ coincide evento por evento con `solucion_01.pl`.
 | Una acción por intervalo (coger y moverse a la vez) | parcial | sí |
 | La víctima tiene que estar en la sala del crimen | no | sí |
 | Motivo de descarte | distancia | conjunto mínimo de hechos |
-| Tiempo, veredicto, caso 1 / caso 2 | ~0 s / ~0 s | 0,2 s / 0,7 s |
-| Tiempo, salida completa con tablero | — | ~11 s / ~23 s |
+| Tipos de testimonio | solo `at` | los seis de la lista cerrada |
+| Hora del crimen como intervalo | no | sí, y deduce a qué hora pudo ser |
 
-En los dos casos actuales los dos resolutores dan el mismo culpable. Los casos en los que
-el v2 descarta a alguien que el v1 no descarta servirán para la evaluación.
+Resultados y tiempos (segundos; "salida completa" incluye motivos, tablero y noche):
+
+| Caso | v1 | v2 | v2 veredicto | v2 salida completa |
+|---|---|---|---|---|
+| 1 (sin mentiras) | ana | ana | 0,2 | ~7 |
+| 2 (una mentira) | marta | marta | 0,7 | ~11 |
+| 3 (testimonios nuevos) | sin solución única | luis | 0,2 | ~7 |
+| 4 (mentira + intervalo) | sin solución única | pablo | 2,4 | ~44 |
+
+En los casos 3 y 4, el v1 ignora los testimonios que no son `at` (y en el 4 no entiende la hora
+como intervalo), así que no llega a un culpable único. En el caso 4, el v2 no puede saber si
+miente Ana o Pablo, pero en las dos hipótesis el culpable es Pablo.
 
 ## Limitaciones conocidas
 
-- El tablero es lo más lento, sobre todo para armas que ningún hecho del caso menciona. El
-  generador solo necesita `solucion_unica_v2/2`, que tarda menos de un segundo.
+- La salida completa es lenta cuando hay varias hipótesis de mentirosos y la hora es un
+  intervalo (caso 4: ~44 s). Casi todo el tiempo se va en los motivos de descarte y los
+  tableros. El generador solo necesita `solucion_unica_v2/2` (2,4 s en el caso 4). En la
+  interfaz conviene calcular el tablero solo cuando se pida.
 - El núcleo de hechos es *un* motivo mínimo, no el único. Si dos testimonios dicen lo mismo,
   aparece solo uno de ellos.
 - Si la víctima lleva un arma cuando la matan, el arma se queda con ella (los muertos no

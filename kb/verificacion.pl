@@ -51,11 +51,41 @@ comprobar_testimonio(W, F, T) :-
     ),
     format("  ~w dice ~w a las ~w: ~w~w~n", [W, F, H, Verdad, Aviso]).
 
-% Un testimonio "vi a P en S" es cierto si P estaba en S y el testigo
-% también (o si el testigo habla de sí mismo).
+% Cuándo es cierto cada tipo de testimonio (lista cerrada; ver CLAUDE.md).
+% Si el testigo habla de otra persona o de un arma, afirma también que
+% él estaba allí (en has/2: que estaba con esa persona).
+
+% "Vi a P en S"
 testimonio_cierto(W, at(P, S), T) :-
     holdsAt(at(P, S), T),
-    ( W == P -> true ; holdsAt(at(W, S), T) ).
+    testigo_presente(W, P, S, T).
+% "Estaba en S y P no estaba" (o, si P es el testigo, "yo no estaba en S")
+testimonio_cierto(W, no(at(P, S)), T) :-
+    \+ holdsAt(at(P, S), T),
+    testigo_presente(W, P, S, T).
+% "Estaba en S y no había nadie más" (tampoco un cuerpo)
+testimonio_cierto(W, solo(S), T) :-
+    holdsAt(at(W, S), T),
+    \+ ( persona(Q), Q \== W, holdsAt(at(Q, S), T) ).
+% "Estaba en S y el arma A estaba allí" (en el suelo, no la llevaba nadie)
+testimonio_cierto(W, arma_en(A, S), T) :-
+    holdsAt(arma_en(A, S), T),
+    holdsAt(at(W, S), T).
+% "Estaba en S y el arma A no estaba allí"
+testimonio_cierto(W, no(arma_en(A, S)), T) :-
+    \+ holdsAt(arma_en(A, S), T),
+    holdsAt(at(W, S), T).
+% "Estaba con P y P llevaba el arma A" (o "yo llevaba A")
+testimonio_cierto(W, has(P, A), T) :-
+    holdsAt(has(P, A), T),
+    (   W == P
+    ->  true
+    ;   holdsAt(at(P, S), T),
+        holdsAt(at(W, S), T)
+    ).
+
+testigo_presente(W, P, _, _) :- W == P, !.
+testigo_presente(W, _, S, T) :- holdsAt(at(W, S), T).
 
 % ---------- 3. Pistas ----------
 comprobar_pistas :-
@@ -71,6 +101,13 @@ comprobar_pista(hora_crimen(T)) :- !,
     (   happens(kill(_, _, _, _), T)
     ->  format("  ok    el crimen ocurre a las ~w~n", [H])
     ;   format("  ERROR no hay crimen a las ~w~n", [H])
+    ).
+comprobar_pista(hora_crimen(T1, T2)) :- !,
+    hora(T1, H1), hora(T2, H2),
+    (   happens(kill(_, _, _, _), T), T1 =< T, T =< T2
+    ->  hora(T, H),
+        format("  ok    el crimen ocurre a las ~w (entre ~w y ~w)~n", [H, H1, H2])
+    ;   format("  ERROR no hay crimen entre ~w y ~w~n", [H1, H2])
     ).
 comprobar_pista(arma_homicida(A)) :- !,
     (   happens(kill(_, _, A, _), _)

@@ -41,9 +41,21 @@ docs/                     Especificación y documentación del diseño
 - **Como mucho una acción por persona y por intervalo;** moverse solo a salas conectadas.
 - **Eventos:** `move(P, De, A)`, `take(P, Arma, Sala)`, `drop(P, Arma, Sala)`, `kill(P, V, Arma, Sala)`.
 - **Fluentes:** `at(P, Sala)`, `has(P, Arma)`, `arma_en(Arma, Sala)`, `alive(P)`.
-- **Testimonios:** `testimonio(Testigo, at(Persona, Sala), T)`. Si el testigo habla de otra
-  persona, afirma también que él estaba en esa sala.
-- **Pistas fiables:** `pista(cuerpo(V, Sala, T))`, `pista(hora_crimen(T))`, `pista(arma_homicida(A))`.
+- **Testimonios:** `testimonio(Testigo, Afirmacion, T)`. Lista cerrada de afirmaciones:
+
+  | Afirmación | Significa | El testigo afirma también |
+  |---|---|---|
+  | `at(P, S)` | P estaba en S | que él estaba en S |
+  | `no(at(P, S))` | P no estaba en S | que él estaba en S |
+  | `solo(S)` | no había nadie más en S (ni un cuerpo) | que él estaba en S |
+  | `arma_en(A, S)` | el arma A estaba en el suelo de S | que él estaba en S |
+  | `no(arma_en(A, S))` | el arma A no estaba en el suelo de S | que él estaba en S |
+  | `has(P, A)` | P llevaba el arma A | que estaba con P |
+
+  Si el testigo habla de sí mismo (P = Testigo), no afirma nada más.
+  El resolutor v1 solo entiende `at/2`.
+- **Pistas fiables:** `pista(cuerpo(V, Sala, T))`, `pista(arma_homicida(A))` y la hora del crimen,
+  exacta `pista(hora_crimen(T))` o como intervalo `pista(hora_crimen(T1, T2))` (el v1 solo entiende la exacta).
 - **El resolutor nunca carga `solucion_XX.pl`.**
 - Ficheros Prolog con `:- encoding(utf8).`; nombres de predicados y comentarios en español.
 - Los mensajes que se imprimen van **sin tildes** (la consola de Windows las muestra mal).
@@ -58,8 +70,9 @@ swipl -g pruebas -t halt pruebas.pl   # todas las pruebas de todos los casos
 ```
 
 API del v2 (para Python y el generador): `solucion_unica_v2(C, Ms)` (mismo contrato que el v1),
-`explicaciones_v2(Expls)`, `motivo_v2(Ms, P, Hechos)`, `tablero_v2(Ms, C, Tablero)`,
-`noche_v2(Ms, C, Eventos)`. Devuelven términos; el texto solo lo genera `resolver_v2/0`.
+`explicaciones_v2(Expls)`, `motivo_v2(Ms, P, Hechos)`,
+`tablero_v2(Ms, C, tablero(FilasPersonas, FilasArmas, HorasCrimen))`, `noche_v2(Ms, C, Eventos)`.
+Devuelven términos; el texto solo lo genera `resolver_v2/0`.
 
 Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
 
@@ -68,7 +81,9 @@ Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
 Para cada caso `XX`:
 1. `comprobar` no da ningún `ERROR` con `caso_XX` + `solucion_XX`.
 2. Los resolutores v1 y v2, cargando solo `caso_XX`, llegan al mismo culpable que `solucion_XX`
-   (`solucion_unica(C, Ms)` y `solucion_unica_v2(C, Ms)` con `C` = `culpable/1`).
+   (`solucion_unica(C, Ms)` y `solucion_unica_v2(C, Ms)` con `C` = `culpable/1`). El v1 solo
+   cuenta en los casos que entiende (testimonios `at/2` y hora exacta); en el resto su
+   respuesta se muestra como información para la comparación.
 3. La noche que reconstruye el v2 (`noche_v2/3`) pasa `comprobar` sin ningún `ERROR`.
 
 Todo esto lo hace `pruebas.pl`. Cualquier cambio en `kb/` debe mantener todos los casos en verde.
@@ -78,8 +93,8 @@ Todo esto lo hace `pruebas.pl`. Cualquier cambio en `kb/` debe mantener todos lo
 1. ~~**Resolutor v2 con CLP(FD)**~~ (hecho, `kb/resolutor_v2.pl`, diseño en `docs/resolutor_v2.md`):
    reconstruye la noche completa (sala de cada persona y posición de cada arma en cada instante)
    con restricciones. Se mantiene el v1 para compararlos en el informe.
-2. **Testimonios más variados:** negativos ("no vi a nadie"), avistamientos de armas,
-   hora del crimen como intervalo. Decidir la lista cerrada antes de implementar.
+2. ~~**Testimonios más variados**~~ (hecho): lista cerrada en Convenciones, hora del crimen
+   como intervalo; casos 3 y 4 de prueba.
 3. **Generador** en Python (`generator/`) a partir de una especificación parcial de caso.
 4. **Traducción de lenguaje natural a especificación** con un LLM gratuito, con validador.
 5. **Evaluación:** casos generados por dificultad; resolutor frente a LLMs; precisión de la traducción.

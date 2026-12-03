@@ -64,11 +64,23 @@ adyacencias(Ady) :-
               ( A == B ; conectada(A, B) ) ),
             Ady).
 
-% crimen_v2(-Sala, -Instante, -Arma, -Victima, -InstanteCuerpo)
-crimen_v2(Sala, Tc, Arma, V, Tb) :-
+% crimen_v2(-Sala, -Arma, -Victima, -InstanteCuerpo)
+crimen_v2(Sala, Arma, V, Tb) :-
     pista(cuerpo(V, Sala, Tb)),
-    pista(hora_crimen(Tc)),
-    pista(arma_homicida(Arma)).
+    pista(arma_homicida(Arma)),
+    horas_crimen([_|_]).
+
+% horas_crimen(-Ts): instantes en los que pudo ocurrir el crimen según
+% el forense: una hora exacta, hora_crimen(T), o un intervalo,
+% hora_crimen(T1, T2). Solo cuentan los anteriores a la aparición del
+% cuerpo y al último instante (el crimen tiene que tener efecto).
+horas_crimen(Ts) :-
+    pista(cuerpo(_, _, Tb)),
+    ultimo_instante(TMax),
+    (   pista(hora_crimen(T1, T2)) -> true
+    ;   pista(hora_crimen(T1)) -> T2 = T1
+    ),
+    findall(T, ( between(T1, T2, T), T < Tb, T < TMax ), Ts).
 
 % ---------------------------------------------------------------------
 %  2. Hechos del caso
@@ -91,7 +103,7 @@ hechos(Ms, Hechos) :-
 %  3. El modelo: variables y restricciones
 % ---------------------------------------------------------------------
 % Una noche es el término
-%   noche(Pos, Armas, Culpable, Acciones)
+%   noche(Pos, Armas, Culpable, Acciones, Tc)
 % donde
 %   Pos       lista Persona-Fila. Fila = [X0, X1, ..., X8]: Xt es el
 %             número de la sala donde está la persona en el instante t.
@@ -101,17 +113,19 @@ hechos(Ms, Hechos) :-
 %   Culpable  número de la persona que mata.
 %   Acciones  booleanos (0/1): si cada persona se mueve, coge, deja o
 %             mata en cada intervalo.
+%   Tc        instante del crimen. No es una variable de CLP(FD): si el
+%             forense da un intervalo, se crea un modelo para cada hora
+%             posible (ver existe_noche/3).
 %
 % Los eventos (move, take, drop, kill) no son variables: se deducen
 % comparando el instante T con T+1. Por ejemplo, si la sala de Ana
 % cambia entre T y T+1, Ana se movió en T (efecto en T+1, como en
 % el Event Calculus).
 
-crear_modelo(Hechos, noche(Pos, ArmasM, Culpable, Acciones)) :-
-    crimen_v2(SalaC, Tc, ArmaC, V, Tb),
+% crear_modelo(+Hechos, +Tc, -Noche)
+crear_modelo(Hechos, Tc, noche(Pos, ArmasM, Culpable, Acciones, Tc)) :-
+    crimen_v2(SalaC, ArmaC, V, Tb),
     ultimo_instante(TMax),
-    Tc < Tb,          % el cuerpo aparece después del crimen
-    Tc < TMax,        % el crimen tiene efecto dentro de la noche
     salas(Ss), length(Ss, NS),
     personas(Ps), length(Ps, NP),
     armas(As),
@@ -261,16 +275,74 @@ imponer_hecho(_, ArmasM, ini_arma(A, S)) :-
     num_sala(S, N),
     S0 #= N,
     P0 #= 0.
-% "W vio a P en S": P estaba en S y W también (si habla de otro)
-imponer_hecho(Pos, _, testimonio(W, at(P, S), T)) :-
+imponer_hecho(Pos, ArmasM, testimonio(W, F, T)) :-
+    afirmacion(F, W, T, Pos, ArmasM).
+
+% afirmacion(+Afirmacion, +Testigo, +T, +Pos, +Armas): lo que impone un
+% testimonio si el testigo no miente. Tipos (lista cerrada):
+%   at(P, S)            "vi a P en S"         P en S y el testigo también
+%   no(at(P, S))        "P no estaba en S"    P no en S; el testigo en S
+%   solo(S)             "estaba solo en S"    el testigo en S y nadie más
+%   arma_en(A, S)       "A estaba en S"       A en el suelo de S; testigo en S
+%   no(arma_en(A, S))   "A no estaba en S"    A no en el suelo de S; testigo en S
+%   has(P, A)           "P llevaba A"         P lleva A; el testigo con P
+% Si el testigo habla de sí mismo (P = testigo), no se añade nada más.
+afirmacion(at(P, S), W, T, Pos, _) :-
+    en_sala(Pos, P, T, S),
+    testigo_en(Pos, W, P, T, S).
+afirmacion(no(at(P, S)), W, T, Pos, _) :-
     num_sala(S, N),
     posicion(Pos, P, T, X),
-    X #= N,
+    X #\= N,
+    testigo_en(Pos, W, P, T, S).
+afirmacion(solo(S), W, T, Pos, _) :-
+    en_sala(Pos, W, T, S),
+    num_sala(S, N),
+    nadie_mas(Pos, W, T, N).
+afirmacion(arma_en(A, S), W, T, Pos, ArmasM) :-
+    en_sala(Pos, W, T, S),
+    memberchk(A-Salas-Ports, ArmasM),
+    nth0(T, Salas, Sa), nth0(T, Ports, Pa),
+    num_sala(S, N),
+    Pa #= 0, Sa #= N.
+afirmacion(no(arma_en(A, S)), W, T, Pos, ArmasM) :-
+    en_sala(Pos, W, T, S),
+    memberchk(A-Salas-Ports, ArmasM),
+    nth0(T, Salas, Sa), nth0(T, Ports, Pa),
+    num_sala(S, N),
+    Pa #\= 0 #\/ Sa #\= N.
+afirmacion(has(P, A), W, T, Pos, ArmasM) :-
+    memberchk(A-_-Ports, ArmasM),
+    nth0(T, Ports, Pa),
+    num_persona(P, I),
+    Pa #= I,
     (   W == P
     ->  true
-    ;   posicion(Pos, W, T, Y),
-        Y #= N
+    ;   posicion(Pos, P, T, X),
+        posicion(Pos, W, T, Y),
+        X #= Y
     ).
+
+% en_sala(+Pos, +P, +T, +S): P está en S en el instante T
+en_sala(Pos, P, T, S) :-
+    num_sala(S, N),
+    posicion(Pos, P, T, X),
+    X #= N.
+
+% El testigo W, si habla de otra persona P, estaba en S
+testigo_en(_, W, P, _, _) :- W == P, !.
+testigo_en(Pos, W, _, T, S) :- en_sala(Pos, W, T, S).
+
+% nadie_mas(+Pos, +W, +T, +N): nadie salvo W está en la sala N en T
+% (tampoco el cuerpo de la víctima)
+nadie_mas([], _, _, _).
+nadie_mas([Q-Fila|Resto], W, T, N) :-
+    (   Q == W
+    ->  true
+    ;   nth0(T, Fila, X),
+        X #\= N
+    ),
+    nadie_mas(Resto, W, T, N).
 
 posicion(Pos, P, T, X) :-
     memberchk(P-Fila, Pos),
@@ -278,22 +350,26 @@ posicion(Pos, P, T, X) :-
 
 % Condiciones extra que se pueden imponer al buscar una noche
 %   culpable(C)              C es quien mata
+%   hora_crimen(T)           el crimen ocurre en T (se usa al crear el modelo)
+%   horas(Ts)                el crimen ocurre en uno de los instantes Ts
 %   en(P, T, S)              P está en S en el instante T
 %   arma(A, T, sala(S))      el arma A está en el suelo de S en T
 %   arma(A, T, lleva(P))     P lleva el arma A en T
-imponer_condicion(noche(_, _, Culpable, _), culpable(C)) :-
+imponer_condicion(_, hora_crimen(_)).
+imponer_condicion(_, horas(_)).
+imponer_condicion(noche(_, _, Culpable, _, _), culpable(C)) :-
     num_persona(C, I),
     Culpable #= I.
-imponer_condicion(noche(Pos, _, _, _), en(P, T, S)) :-
+imponer_condicion(noche(Pos, _, _, _, _), en(P, T, S)) :-
     posicion(Pos, P, T, X),
     num_sala(S, N),
     X #= N.
-imponer_condicion(noche(_, ArmasM, _, _), arma(A, T, sala(S))) :-
+imponer_condicion(noche(_, ArmasM, _, _, _), arma(A, T, sala(S))) :-
     memberchk(A-Salas-Ports, ArmasM),
     nth0(T, Salas, Sa), nth0(T, Ports, Pa),
     num_sala(S, N),
     Pa #= 0, Sa #= N.
-imponer_condicion(noche(_, ArmasM, _, _), arma(A, T, lleva(P))) :-
+imponer_condicion(noche(_, ArmasM, _, _, _), arma(A, T, lleva(P))) :-
     memberchk(A-_-Ports, ArmasM),
     nth0(T, Ports, Pa),
     num_persona(P, I),
@@ -324,33 +400,45 @@ imponer_condicion(noche(_, ArmasM, _, _), arma(A, T, lleva(P))) :-
 % se asigna casi sin volver atrás.
 
 % existe_noche(+Hechos, +Condiciones, -Noche)
-% Si las condiciones no dicen quién es el culpable, se prueba con cada
-% sospechoso (para poder ordenar las variables, hay que saberlo).
+% Si las condiciones no dicen quién es el culpable o a qué hora fue el
+% crimen, se prueba con cada sospechoso y cada hora posible (para
+% ordenar las variables hay que saber quién es el culpable, y la hora
+% del crimen decide qué restricciones se crean).
 existe_noche(Hechos, Conds, M) :-
-    once(( condiciones_con_culpable(Conds, Conds1),
-           crear_modelo(Hechos, M),
+    once(( completar_condiciones(Conds, Tc, Conds1),
+           crear_modelo(Hechos, Tc, M),
            maplist(imponer_condicion(M), Conds1),
            variables(M, Conds1, Vs),
            labeling([], Vs) )).
 
-condiciones_con_culpable(Conds, Conds) :-
-    memberchk(culpable(_), Conds), !.
-condiciones_con_culpable(Conds, [culpable(C)|Conds]) :-
-    sospechoso(C).
+% completar_condiciones(+Conds, -Tc, -Conds1): fija culpable y hora
+completar_condiciones(Conds, Tc, Conds1) :-
+    (   memberchk(culpable(_), Conds)
+    ->  Conds0 = Conds
+    ;   sospechoso(C), Conds0 = [culpable(C)|Conds]
+    ),
+    (   memberchk(hora_crimen(Tc), Conds0)
+    ->  Conds1 = Conds0
+    ;   memberchk(horas(Ts), Conds0)        % solo estas horas
+    ->  member(Tc, Ts), Conds1 = [hora_crimen(Tc)|Conds0]
+    ;   horas_crimen(Ts), member(Tc, Ts), Conds1 = [hora_crimen(Tc)|Conds0]
+    ).
 
 % Como existe_noche/3, pero prefiere noches "tranquilas": primero
 % intenta que nadie haga nada (acciones a 0) y solo activa una acción
 % si hace falta. Se usa para mostrar una noche al usuario.
 noche_tranquila(Hechos, Conds, M) :-
-    crear_modelo(Hechos, M),
-    maplist(imponer_condicion(M), Conds),
-    M = noche(_, _, _, Acciones),
-    variables(M, Conds, Vs),
-    once(( labeling([], Acciones), labeling([], Vs) )).
+    once(( completar_condiciones(Conds, Tc, Conds1),
+           crear_modelo(Hechos, Tc, M),
+           maplist(imponer_condicion(M), Conds1),
+           M = noche(_, _, _, Acciones, _),
+           variables(M, Conds1, Vs),
+           labeling([], Acciones),
+           labeling([], Vs) )).
 
 % variables(+Noche, +Condiciones, -Vs): variables en el orden de arriba
-variables(noche(Pos, ArmasM, Culpable, _), Conds, Vs) :-
-    crimen_v2(_, _, ArmaC, V, _),
+variables(noche(Pos, ArmasM, Culpable, _, _), Conds, Vs) :-
+    crimen_v2(_, ArmaC, V, _),
     findall(A, member(arma(A, _, _), Conds), AsCond),
     list_to_set([ArmaC|AsCond], AsRel),
     partition(es_de(AsRel), ArmasM, ArmasRel, ArmasResto),
@@ -407,7 +495,7 @@ puede_ser_culpable(Ms, C) :-
 % explicaciones_v2(-Lista): pares Mentirosos-Culpable con el menor
 % número de mentirosos posible. Lista vacía si no hay ninguna.
 explicaciones_v2(Expls) :-
-    crimen_v2(_, _, _, _, _),
+    crimen_v2(_, _, _, _),
     testigos(Ws),
     max_mentiras(Max),
     between(0, Max, K),
@@ -458,29 +546,65 @@ nucleo([H|Hs], Necesarios, Conds, Nucleo) :-
 % ---------------------------------------------------------------------
 %  7. Reconstrucción de la noche
 % ---------------------------------------------------------------------
-% tablero_v2(+Ms, +C, -tablero(FilasPersonas, FilasArmas))
+% tablero_v2(+Ms, +C, -tablero(FilasPersonas, FilasArmas, Horas))
 %   FilasPersonas: Persona-[T-Salas, ...]  salas donde pudo estar en T
 %   FilasArmas:    Arma-[T-Estados, ...]   estados: sala(S) o lleva(P)
+%   Horas:         instantes en los que pudo ocurrir el crimen
 % Solo aparece lo que es posible en alguna noche compatible con el caso
 % (con mentirosos Ms y culpable C).
 %
+% Armas: solo las que menciona el caso (el arma homicida y las de los
+% testimonios). De las demás solo se sabe dónde empezaron, así que casi
+% cualquiera pudo moverlas; demostrar cada imposibilidad sobre ellas
+% era lo más lento del tablero y no aportaba nada.
+%
 % Cómo se calcula:
-%  1. Se crea el modelo: la propagación ya quita de los dominios casi
-%     todo lo imposible. Lo que queda son los candidatos.
+%  1. Se crea el modelo (uno por cada hora posible del crimen): la
+%     propagación ya quita de los dominios casi todo lo imposible. Lo que
+%     queda son los candidatos.
 %  2. Cada noche que se encuentra demuestra a la vez muchos candidatos
 %     (todo lo que pasa en ella es posible).
 %  3. Para cada candidato aún sin demostrar se busca una noche que lo
 %     cumpla. Si no existe, el candidato es imposible.
-tablero_v2(Ms, C, tablero(FilasP, FilasA)) :-
+tablero_v2(Ms, C, tablero(FilasP, FilasA, Horas)) :-
     hechos(Ms, Hs),
-    Conds = [culpable(C)],
-    crear_modelo(Hs, M),
-    maplist(imponer_condicion(M), Conds),
-    afirmaciones(M, Candidatos),
+    % Primero, a qué horas pudo ser el crimen: el resto de comprobaciones
+    % solo prueba esas horas (si no, cada imposibilidad se demostraría
+    % una vez por cada hora del intervalo del forense)
+    horas_crimen(Ts0),
+    findall(T, ( member(T, Ts0),
+                 existe_noche(Hs, [culpable(C), hora_crimen(T)], _) ),
+            Horas),
+    Conds = [culpable(C), horas(Horas)],
+    findall(Afs,
+            ( member(Tc, Horas),
+              crear_modelo(Hs, Tc, M),
+              maplist(imponer_condicion(M), Conds),
+              afirmaciones(M, Afs) ),
+            Listas),
+    append(Listas, Candidatos0),
+    armas_del_caso(AsCaso),
+    exclude(arma_sin_datos(AsCaso), Candidatos0, Candidatos1),
+    sort(Candidatos1, Candidatos),
     existe_noche(Hs, Conds, M0),
     afirmaciones(M0, Vistos0),
     foldl(comprobar_candidato(Hs, Conds), Candidatos, Vistos0, Posibles),
-    filas_tablero(Posibles, FilasP, FilasA).
+    filas_tablero(Posibles, AsCaso, FilasP, FilasA).
+
+% armas_del_caso(-As): el arma homicida y las que salen en testimonios
+armas_del_caso(As) :-
+    crimen_v2(_, ArmaC, _, _),
+    findall(A, ( testimonio(_, F, _), arma_de_afirmacion(F, A) ), As0),
+    armas(Todas),
+    include(mencionada([ArmaC|As0]), Todas, As).
+
+mencionada(Lista, A) :- memberchk(A, Lista).
+
+arma_de_afirmacion(arma_en(A, _), A).
+arma_de_afirmacion(no(arma_en(A, _)), A).
+arma_de_afirmacion(has(_, A), A).
+
+arma_sin_datos(AsCaso, arma(A, _, _)) :- \+ memberchk(A, AsCaso).
 
 comprobar_candidato(Hs, Conds, Cand, Vistos, Vistos1) :-
     (   ord_memberchk(Cand, Vistos)
@@ -494,7 +618,7 @@ comprobar_candidato(Hs, Conds, Cand, Vistos, Vistos1) :-
 % afirmaciones(+Noche, -Lista): todo lo que los dominios actuales
 % permiten. Si la noche está completa (sin variables), es exactamente
 % lo que pasa en ella.
-afirmaciones(noche(Pos, ArmasM, _, _), Afs) :-
+afirmaciones(noche(Pos, ArmasM, _, _, Tc), [hora_crimen(Tc)|Afs]) :-
     salas(Ss), personas(Ps),
     findall(en(P, T, S),
             ( member(P-Fila, Pos),
@@ -519,8 +643,8 @@ valor(X, V) :-
     V in Dom,
     label([V]).
 
-filas_tablero(Posibles, FilasP, FilasA) :-
-    personas(Ps), armas(As), ultimo_instante(TMax),
+filas_tablero(Posibles, As, FilasP, FilasA) :-
+    personas(Ps), ultimo_instante(TMax),
     findall(P-Fila,
             ( member(P, Ps),
               findall(T-Salas,
@@ -545,9 +669,9 @@ noche_v2(Ms, C, Eventos) :-
     noche_tranquila(Hs, [culpable(C)], M),
     eventos(M, Eventos).
 
-eventos(noche(Pos, ArmasM, IC, _), Eventos) :-
+eventos(noche(Pos, ArmasM, IC, _, Tc), Eventos) :-
     salas(Ss), personas(Ps),
-    crimen_v2(SalaC, Tc, ArmaC, V, _),
+    crimen_v2(SalaC, ArmaC, V, _),
     findall(T-move(P, De, A),
             ( member(P-Fila, Pos),
               nth0(T, Fila, X0), T1 is T + 1, nth0(T1, Fila, X1),
@@ -573,11 +697,12 @@ eventos(noche(Pos, ArmasM, IC, _), Eventos) :-
 %  8. Explicaciones para el usuario
 % ---------------------------------------------------------------------
 resolver_v2 :-
-    (   crimen_v2(SC, Tc, Arma, V, _)
+    (   crimen_v2(SC, Arma, V, _)
     ->  true
     ;   format("Faltan pistas del crimen (cuerpo, hora o arma)~n"), fail
     ),
-    hora(Tc, Hc),
+    horas_crimen(Ts),
+    texto_horas(Ts, Hc),
     format("~n=== El crimen ===~n"),
     format("  Victima: ~w | Sala: ~w | Hora: ~w | Arma: ~w~n",
            [V, SC, Hc, Arma]),
@@ -636,34 +761,79 @@ texto_hecho(ini_pos(P, S), Txt) :-
     format(atom(Txt), 'a las 21:00 ~w estaba en ~w (al empezar la noche)', [P, S]).
 texto_hecho(ini_arma(A, S), Txt) :-
     format(atom(Txt), 'a las 21:00 el arma ~w estaba en ~w (al empezar la noche)', [A, S]).
-texto_hecho(testimonio(W, at(W, S), T), Txt) :- !,
+texto_hecho(testimonio(W, F, T), Txt) :-
     hora(T, H),
-    format(atom(Txt), '~w dice que a las ~w estaba en ~w', [W, H, S]).
-texto_hecho(testimonio(W, at(P, S), T), Txt) :-
-    hora(T, H),
-    format(atom(Txt), '~w dice que a las ~w estaba en ~w con ~w', [W, H, S, P]).
+    texto_afirmacion(F, W, Frase),
+    format(atom(Txt), '~w dice que a las ~w ~w', [W, H, Frase]).
+
+% texto_afirmacion(+Afirmacion, +Testigo, -Frase)
+texto_afirmacion(at(W, S), W, F) :- !,
+    format(atom(F), 'estaba en ~w', [S]).
+texto_afirmacion(at(P, S), _, F) :-
+    format(atom(F), 'estaba en ~w con ~w', [S, P]).
+texto_afirmacion(no(at(W, S)), W, F) :- !,
+    format(atom(F), 'no estaba en ~w', [S]).
+texto_afirmacion(no(at(P, S)), _, F) :-
+    format(atom(F), 'estaba en ~w y ~w no estaba alli', [S, P]).
+texto_afirmacion(solo(S), _, F) :-
+    format(atom(F), 'estaba en ~w y no habia nadie mas', [S]).
+texto_afirmacion(arma_en(A, S), _, F) :-
+    format(atom(F), 'estaba en ~w y el arma ~w estaba alli', [S, A]).
+texto_afirmacion(no(arma_en(A, S)), _, F) :-
+    format(atom(F), 'estaba en ~w y el arma ~w no estaba alli', [S, A]).
+texto_afirmacion(has(W, A), W, F) :- !,
+    format(atom(F), 'llevaba el arma ~w', [A]).
+texto_afirmacion(has(P, A), _, F) :-
+    format(atom(F), 'estaba con ~w y ~w llevaba el arma ~w', [P, P, A]).
 
 texto_mentirosos([], nadie) :- !.
 texto_mentirosos(Ms, Txt) :- atomic_list_concat(Ms, ', ', Txt).
 
+% texto_horas(+Ts, -Txt): '22:30' o 'entre 22:00 y 22:30'
+texto_horas([T], H) :- !, hora(T, H).
+texto_horas(Ts, Txt) :-
+    min_list(Ts, T1), max_list(Ts, T2),
+    hora(T1, H1), hora(T2, H2),
+    format(atom(Txt), 'entre ~w y ~w', [H1, H2]).
+
 mostrar_tablero(Ms, C) :-
-    tablero_v2(Ms, C, tablero(FilasP, FilasA)),
+    tablero_v2(Ms, C, tablero(FilasP, FilasA, Horas)),
     texto_mentirosos(Ms, TM),
     format("~n=== Reconstruccion de la noche (mienten: ~w; culpable: ~w) ===~n", [TM, C]),
     format("  Donde pudo estar cada persona y cada arma. Con varias opciones,~n"),
     format("  los hechos del caso no permiten saber cual fue (marcado con ?).~n"),
-    crimen_v2(_, Tc, _, V, _),
+    horas_crimen(TsForense),
+    (   TsForense = [_, _|_]
+    ->  maplist(hora, Horas, HsTxt),
+        atomic_list_concat(HsTxt, ' / ', HTxt),
+        format("~n  Hora del crimen: ~w~n", [HTxt])
+    ;   true
+    ),
+    crimen_v2(_, _, V, _),
     format("~n  Personas~n"),
     forall(member(P-Fila, FilasP),
-           ( estado_vida(P, V, Tc, Fila, Fila1), escribir_fila(P, Fila1) )),
+           ( estado_vida(P, V, Horas, Fila, Fila1), escribir_fila(P, Fila1) )),
     format("~n  Armas~n"),
-    forall(member(A-Fila, FilasA), escribir_fila(A, Fila)).
+    forall(member(A-Fila, FilasA), escribir_fila(A, Fila)),
+    armas(Todas),
+    pairs_keys(FilasA, ConFila),
+    subtract(Todas, ConFila, SinDatos),
+    (   SinDatos == []
+    ->  true
+    ;   atomic_list_concat(SinDatos, ', ', TxtSD),
+        format("    sin datos (ningun hecho habla de ellas despues de las 21:00): ~w~n", [TxtSD])
+    ).
 
-% Marca los instantes en los que la víctima ya está muerta
-estado_vida(P, V, Tc, Fila, Fila1) :-
+% Marca los instantes en los que la víctima ya está muerta (o puede
+% estarlo, si no se sabe exactamente a qué hora fue el crimen)
+estado_vida(P, V, Horas, Fila, Fila1) :-
+    min_list(Horas, TMin), max_list(Horas, TMax),
     findall(T-(Ops-Estado),
             ( member(T-Ops, Fila),
-              ( P == V, T > Tc -> Estado = muerto ; Estado = vivo ) ),
+              (   P == V, T > TMax -> Estado = muerto
+              ;   P == V, T > TMin -> Estado = quiza_muerto
+              ;   Estado = vivo
+              ) ),
             Fila1).
 
 escribir_fila(Nombre, Fila) :-
@@ -690,7 +860,10 @@ escribir_tramo(T0, T1, Ops0) :-
     ),
     (   Ops0 = Ops-Estado                       % fila de una persona
     ->  texto_salas(Ops, Txt),
-        ( Estado == muerto -> Sufijo = ' (muerto)' ; Sufijo = '' )
+        (   Estado == muerto       -> Sufijo = ' (muerto)'
+        ;   Estado == quiza_muerto -> Sufijo = ' (vivo o muerto)'
+        ;   Sufijo = ''
+        )
     ;   Ops = Ops0,                             % fila de un arma
         texto_arma(Ops, Txt),
         Sufijo = ''

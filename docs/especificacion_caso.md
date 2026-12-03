@@ -82,6 +82,10 @@ JSON resultante:
 
 ## Decisiones pendientes
 
-- [ ] Lista cerrada de tipos de testimonio (negativos, armas, sonidos...).
+- [x] Lista cerrada de tipos de testimonio: `at`, `no(at)`, `solo`, `arma_en`, `no(arma_en)`,
+  `has` (ver Convenciones en `CLAUDE.md`). Sonidos descartados (habría que modelar cómo se
+  oyen a través del mapa). La hora del crimen puede ser un intervalo:
+  `pista(hora_crimen(T1, T2))`. Queda por decidir cómo se pide en la especificación
+  (por ejemplo, un campo `margen_hora_crimen`) y cómo influye en la dificultad.
 - [ ] ¿Se permite cambiar el intervalo horario (21:00–23:00)?
 - [ ] ¿Nombres de personajes inventados por el generador o elegidos de un catálogo?
