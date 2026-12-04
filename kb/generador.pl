@@ -149,9 +149,11 @@ intento(Plan, caso(Crimen, Ms, PistaHora, Testimonios)) :-
 elegir_crimen(Plan, crimen(C, V, SalaC, ArmaC, Tc)) :-
     campo(victima, Plan, V),
     campo(sospechosos, Plan, Ss),
-    campo(no_culpables, Plan, NoC),
-    subtract(Ss, NoC, Posibles),
-    random_member(C, Posibles),
+    (   campo_opcional(culpable, Plan, C) -> true
+    ;   campo(no_culpables, Plan, NoC),
+        subtract(Ss, NoC, Posibles),
+        random_member(C, Posibles)
+    ),
     (   campo_opcional(sala_crimen, Plan, SalaC) -> true
     ;   findall(S, user:sala(S), Salas), random_member(SalaC, Salas)
     ),

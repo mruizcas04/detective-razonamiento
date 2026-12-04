@@ -52,7 +52,7 @@ DIFICULTADES = {
 
 CAMPOS = {
     "escenario", "num_sospechosos", "num_armas", "num_testimonios", "dificultad",
-    "sospechosos", "victima", "armas", "arma_crimen", "sala_crimen", "hora_crimen",
+    "sospechosos", "victima", "culpable", "armas", "arma_crimen", "sala_crimen", "hora_crimen",
     "hechos_fijos", "movimientos",
 }
 ESCENARIOS = {"mansion"}
@@ -204,6 +204,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
             if num_sosp is not None and num_sosp != len(sospechosos):
                 errores.append("num_sospechosos no coincide con la lista de sospechosos")
     victima = nombre(espec["victima"], "victima") if "victima" in espec else None
+    culpable = nombre(espec["culpable"], "culpable") if "culpable" in espec else None
     armas = None
     if "armas" in espec:
         lista = espec["armas"]
@@ -332,6 +333,10 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
             if dist[s1].get(s2, 99) > t2 - t1:
                 errores.append(f"{p} no puede ir de {s1} a {s2} en {t2 - t1} intervalo(s) segun el mapa")
 
+    if culpable:
+        personas_citadas.add(culpable)
+        if culpable in no_culpables:
+            errores.append(f"culpable: {culpable} tambien aparece como no_culpable")
     if len(set(mentirosos_fijos)) > MAX_MENTIROSOS:
         errores.append(f"como mucho puede haber {MAX_MENTIROSOS} mentirosos")
 
@@ -361,12 +366,13 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
     else:
         for p in citados:
             if p not in sospechosos:
-                errores.append(f"{p} aparece en un hecho fijo pero no esta en el reparto")
+                errores.append(f"{p} aparece en la especificacion (culpable o hechos fijos) "
+                               "pero no esta en la lista de sospechosos")
     if victima in (sospechosos or []):
         errores.append(f"{victima} no puede ser a la vez victima y sospechoso")
-    for p in no_culpables + mentirosos_fijos:
+    for p in no_culpables + mentirosos_fijos + ([culpable] if culpable else []):
         if p == victima:
-            errores.append(f"{p} es la victima: no puede ser no_culpable ni mentiroso")
+            errores.append(f"{p} es la victima: no puede ser culpable, no_culpable ni mentiroso")
     if sospechosos and not set(sospechosos) - set(no_culpables):
         errores.append("todos los sospechosos son no_culpable: nadie puede ser el culpable")
 
@@ -395,6 +401,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         "victima": victima,
         "sospechosos": sospechosos,
         "armas": armas,
+        "culpable": culpable,
         "arma_crimen": arma_crimen,
         "sala_crimen": sala_crimen,
         "hora_crimen": hora_crimen,

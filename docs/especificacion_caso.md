@@ -36,6 +36,7 @@ sospechosos `ana`, `luis`, `marta`, `pablo`, `elena`, `jorge`, `sofia`, `diego`;
 | `dificultad` | texto | `"facil"`, `"media"`, `"dificil"`; por defecto `"media"` | 1 |
 | `sospechosos` | lista de nombres | si se da, fija `num_sospechosos` | 2 |
 | `victima` | nombre | por defecto, del catálogo | 2 |
+| `culpable` | nombre | si se da, tiene que ser uno de los sospechosos; por defecto, al azar | 2 |
 | `armas` | lista de nombres | si se da, fija `num_armas` | 2 |
 | `arma_crimen` | nombre | debe estar en `armas` (si se da `armas`) | 2 |
 | `sala_crimen` | sala | debe existir en el escenario | 2 |

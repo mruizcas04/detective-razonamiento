@@ -25,7 +25,9 @@ kb/resolutor.pl           Resolutor v1 (distancias entre pares de observaciones 
 kb/resolutor_v2.pl        Resolutor v2 (CLP(FD)): reconstruye la noche completa (ver docs/resolutor_v2.md)
 kb/verificacion.pl        Comprueba que una solución respeta las reglas y cuadra con su caso
 kb/generador.pl           Generador: inventa historia, mentiras y testimonios (ver docs/generador.md)
-generator/                Generador en Python: valida/completa la especificación y llama a Prolog
+generator/                Generador en Python: valida/completa la especificación y llama a Prolog;
+                          traductor de lenguaje natural con un LLM (llm.py, traductor.py)
+.env                      Clave del LLM (NO se sube a git; plantilla en .env.ejemplo)
 generar.pl                Carga todo lo que usa el generador (lo consulta Python con janus)
 generados/                Casos generados (python -m generator ...)
 cases/caso_XX.pl          Lo que ve el resolutor: reparto, initially/1, testimonio/3, pista/1
@@ -82,7 +84,16 @@ swipl -g pruebas -t halt pruebas.pl   # todas las pruebas de todos los casos de 
 # Generador (con el venv activado: venv\Scripts\activate)
 python -m generator generator/ejemplos/media.json --semilla 1 --cantidad 3
 swipl -g "pruebas('generados')" -t halt pruebas.pl   # pruebas de los casos generados
+
+# Lenguaje natural (necesita GROQ_API_KEY en .env)
+python -m generator.traductor "Hazme un caso dificil con 5 sospechosos"   # solo traduce
+python -m generator --texto "Hazme un caso dificil con 5 sospechosos"      # traduce y genera
+python -m generator.evaluar_traduccion --modelo openai/gpt-oss-20b        # precision
 ```
+
+LLM: Groq por defecto (`openai/gpt-oss-120b`). Proveedor y modelo se cambian con `LLM_PROVEEDOR` /
+`LLM_MODELO` en `.env` o con `--proveedor` / `--modelo`. El LLM solo traduce: el validador, el
+generador y el resolutor deciden todo lo demás (ver `docs/traductor.md`).
 
 API del v2 (para Python y el generador): `solucion_unica_v2(C, Ms)` (mismo contrato que el v1),
 `explicaciones_v2(Expls)`, `motivo_v2(Ms, P, Hechos)`,
@@ -116,7 +127,9 @@ Todo esto lo hace `pruebas.pl`. Cualquier cambio en `kb/` debe mantener todos lo
    valida y completa la especificación (Python), inventa la historia con el modelo CLP(FD) en
    orden aleatorio, elige mentiras y testimonios mínimos y comprueba con el resolutor v2 que el
    culpable es único (Prolog). Reparto por caso (caso 5 con 6 sospechosos y 5 armas).
-4. **Traducción de lenguaje natural a especificación** con un LLM gratuito, con validador.
+4. ~~**Traducción de lenguaje natural a especificación**~~ (hecho, `generator/traductor.py`, diseño en
+   `docs/traductor.md`): LLM de Groq con bucle de corrección guiado por el validador y avisos
+   de lo que no se puede representar. Campo nuevo `culpable` en la especificación.
 5. **Evaluación:** casos generados por dificultad; resolutor frente a LLMs; precisión de la traducción.
 6. **Interfaz** en Streamlit.
 
