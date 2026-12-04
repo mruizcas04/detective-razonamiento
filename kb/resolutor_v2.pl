@@ -92,12 +92,21 @@ horas_crimen(Ts) :-
 %   testimonio(W, F, T)    testimonio de un testigo que no miente
 
 hechos(Ms, Hechos) :-
+    hechos_iniciales(H1),
+    testimonios_creidos(Ms, H2),
+    append(H1, H2, Hechos).
+
+% Estado inicial (lo que dice el caso sobre las 21:00)
+hechos_iniciales(Hechos) :-
     findall(ini_pos(P, S), initially(at(P, S)), H1),
     findall(ini_arma(A, S), initially(arma_en(A, S)), H2),
+    append(H1, H2, Hechos).
+
+% Testimonios de los que no mienten (los de Ms no se usan)
+testimonios_creidos(Ms, Hechos) :-
     findall(testimonio(W, F, T),
             ( testimonio(W, F, T), \+ memberchk(W, Ms) ),
-            H3),
-    append([H1, H2, H3], Hechos).
+            Hechos).
 
 % ---------------------------------------------------------------------
 %  3. El modelo: variables y restricciones
@@ -436,6 +445,61 @@ noche_tranquila(Hechos, Conds, M) :-
            labeling([], Acciones),
            labeling([], Vs) )).
 
+% ---------- Modelos reutilizables ----------
+% Construir el modelo es una parte importante del coste de cada
+% comprobación. Cuando hay que hacer muchas con la misma base (abducción,
+% motivos de descarte, tablero, generador), se construye un modelo por
+% hora posible del crimen y cada comprobación le añade sus hechos dentro
+% de findall/3 o de \+ \+: al terminar, la vuelta atrás deshace lo
+% añadido y el modelo queda como estaba para la siguiente.
+
+% modelos(+Hechos, +Conds, -Bases): lista de base(Tc, Conds1, Noche),
+% una por cada hora posible del crimen (las que fijan las condiciones,
+% hora_crimen(T) u horas(Ts), o si no las del forense), con los hechos
+% y las condiciones ya impuestos y Conds1 = [hora_crimen(Tc)|Conds]. Las
+% horas en las que la propagación ya falla no aparecen. Se construye sin
+% findall/3, que haría copias de las variables con restricciones.
+modelos(Hechos, Conds, Bases) :-
+    (   memberchk(hora_crimen(T), Conds) -> Ts = [T]
+    ;   memberchk(horas(Ts), Conds) -> true
+    ;   horas_crimen(Ts)
+    ),
+    modelos(Ts, Hechos, Conds, Bases).
+
+modelos([], _, _, []).
+modelos([Tc|Ts], Hechos, Conds, Bases) :-
+    Conds1 = [hora_crimen(Tc)|Conds],
+    (   crear_modelo(Hechos, Tc, M),
+        maplist(imponer_condicion(M), Conds1)
+    ->  Bases = [base(Tc, Conds1, M)|Bases1]
+    ;   Bases = Bases1
+    ),
+    modelos(Ts, Hechos, Conds, Bases1).
+
+% etiquetar_noche(+Noche, +Conds): busca una noche completa (labeling)
+% en un modelo. Si las condiciones no fijan el culpable, se prueba con
+% cada sospechoso que queda en el dominio (el orden de las variables
+% depende de quién es el culpable).
+etiquetar_noche(M, Conds) :-
+    M = noche(_, _, Culpable, _, _),
+    (   memberchk(culpable(_), Conds)
+    ->  Conds1 = Conds
+    ;   valor(Culpable, I),
+        num_persona(C, I),
+        Culpable = I,
+        Conds1 = [culpable(C)|Conds]
+    ),
+    variables(M, Conds1, Vs),
+    labeling([], Vs).
+
+% hay_noche(+Bases, +Hechos): con los hechos añadidos, existe una noche
+% en el modelo de alguna hora. No deja nada añadido a los modelos.
+hay_noche(Bases, Hechos) :-
+    \+ \+ ( member(base(_, Conds, M), Bases),
+            M = noche(Pos, ArmasM, _, _, _),
+            maplist(imponer_hecho(Pos, ArmasM), Hechos),
+            etiquetar_noche(M, Conds) ).
+
 % variables(+Noche, +Condiciones, -Vs): variables en el orden de arriba
 variables(noche(Pos, ArmasM, Culpable, _, _), Conds, Vs) :-
     crimen_v2(_, ArmaC, V, _),
@@ -492,17 +556,53 @@ puede_ser_culpable(Ms, C) :-
     hechos(Ms, Hs),
     existe_noche(Hs, [culpable(C)], _).
 
+% culpables_posibles(+Ms, -Cs): todos los sospechosos que pudieron ser
+% el culpable si los mentirosos son Ms (en el orden en que los declara
+% el caso). Da lo mismo que probar puede_ser_culpable/2 con cada uno,
+% pero crea un solo modelo por hora posible del crimen, con el culpable
+% como variable:
+%   - si la propagación ya falla, no hay ninguna noche con esos
+%     mentirosos y no hace falta probar a nadie;
+%   - si no, el dominio de la variable Culpable dice qué sospechosos
+%     siguen siendo candidatos, y solo para ellos se busca una noche
+%     completa (la propagación no basta para asegurar que exista).
+% Los modelos base (reglas, pistas y estado inicial, sin testimonios)
+% se construyen una vez y sirven para todas las hipótesis de mentirosos:
+% los testimonios de cada hipótesis se añaden dentro de findall/3.
+culpables_posibles(Ms, Cs) :-
+    bases_abduccion(Bases),
+    culpables_posibles(Bases, Ms, Cs).
+
+bases_abduccion(Bases) :-
+    hechos_iniciales(H0),
+    modelos(H0, [], Bases).
+
+culpables_posibles(Bases, Ms, Cs) :-
+    testimonios_creidos(Ms, Ts),
+    findall(C,
+            ( member(base(Tc, _, M), Bases),
+              M = noche(Pos, ArmasM, Culpable, _, _),
+              maplist(imponer_hecho(Pos, ArmasM), Ts),
+              valor(Culpable, I),            % cada candidato que queda
+              num_persona(C, I),
+              once(( Culpable = I,           % (valor/2 no ata la variable)
+                     variables(M, [culpable(C), hora_crimen(Tc)], Vs),
+                     labeling([], Vs) )) ),
+            Cs0),
+    findall(C, ( sospechoso(C), memberchk(C, Cs0) ), Cs).
+
 % explicaciones_v2(-Lista): pares Mentirosos-Culpable con el menor
 % número de mentirosos posible. Lista vacía si no hay ninguna.
 explicaciones_v2(Expls) :-
     crimen_v2(_, _, _, _),
+    bases_abduccion(Bases),
     testigos(Ws),
     max_mentiras(Max),
     between(0, Max, K),
     findall(Ms-C,
             ( combinacion(K, Ws, Ms),
-              sospechoso(C),
-              puede_ser_culpable(Ms, C) ),
+              culpables_posibles(Bases, Ms, Cs),
+              member(C, Cs) ),
             Expls),
     Expls \== [],
     !.
@@ -525,22 +625,26 @@ solucion_unica_v2(C, Ms) :-
 % Falla si P sí pudo hacerlo.
 motivo_v2(Ms, P, Nucleo) :-
     hechos(Ms, Hs),
-    \+ existe_noche(Hs, [culpable(P)], _),
     nucleo(Hs, [culpable(P)], Nucleo).
 
-% nucleo(+Hechos, +Conds, -Nucleo): se prueba a quitar cada hecho; si
-% sin él sigue sin haber ninguna noche, sobra y se quita. Los que quedan
-% son todos necesarios (si se quita cualquiera, ya hay noche).
+% nucleo(+Hechos, +Conds, -Nucleo): falla si con Hechos y Conds hay
+% alguna noche. Si no la hay, se prueba a quitar cada hecho; si sin él
+% sigue sin haber ninguna noche, sobra y se quita. Los que quedan son
+% todos necesarios (si se quita cualquiera, ya hay noche).
+% Los modelos base solo llevan las reglas, las pistas y las condiciones;
+% cada comprobación les añade los hechos que toca (ver hay_noche/2).
 nucleo(Hechos, Conds, Nucleo) :-
-    nucleo(Hechos, [], Conds, Nucleo).
+    modelos([], Conds, Bases),
+    \+ hay_noche(Bases, Hechos),
+    nucleo(Hechos, [], Bases, Nucleo).
 
 nucleo([], Necesarios, _, Necesarios).
-nucleo([H|Hs], Necesarios, Conds, Nucleo) :-
+nucleo([H|Hs], Necesarios, Bases, Nucleo) :-
     append(Necesarios, Hs, SinH),
-    (   \+ existe_noche(SinH, Conds, _)
-    ->  nucleo(Hs, Necesarios, Conds, Nucleo)
+    (   \+ hay_noche(Bases, SinH)
+    ->  nucleo(Hs, Necesarios, Bases, Nucleo)
     ;   append(Necesarios, [H], Necesarios1),
-        nucleo(Hs, Necesarios1, Conds, Nucleo)
+        nucleo(Hs, Necesarios1, Bases, Nucleo)
     ).
 
 % ---------------------------------------------------------------------
@@ -568,28 +672,27 @@ nucleo([H|Hs], Necesarios, Conds, Nucleo) :-
 %     cumpla. Si no existe, el candidato es imposible.
 tablero_v2(Ms, C, tablero(FilasP, FilasA, Horas)) :-
     hechos(Ms, Hs),
-    % Primero, a qué horas pudo ser el crimen: el resto de comprobaciones
-    % solo prueba esas horas (si no, cada imposibilidad se demostraría
-    % una vez por cada hora del intervalo del forense)
-    horas_crimen(Ts0),
-    findall(T, ( member(T, Ts0),
-                 existe_noche(Hs, [culpable(C), hora_crimen(T)], _) ),
-            Horas),
-    Conds = [culpable(C), horas(Horas)],
-    findall(Afs,
-            ( member(Tc, Horas),
-              crear_modelo(Hs, Tc, M),
-              maplist(imponer_condicion(M), Conds),
-              afirmaciones(M, Afs) ),
-            Listas),
+    % Un modelo por hora del forense, que se reutiliza para todos los
+    % candidatos (construirlo es una parte importante del coste). Solo
+    % se quedan las horas en las que hay alguna noche: si no, cada
+    % imposibilidad se demostraría una vez por cada hora del intervalo.
+    modelos(Hs, [culpable(C)], Bases0),
+    include(base_con_noche, Bases0, Bases),
+    findall(Tc, member(base(Tc, _, _), Bases), Horas),
+    findall(Afs, ( member(base(_, _, M), Bases), afirmaciones(M, Afs) ), Listas),
     append(Listas, Candidatos0),
     armas_del_caso(AsCaso),
     exclude(arma_sin_datos(AsCaso), Candidatos0, Candidatos1),
     sort(Candidatos1, Candidatos),
-    existe_noche(Hs, Conds, M0),
-    afirmaciones(M0, Vistos0),
-    foldl(comprobar_candidato(Hs, Conds), Candidatos, Vistos0, Posibles),
+    % Una primera noche cualquiera (la de la primera hora posible)
+    Bases = [base(_, Conds0, M0)|_],
+    findall(Afs, once(( etiquetar_noche(M0, Conds0), afirmaciones(M0, Afs) )),
+            [Vistos0]),
+    foldl(comprobar_candidato(Bases), Candidatos, Vistos0, Posibles),
     filas_tablero(Posibles, AsCaso, FilasP, FilasA).
+
+base_con_noche(base(_, Conds, M)) :-
+    \+ \+ etiquetar_noche(M, Conds).
 
 % armas_del_caso(-As): el arma homicida y las que salen en testimonios
 armas_del_caso(As) :-
@@ -606,14 +709,28 @@ arma_de_afirmacion(has(_, A), A).
 
 arma_sin_datos(AsCaso, arma(A, _, _)) :- \+ memberchk(A, AsCaso).
 
-comprobar_candidato(Hs, Conds, Cand, Vistos, Vistos1) :-
+% comprobar_candidato(+Bases, +Cand, +Vistos, -Vistos1)
+% Busca, en el modelo de alguna hora, una noche que cumpla Cand. Las
+% restricciones se añaden dentro de findall/3: al terminar se deshacen
+% y el modelo queda como estaba para el siguiente candidato. Lo que se
+% guarda es una copia de lo que pasa en la noche encontrada.
+comprobar_candidato(Bases, Cand, Vistos, Vistos1) :-
     (   ord_memberchk(Cand, Vistos)
     ->  Vistos1 = Vistos
-    ;   existe_noche(Hs, [Cand|Conds], M)
-    ->  afirmaciones(M, Nuevos),
-        ord_union(Vistos, Nuevos, Vistos1)
+    ;   findall(Afs,
+                once(( member(base(Tc, Conds, M), Bases),
+                       hora_compatible(Cand, Tc),
+                       imponer_condicion(M, Cand),
+                       etiquetar_noche(M, [Cand|Conds]),
+                       afirmaciones(M, Afs) )),
+                [Nuevos])
+    ->  ord_union(Vistos, Nuevos, Vistos1)
     ;   Vistos1 = Vistos
     ).
+
+% Un candidato hora_crimen(T) solo se puede cumplir en el modelo de T
+hora_compatible(hora_crimen(T), Tc) :- !, T =:= Tc.
+hora_compatible(_, _).
 
 % afirmaciones(+Noche, -Lista): todo lo que los dominios actuales
 % permiten. Si la noche está completa (sin variables), es exactamente
@@ -736,9 +853,8 @@ explicar_hipotesis(Ms) :-
     texto_mentirosos(Ms, TM),
     format("  Mienten: ~w~n", [TM]),
     hechos(Ms, Hs),
-    (   \+ existe_noche(Hs, [], _)
-    ->  nucleo(Hs, [], Nucleo),
-        format("    Los hechos se contradicen: no hay ninguna noche posible con~n"),
+    (   nucleo(Hs, [], Nucleo)            % solo si no hay ninguna noche
+    ->  format("    Los hechos se contradicen: no hay ninguna noche posible con~n"),
         escribir_hechos(Nucleo)
     ;   forall(sospechoso(P), explicar_sospechoso(Ms, P))
     ).

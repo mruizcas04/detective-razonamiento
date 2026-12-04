@@ -13,6 +13,11 @@
 %   - Marta dice que a las 22:15 estaba en la cocina con Luis.
 % =====================================================================
 
+% ---------- Reparto ----------
+victima(conde).
+sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
+arma(cuchillo).   arma(candelabro).  arma(abrecartas).
+
 % ---------- Estado inicial (21:00) ----------
 initially(at(conde, biblioteca)).
 initially(at(ana,   salon)).

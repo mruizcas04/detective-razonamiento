@@ -10,6 +10,14 @@
            culpable/1, mentiroso/1.
 :- discontiguous initiates/3, terminates/3.
 
+% El reparto lo declara cada caso (caso_XX.pl): quién es la víctima,
+% quiénes son los sospechosos y qué armas hay esa noche. El escenario
+% solo fija el lugar (salas y mapa) y el horario.
+:- dynamic victima/1, sospechoso/1, arma/1.
+
+persona(P) :- victima(P).
+persona(P) :- sospechoso(P).
+
 % ---------------------------------------------------------------------
 %  1. Núcleo del Event Calculus
 % ---------------------------------------------------------------------

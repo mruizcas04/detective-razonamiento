@@ -22,8 +22,14 @@
 :- consult('kb/resolutor').
 :- consult('kb/resolutor_v2').
 
+% pruebas: los casos de cases/. pruebas(Dir): los de otra carpeta (por
+% ejemplo los generados: swipl -g "pruebas('generados')" -t halt pruebas.pl)
 pruebas :-
-    expand_file_name('cases/caso_*.pl', Casos),
+    pruebas(cases).
+
+pruebas(Dir) :-
+    atomic_list_concat([Dir, '/caso_*.pl'], Patron),
+    expand_file_name(Patron, Casos),
     maplist(probar_caso, Casos, Resultados),
     append(Resultados, Todos),
     include(==(fallo), Todos, Fallos),
@@ -34,8 +40,10 @@ pruebas :-
 
 probar_caso(FCaso, [R1, R2, R3, R4]) :-
     file_base_name(FCaso, Base),                 % caso_01.pl
-    sub_atom(Base, 5, 2, _, XX),                 % 01
-    atomic_list_concat(['cases/solucion_', XX, '.pl'], FSol),
+    file_name_extension(Nombre, _, Base),        % caso_01
+    atom_concat(caso_, XX, Nombre),              % 01
+    file_directory_name(FCaso, Dir),
+    atomic_list_concat([Dir, '/solucion_', XX, '.pl'], FSol),
     format("~n##### Caso ~w~n", [XX]),
     consult(FCaso),
     % --- 1. La solución es correcta

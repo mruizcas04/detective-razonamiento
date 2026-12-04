@@ -17,6 +17,11 @@
 %  está en solucion_01.pl.
 % =====================================================================
 
+% ---------- Reparto ----------
+victima(conde).
+sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
+arma(cuchillo).   arma(candelabro).  arma(abrecartas).
+
 % ---------- Estado inicial (21:00) ----------
 initially(at(conde, biblioteca)).
 initially(at(ana,   salon)).

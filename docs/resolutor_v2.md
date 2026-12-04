@@ -17,6 +17,39 @@ desconocido es una variable de CLP(FD) y cada regla de `reglas.pl` es una restri
 La abducción es la misma que en el v1: se prueba con 0, 1 y 2 mentirosos, y nos quedamos con
 el menor número que deja algún culpable posible. Los testimonios de los mentirosos no se usan.
 
+### El culpable como variable
+
+Para cada hipótesis de mentirosos no se crea un modelo por sospechoso, sino uno solo (por cada
+hora posible del crimen) con el culpable como **variable** (`culpables_posibles/2`):
+
+- Si la propagación ya falla al crear el modelo, no hay ninguna noche con esos mentirosos y no
+  hace falta probar a nadie.
+- Si no, el dominio de la variable `Culpable` dice qué sospechosos siguen siendo candidatos. Solo
+  para ellos se busca una noche completa: la propagación no basta para asegurar que exista.
+
+En el caso 5 (6 sospechosos, 5 armas, 6 hipótesis, 2 horas) la propagación sola ya lo decide
+todo: en las hipótesis falsas el modelo falla y en la buena el dominio del culpable queda en
+`{elena}`. El veredicto bajó de 15 s a 0,9 s, con los mismos resultados en todas las hipótesis
+de todos los casos (comprobado comparando con el método anterior, sospechoso a sospechoso).
+
+### Modelos reutilizables
+
+Construir el modelo (variables, tablas, restricciones de las reglas) cuesta más que añadirle
+unos cuantos hechos. Por eso, cuando hay que hacer muchas comprobaciones sobre la misma base, se
+construye **un modelo base por hora del crimen** (`modelos/3`) y cada comprobación le añade sus
+hechos dentro de `findall/3` o de `\+ \+`. Al terminar, la vuelta atrás de Prolog deshace lo
+añadido (CLP(FD) guarda los cambios de los dominios en el *trail*) y el modelo queda como estaba
+para la siguiente.
+
+| Dónde | Base | Lo que añade cada comprobación |
+|---|---|---|
+| Abducción (`explicaciones_v2`) | reglas + pistas + estado inicial | los testimonios de quienes no mienten en esa hipótesis |
+| Motivos (`nucleo/3`) | reglas + pistas + culpable | los hechos que quedan al quitar uno |
+| Tablero | todo el caso + culpable | el candidato que se comprueba |
+
+Los modelos base no se construyen con `findall/3`, porque haría copias de las variables con
+restricciones. Se usa una recursión normal.
+
 ## Variables (instantes 0..8)
 
 | Variable | Dominio | Significado |
@@ -106,6 +139,11 @@ A diferencia del v1, no solo detecta motivos de distancia. También detecta moti
 2. Cada noche encontrada demuestra muchos candidatos a la vez.
 3. Para cada candidato aún sin demostrar se busca una noche que lo cumpla.
 
+El modelo de cada hora se construye una sola vez y se reutiliza con todos los candidatos: las
+restricciones de un candidato se añaden dentro de `findall/3`, que al terminar las deshace
+(vuelta atrás) y se queda con una copia de la noche encontrada. Antes se reconstruía el modelo
+en cada comprobación (en el caso 5, 177 comprobaciones).
+
 Si queda una sola opción, es un hecho seguro. Por ejemplo, en el caso 1 Luis tuvo que estar
 en el invernadero a las 22:15. Si quedan varias, el caso no permite saber cuál fue.
 
@@ -145,21 +183,34 @@ Resultados y tiempos (segundos; "salida completa" incluye motivos, tablero y noc
 
 | Caso | v1 | v2 | v2 veredicto | v2 salida completa |
 |---|---|---|---|---|
-| 1 (sin mentiras) | ana | ana | 0,2 | ~7 |
-| 2 (una mentira) | marta | marta | 0,7 | ~11 |
-| 3 (testimonios nuevos) | sin solución única | luis | 0,2 | ~7 |
-| 4 (mentira + intervalo) | sin solución única | pablo | 2,4 | ~44 |
+| 1 (sin mentiras) | ana | ana | 0,06 | ~1 |
+| 2 (una mentira) | marta | marta | 0,05 | ~2 |
+| 3 (testimonios nuevos) | sin solución única | luis | 0,05 | ~2 |
+| 4 (mentira + intervalo) | sin solución única | pablo | 0,2 | ~12 |
+| 5 (6 sospechosos, 5 armas, mentira + intervalo) | sin solución única | elena | 0,3 | ~18 |
 
-En los casos 3 y 4, el v1 ignora los testimonios que no son `at` (y en el 4 no entiende la hora
-como intervalo), así que no llega a un culpable único. En el caso 4, el v2 no puede saber si
-miente Ana o Pablo, pero en las dos hipótesis el culpable es Pablo.
+En los casos 3, 4 y 5, el v1 ignora los testimonios que no son `at` (y no entiende la hora como
+intervalo), así que no llega a un culpable único. En el caso 4, el v2 no puede saber si miente
+Ana o Pablo, pero en las dos hipótesis el culpable es Pablo.
+
+Evolución de los tiempos (segundos) con las mejoras (culpable como variable y modelos
+reutilizables); las salidas son idénticas en todos los pasos:
+
+| Caso | veredicto: inicial → culpable variable → modelos base | salida completa: inicial → … → modelos base |
+|---|---|---|
+| 1 | 0,2 → 0,03 → 0,06 | ~7 → ~3 → ~1 |
+| 2 | 0,7 → 0,2 → 0,05 | ~11 → ~5 → ~2 |
+| 3 | 0,2 → 0,03 → 0,05 | ~7 → ~2 → ~2 |
+| 4 | 2,4 → 0,5 → 0,2 | ~44 → ~42 → ~12 |
+| 5 | 15 → 0,9 → 0,3 | ~166 → ~103 → ~18 |
 
 ## Limitaciones conocidas
 
-- La salida completa es lenta cuando hay varias hipótesis de mentirosos y la hora es un
-  intervalo (caso 4: ~44 s). Casi todo el tiempo se va en los motivos de descarte y los
-  tableros. El generador solo necesita `solucion_unica_v2/2` (2,4 s en el caso 4). En la
-  interfaz conviene calcular el tablero solo cuando se pida.
+- La salida completa de los casos grandes tarda unos segundos (caso 4: ~12 s; caso 5: ~18 s).
+  Casi todo se va en los motivos de descarte: cada núcleo por eliminación hace una comprobación
+  por hecho del caso. En la interfaz conviene mostrar primero el veredicto y calcular motivos y
+  tablero cuando se pidan. Si hiciera falta, QuickXplain (Junker, 2004) encuentra el mismo tipo
+  de núcleo con menos comprobaciones.
 - El núcleo de hechos es *un* motivo mínimo, no el único. Si dos testimonios dicen lo mismo,
   aparece solo uno de ellos.
 - Si la víctima lleva un arma cuando la matan, el arma se queda con ella (los muertos no

@@ -17,6 +17,11 @@
 %   - Pablo dice que a las 22:00 estaba en el salón con Ana.
 % =====================================================================
 
+% ---------- Reparto ----------
+victima(conde).
+sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
+arma(cuchillo).   arma(candelabro).  arma(abrecartas).
+
 % ---------- Estado inicial (21:00) ----------
 initially(at(conde, biblioteca)).
 initially(at(ana,   salon)).

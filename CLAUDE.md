@@ -19,12 +19,16 @@ Un único sistema inteligente con dos tareas sobre la misma base de conocimiento
 ## Estructura
 
 ```
-kb/escenario_mansion.pl   Escenario: salas, mapa, personajes, armas, tiempo
+kb/escenario_mansion.pl   Escenario: salas, mapa, tiempo y catálogo de reparto para el generador
 kb/reglas.pl              Reglas generales del mundo (Event Calculus): efectos y precondiciones
 kb/resolutor.pl           Resolutor v1 (distancias entre pares de observaciones + abducción de mentirosos)
 kb/resolutor_v2.pl        Resolutor v2 (CLP(FD)): reconstruye la noche completa (ver docs/resolutor_v2.md)
 kb/verificacion.pl        Comprueba que una solución respeta las reglas y cuadra con su caso
-cases/caso_XX.pl          Lo que ve el resolutor: initially/1, testimonio/3, pista/1
+kb/generador.pl           Generador: inventa historia, mentiras y testimonios (ver docs/generador.md)
+generator/                Generador en Python: valida/completa la especificación y llama a Prolog
+generar.pl                Carga todo lo que usa el generador (lo consulta Python con janus)
+generados/                Casos generados (python -m generator ...)
+cases/caso_XX.pl          Lo que ve el resolutor: reparto, initially/1, testimonio/3, pista/1
 cases/solucion_XX.pl      La verdad: happens/2, culpable/1, mentiroso/1
 comprobar.pl              Carga escenario + reglas + verificación + caso + solución
 resolver.pl               Carga escenario + reglas + resolutor + caso (sin solución)
@@ -35,8 +39,15 @@ docs/                     Especificación y documentación del diseño
 
 ## Convenciones (no romperlas sin hablarlo)
 
+- **Reparto por caso:** cada caso declara `victima/1` (exactamente una), `sospechoso/1` y
+  `arma/1`; cada persona empieza en una sala (`initially(at(P, S))`) y cada arma en una sala o
+  en manos de alguien. Las **salas** son del escenario (lista cerrada: el mapa es conocimiento
+  que usa el razonamiento). Los **nombres** de personas y armas son libres (átomos en minúscula
+  sin tildes); el escenario tiene un catálogo (`catalogo_victima/1`, `catalogo_sospechoso/1`,
+  `catalogo_arma/1`) del que elige el generador. Todas las armas siguen las mismas reglas.
+  `comprobar` revisa el reparto (sección 0).
 - **Tiempo discreto:** instantes enteros de 0 (21:00) a 8 (23:00), cada uno 15 minutos.
-  `hora(T, H)` convierte a texto.
+  `hora(T, H)` convierte a texto. El horario es fijo (no se pide en la especificación).
 - **Un evento en el instante T tiene efecto a partir de T+1.**
 - **Como mucho una acción por persona y por intervalo;** moverse solo a salas conectadas.
 - **Eventos:** `move(P, De, A)`, `take(P, Arma, Sala)`, `drop(P, Arma, Sala)`, `kill(P, V, Arma, Sala)`.
@@ -66,7 +77,11 @@ docs/                     Especificación y documentación del diseño
 swipl comprobar.pl      # luego: ?- comprobar.
 swipl resolver.pl       # luego: ?- resolver.
 swipl resolver_v2.pl    # luego: ?- resolver_v2.
-swipl -g pruebas -t halt pruebas.pl   # todas las pruebas de todos los casos
+swipl -g pruebas -t halt pruebas.pl   # todas las pruebas de todos los casos de cases/
+
+# Generador (con el venv activado: venv\Scripts\activate)
+python -m generator generator/ejemplos/media.json --semilla 1 --cantidad 3
+swipl -g "pruebas('generados')" -t halt pruebas.pl   # pruebas de los casos generados
 ```
 
 API del v2 (para Python y el generador): `solucion_unica_v2(C, Ms)` (mismo contrato que el v1),
@@ -74,7 +89,9 @@ API del v2 (para Python y el generador): `solucion_unica_v2(C, Ms)` (mismo contr
 `tablero_v2(Ms, C, tablero(FilasPersonas, FilasArmas, HorasCrimen))`, `noche_v2(Ms, C, Eventos)`.
 Devuelven términos; el texto solo lo genera `resolver_v2/0`.
 
-Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`).
+Desde Python: `janus_swi` (`janus.consult(...)`, `janus.query_once(...)`). En las consultas,
+las variables auxiliares empiezan por `_` (janus devuelve todas las demás y falla si quedan libres).
+El generador se comunica con Prolog en JSON: `generador:generar_json(Entrada, Salida)`.
 
 ## Pruebas obligatorias
 
@@ -95,7 +112,10 @@ Todo esto lo hace `pruebas.pl`. Cualquier cambio en `kb/` debe mantener todos lo
    con restricciones. Se mantiene el v1 para compararlos en el informe.
 2. ~~**Testimonios más variados**~~ (hecho): lista cerrada en Convenciones, hora del crimen
    como intervalo; casos 3 y 4 de prueba.
-3. **Generador** en Python (`generator/`) a partir de una especificación parcial de caso.
+3. ~~**Generador**~~ (hecho, `generator/` + `kb/generador.pl`, diseño en `docs/generador.md`):
+   valida y completa la especificación (Python), inventa la historia con el modelo CLP(FD) en
+   orden aleatorio, elige mentiras y testimonios mínimos y comprueba con el resolutor v2 que el
+   culpable es único (Prolog). Reparto por caso (caso 5 con 6 sospechosos y 5 armas).
 4. **Traducción de lenguaje natural a especificación** con un LLM gratuito, con validador.
 5. **Evaluación:** casos generados por dificultad; resolutor frente a LLMs; precisión de la traducción.
 6. **Interfaz** en Streamlit.

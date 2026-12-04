@@ -1,0 +1,14 @@
+{
+  "dificultad": "media",
+  "sospechosos": ["Ana", "Luis", "Marta", "Pablo"],
+  "victima": "conde",
+  "armas": ["cuchillo", "candelabro", "Llave inglesa"],
+  "arma_crimen": "Llave inglesa",
+  "sala_crimen": "biblioteca",
+  "hora_crimen": ["22:00", "22:30"],
+  "hechos_fijos": [
+    {"tipo": "posicion", "persona": "ana", "sala": "cocina", "desde": "21:00", "hasta": "21:45"},
+    {"tipo": "arma_inicial", "arma": "Llave inglesa", "sala": "comedor"},
+    {"tipo": "mentiroso", "persona": "marta"}
+  ]
+}

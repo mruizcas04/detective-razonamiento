@@ -1,0 +1,7 @@
+{
+  "escenario": "mansion",
+  "dificultad": "dificil",
+  "num_sospechosos": 5,
+  "arma_crimen": "veneno",
+  "hechos_fijos": [{"tipo": "no_culpable", "persona": "luis"}]
+}

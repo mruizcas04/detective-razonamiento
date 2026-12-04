@@ -7,6 +7,8 @@
 % =====================================================================
 
 comprobar :-
+    format("~n=== 0. Reparto y estado inicial del caso ===~n"),
+    comprobar_reparto,
     format("~n=== 1. La historia respeta las reglas del mundo ===~n"),
     comprobar_narrativa,
     format("~n=== 2. Testimonios ===~n"),
@@ -17,6 +19,73 @@ comprobar :-
     comprobar_culpable,
     format("~n=== 5. Tablero: quien estaba donde ===~n"),
     mostrar_tablero.
+
+% ---------- 0. Reparto ----------
+% El caso declara su reparto (victima/1, sospechoso/1, arma/1). Se
+% comprueba que está completo y que todo lo que nombra el caso existe.
+comprobar_reparto :-
+    findall(V, victima(V), Vs),
+    findall(P, sospechoso(P), Ss),
+    findall(A, arma(A), As),
+    format("  victima: ~w | sospechosos: ~w | armas: ~w~n", [Vs, Ss, As]),
+    (   Vs = [_] -> true
+    ;   format("  ERROR tiene que haber exactamente una victima: ~w~n", [Vs])
+    ),
+    (   Ss = [] -> format("  ERROR no hay sospechosos~n") ; true ),
+    (   As = [] -> format("  ERROR no hay armas~n") ; true ),
+    forall(( victima(X), sospechoso(X) ),
+           format("  ERROR ~w es a la vez victima y sospechoso~n", [X])),
+    forall(( member(L, [Vs, Ss, As]), msort(L, O), \+ sort(L, O) ),
+           format("  ERROR hay nombres repetidos en ~w~n", [L])),
+    % Cada persona empieza en exactamente una sala
+    forall(persona(P),
+           (   findall(S, initially(at(P, S)), [S]), sala(S) -> true
+           ;   format("  ERROR ~w tiene que empezar en exactamente una sala~n", [P])
+           )),
+    % Cada arma empieza en el suelo de una sala o en manos de una persona
+    forall(arma(A),
+           (   findall(D, inicio_arma(A, D), [D]) -> true
+           ;   format("  ERROR el arma ~w tiene que empezar en exactamente un sitio~n", [A])
+           )),
+    % Todo lo que se nombra en el caso está declarado
+    forall(( nombre_usado(Tipo, X, Donde), \+ declarado(Tipo, X) ),
+           format("  ERROR ~w no es ~w del caso (aparece en ~w)~n", [X, Tipo, Donde])),
+    forall(( pista(cuerpo(X, _, _)), \+ victima(X) ),
+           format("  ERROR el cuerpo es de ~w, que no es la victima~n", [X])).
+
+inicio_arma(A, sala(S))   :- initially(arma_en(A, S)), sala(S).
+inicio_arma(A, lleva(P))  :- initially(has(P, A)), persona(P).
+
+declarado(persona, X) :- persona(X).
+declarado(sala, X)    :- sala(X).
+declarado(arma, X)    :- arma(X).
+declarado(instante, X) :- instante(X).
+
+% nombre_usado(-Tipo, -Nombre, -Donde): cada nombre que aparece en el caso
+nombre_usado(Tipo, X, initially(F)) :-
+    initially(F), nombre_en_fluente(F, Tipo, X).
+nombre_usado(persona, W, testimonio(W, F, T)) :-
+    testimonio(W, F, T).
+nombre_usado(instante, T, testimonio(W, F, T)) :-
+    testimonio(W, F, T).
+nombre_usado(Tipo, X, testimonio(W, F, T)) :-
+    testimonio(W, F, T), nombre_en_afirmacion(F, Tipo, X).
+nombre_usado(Tipo, X, pista(P)) :-
+    pista(P), nombre_en_pista(P, Tipo, X).
+
+nombre_en_fluente(at(P, S), Tipo, X)      :- member(Tipo-X, [persona-P, sala-S]).
+nombre_en_fluente(arma_en(A, S), Tipo, X) :- member(Tipo-X, [arma-A, sala-S]).
+nombre_en_fluente(has(P, A), Tipo, X)     :- member(Tipo-X, [persona-P, arma-A]).
+
+nombre_en_afirmacion(no(F), Tipo, X)    :- !, nombre_en_fluente(F, Tipo, X).
+nombre_en_afirmacion(solo(S), sala, S)  :- !.
+nombre_en_afirmacion(F, Tipo, X)        :- nombre_en_fluente(F, Tipo, X).
+
+nombre_en_pista(cuerpo(V, S, T), Tipo, X) :-
+    member(Tipo-X, [persona-V, sala-S, instante-T]).
+nombre_en_pista(arma_homicida(A), arma, A).
+nombre_en_pista(hora_crimen(T), instante, T).
+nombre_en_pista(hora_crimen(T1, T2), instante, T) :- member(T, [T1, T2]).
 
 % ---------- 1. Narrativa ----------
 comprobar_narrativa :-

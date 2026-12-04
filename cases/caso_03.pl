@@ -16,6 +16,11 @@
 %  sirve para compararlos. Lo que pasó de verdad está en solucion_03.pl.
 % =====================================================================
 
+% ---------- Reparto ----------
+victima(conde).
+sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
+arma(cuchillo).   arma(candelabro).  arma(abrecartas).
+
 % ---------- Estado inicial (21:00) ----------
 initially(at(conde, invernadero)).
 initially(at(ana,   salon)).
