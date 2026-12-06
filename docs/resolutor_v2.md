@@ -1,12 +1,13 @@
 # Resolutor v2 (CLP(FD))
 
-Fichero: `kb/resolutor_v2.pl`. Se ejecuta con `swipl resolver_v2.pl` y `?- resolver_v2.`
+Fichero: `kb/resolutor_v2.pl`. Desde la consola: `swipl cargar.pl` y `?- resolver('cases/caso_01.pl').`
+(un resumen; las explicaciones completas las muestra la interfaz web).
 
 ## Idea
 
-El **v1** razona con pares de observaciones: si dos afirmaciones sobre la misma persona están
-más lejos en el mapa que los intervalos que hay entre ellas, una es falsa. Nunca construye
-una historia.
+El **v1** (ya quitado del código; está en el historial de git, commit b4c71ff) razonaba con
+pares de observaciones: si dos afirmaciones sobre la misma persona están más lejos en el mapa
+que los intervalos que hay entre ellas, una es falsa. Nunca construía una historia.
 
 El **v2** busca una **noche completa** que cumpla todas las reglas a la vez. Cada dato
 desconocido es una variable de CLP(FD) y cada regla de `reglas.pl` es una restricción.
@@ -20,7 +21,7 @@ el menor número que deja algún culpable posible. Los testimonios de los mentir
 ### El culpable como variable
 
 Para cada hipótesis de mentirosos no se crea un modelo por sospechoso, sino uno solo (por cada
-hora posible del crimen) con el culpable como **variable** (`culpables_posibles/2`):
+hora posible del crimen) con el culpable como **variable** (`culpables_posibles/3`):
 
 - Si la propagación ya falla al crear el modelo, no hay ninguna noche con esos mentirosos y no
   hace falta probar a nadie.
@@ -161,13 +162,14 @@ coincide evento por evento con `solucion_01.pl`.
 `swipl -g pruebas -t halt pruebas.pl` ejecuta, para cada caso:
 
 1. `comprobar` con la solución, sin ningún ERROR.
-2. El v1 encuentra el culpable de la solución.
-3. El v2 encuentra el culpable de la solución.
-4. **Prueba cruzada:** la noche que reconstruye el v2 se pasa a `verificacion.pl` y no puede
+2. El resolutor encuentra el culpable de la solución.
+3. **Prueba cruzada:** la noche que reconstruye se pasa a `verificacion.pl` y no puede
    dar ningún ERROR. Así se comprueba que el modelo de CLP(FD) y las reglas del Event
    Calculus dicen lo mismo.
 
 ## Comparación con el v1 (para el informe)
+
+Datos medidos cuando el v1 todavía estaba en el código.
 
 | | v1 | v2 |
 |---|---|---|

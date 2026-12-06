@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .env
+mis_casos/
+CLAUDE.md

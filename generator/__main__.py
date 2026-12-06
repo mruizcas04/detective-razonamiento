@@ -58,7 +58,7 @@ def main(argv=None):
         print(f"Especificacion ({cliente}, {t.intentos} intento(s)):")
         print("  " + sin_tildes(json.dumps(espec, ensure_ascii=False)))
         for a in t.avisos:
-            print(f"  Aviso: {a}")
+            print(f"  Aviso: {sin_tildes(a)}")
     elif args.especificacion == "-":
         espec = {}
     else:
@@ -94,9 +94,7 @@ def main(argv=None):
         print(f"  culpable: {res['culpable']} | mienten: {mienten} | "
               f"{res['num_testimonios']} testimonios ({', '.join(res['tipos'])}) | "
               f"hora: {res['hora_crimen']} (pista: {res['pista_hora']})")
-        print(f"  v1: {res['v1']} | errores de comprobar: {res['errores_comprobar']}")
-        for linea in res["enunciado"].splitlines():
-            print(f"    {linea}")
+        print(f"  errores de comprobar: {res['errores_comprobar']}")
 
     return 1 if fallos else 0
 

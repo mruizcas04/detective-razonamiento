@@ -30,7 +30,6 @@ DIFICULTADES = {
         "anchura": 1,                      # hora del crimen exacta
         "tipos": ["at"],
         "extra": 3,                        # testimonios redundantes que se anaden
-        "exigir_v1": True,                 # tambien lo resuelve el v1
     },
     "media": {
         "mentirosos": 1,
@@ -38,7 +37,6 @@ DIFICULTADES = {
         "anchura": 2,                      # intervalo de 30 min
         "tipos": ["at", "no_at", "solo"],
         "extra": 0,
-        "exigir_v1": False,
     },
     "dificil": {
         "mentirosos": 2,
@@ -46,14 +44,13 @@ DIFICULTADES = {
         "anchura": 3,                      # intervalo de 45 min
         "tipos": ["at", "no_at", "solo", "arma_en", "no_arma_en", "has"],
         "extra": 0,
-        "exigir_v1": False,
     },
 }
 
 CAMPOS = {
     "escenario", "num_sospechosos", "num_armas", "num_testimonios", "dificultad",
     "sospechosos", "victima", "culpable", "armas", "arma_crimen", "sala_crimen", "hora_crimen",
-    "hechos_fijos", "movimientos",
+    "hechos_fijos",
 }
 ESCENARIOS = {"mansion"}
 MIN_SOSPECHOSOS, MAX_SOSPECHOSOS = 3, 6
@@ -247,7 +244,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
                 else:
                     hora_crimen = t
 
-    # --- Hechos fijos y movimientos
+    # --- Hechos fijos
     posiciones = []            # [persona, sala, instante]
     armas_iniciales = []       # [arma, sala]
     no_culpables, mentirosos_fijos = [], []
@@ -293,29 +290,6 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
                                "(posicion, arma_inicial, no_culpable, mentiroso)")
         except KeyError as e:
             errores.append(f"{que}: falta el campo {e.args[0]!r}")
-
-    movimientos = espec.get("movimientos", [])
-    if not isinstance(movimientos, list):
-        errores.append("movimientos: tiene que ser una lista")
-        movimientos = []
-    for i, mov in enumerate(movimientos, 1):
-        que = f"movimientos {i}"
-        if not isinstance(mov, dict) or "persona" not in mov or not isinstance(mov.get("posiciones"), dict):
-            errores.append(f"{que}: tiene que tener 'persona' y 'posiciones' (hora -> sala)")
-            continue
-        p = nombre(mov["persona"], que)
-        puntos = []
-        for hora, s in mov["posiciones"].items():
-            t, s = instante(hora, que), sala(s, que)
-            if t is not None and s:
-                puntos.append((t, s))
-        puntos.sort()
-        if p and puntos:
-            personas_citadas.add(p)
-            # Entre dos horas indicadas, la persona se queda donde estaba
-            for k, (t, s) in enumerate(puntos):
-                hasta = puntos[k + 1][0] - 1 if k + 1 < len(puntos) else ultimo
-                posiciones += [[p, s, x] for x in range(t, hasta + 1)]
 
     # Una persona no puede estar en dos salas a la vez...
     donde = {}
@@ -415,6 +389,4 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         "tipos": dif["tipos"],
         "extra": dif["extra"],
         "num_testimonios": num_test,
-        # El v1 solo entiende testimonios at/2 y la hora exacta
-        "exigir_v1": dif["exigir_v1"] and intervalo is None,
     }

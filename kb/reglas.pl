@@ -109,32 +109,3 @@ actor(move(P, _, _), P).
 actor(take(P, _, _), P).
 actor(drop(P, _, _), P).
 actor(kill(P, _, _, _), P).
-
-% ---------------------------------------------------------------------
-%  4. Consultas útiles
-% ---------------------------------------------------------------------
-
-% donde_estaba(?Persona, ?T, ?Sala)
-donde_estaba(P, T, Sala) :-
-    instante(T),
-    persona(P),
-    holdsAt(at(P, Sala), T).
-
-% distancia(+A, +B, -N): número mínimo de puertas entre dos salas
-% (búsqueda en anchura). Útil para razonar sobre coartadas.
-distancia(A, A, 0) :- !.
-distancia(A, B, N) :-
-    distancia_bfs([A], [A], B, 1, N).
-
-distancia_bfs(Frontera, _Visitadas, B, D, D) :-
-    member(S, Frontera), conectada(S, B), !.
-distancia_bfs(Frontera, Visitadas, B, D, N) :-
-    findall(X,
-            ( member(S, Frontera), conectada(S, X),
-              \+ member(X, Visitadas) ),
-            Nuevas0),
-    sort(Nuevas0, Nuevas),
-    Nuevas \= [],
-    append(Visitadas, Nuevas, Visitadas2),
-    D2 is D + 1,
-    distancia_bfs(Nuevas, Visitadas2, B, D2, N).

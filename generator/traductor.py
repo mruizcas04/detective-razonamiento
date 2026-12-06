@@ -12,20 +12,17 @@ El LLM solo TRADUCE: no decide nada del caso. El bucle es:
 ejemplo, un escenario que no existe). Se muestran al usuario: asi el
 sistema no las ignora en silencio.
 
-Uso solo del traductor:
-    python -m generator.traductor "Hazme un caso dificil con 5 sospechosos"
-Uso traduciendo y generando:
+Uso desde la consola (traduce y genera):
     python -m generator --texto "Hazme un caso dificil con 5 sospechosos"
+La precision se mide con python -m generator.evaluar_traduccion.
 """
 
-import argparse
 import json
-import sys
 import unicodedata
 from dataclasses import dataclass, field
 
 from .especificacion import EspecificacionInvalida, completar
-from .llm import ClienteLLM, ErrorLLM
+from .llm import ClienteLLM
 
 MAX_INTENTOS = 3
 
@@ -160,38 +157,11 @@ def traducir(texto, catalogo, cliente=None, max_intentos=MAX_INTENTOS):
         espec, avisos, errores = revisar(respuesta, catalogo)
         historial.append(errores)
         if not errores:
-            return Traduccion(espec, [sin_tildes(a) for a in avisos], intento, historial)
+            # Los avisos se guardan tal cual (la web muestra tildes); la consola
+            # los imprime con sin_tildes.
+            return Traduccion(espec, [str(a) for a in avisos], intento, historial)
         mensajes += [{"role": "assistant", "content": respuesta},
                      {"role": "user", "content": MENSAJE_CORRECCION.format(
                          errores="\n".join(f"- {e}" for e in errores))}]
     raise TraduccionFallida(historial[-1], respuesta)
 
-
-def main(argv=None):
-    from . import prolog
-    ap = argparse.ArgumentParser(prog="python -m generator.traductor",
-                                 description="Traduce una peticion a especificacion de caso (JSON).")
-    ap.add_argument("texto", help="peticion en lenguaje natural")
-    ap.add_argument("--proveedor", help="groq, gemini, ollama, openrouter (por defecto, el del .env o groq)")
-    ap.add_argument("--modelo", help="modelo del proveedor")
-    args = ap.parse_args(argv)
-    try:
-        cliente = ClienteLLM(args.proveedor, args.modelo)
-        t = traducir(args.texto, prolog.catalogo(), cliente)
-    except ErrorLLM as e:
-        print(f"Error del LLM: {e}")
-        return 2
-    except TraduccionFallida as e:
-        print("No se ha conseguido una especificacion valida. Ultimos errores:")
-        for err in e.errores:
-            print(f"  - {err}")
-        return 1
-    print(f"Modelo: {cliente} | intentos: {t.intentos} | tokens: {cliente.tokens}")
-    for a in t.avisos:
-        print(f"Aviso: {a}")
-    print(sin_tildes(json.dumps(t.especificacion, ensure_ascii=False, indent=2)))
-    return 0
-
-
-if __name__ == "__main__":
-    sys.exit(main())

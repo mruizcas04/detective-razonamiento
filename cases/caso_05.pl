@@ -1,6 +1,6 @@
 :- encoding(utf8).
 % =====================================================================
-%  CASO 5: "La cuerda" (reparto máximo: 6 sospechosos y 5 armas;
+%  CASO 5: "La cuerda" (nivel difícil, reparto máximo: 6 sospechosos y 5 armas;
 %  una mentira y hora del crimen como intervalo)
 %  Escenario: la mansión
 %

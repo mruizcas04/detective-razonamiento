@@ -1,0 +1,4 @@
+# pip install -r requirements.txt   (con el venv activado)
+# Además hace falta SWI-Prolog instalado (swipl en el PATH).
+janus-swi>=1.5
+streamlit>=1.68      # interfaz (pestañas con .open y cambio de pestaña desde el código)

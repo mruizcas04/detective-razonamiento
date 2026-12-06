@@ -1,24 +1,25 @@
 :- encoding(utf8).
 % =====================================================================
 %  RESOLUTOR v2 (CLP(FD))
-%  Deduce el culpable a partir del caso, SIN ver la solución, igual que
-%  el v1, pero reconstruyendo la noche completa: la sala de cada persona
-%  y la posición de cada arma en cada instante.
+%  Deduce el culpable a partir del caso, SIN ver la solución,
+%  reconstruyendo la noche completa: la sala de cada persona y la
+%  posición de cada arma en cada instante. (El v1, que comparaba
+%  distancias entre pares de observaciones, está en el historial de git.)
 %
 %  Idea: cada dato desconocido de la noche es una variable de CLP(FD) y
 %  cada regla del mundo (reglas.pl) es una restricción. Un sospechoso
 %  PUDO hacerlo si existe al menos una noche completa que cumple todas
 %  las restricciones y en la que él mata a la víctima.
 %
-%  Abducción: igual que el v1, se busca el menor número de mentirosos
-%  que deja algún culpable posible. Los testimonios de los mentirosos
-%  no se usan (pueden ser verdad o mentira).
+%  Abducción: se busca el menor número de mentirosos que deja algún
+%  culpable posible. Los testimonios de los mentirosos no se usan
+%  (pueden ser verdad o mentira).
 %
 %  Es un módulo para que sus predicados auxiliares no choquen con los
-%  del v1 y se puedan cargar los dos a la vez. Los hechos del escenario
-%  y del caso (sala/1, testimonio/3, ...) se leen del módulo user.
+%  del generador. Los hechos del escenario y del caso (sala/1,
+%  testimonio/3, ...) se leen del módulo user.
 %
-%  Uso:  ?- resolver_v2.
+%  Uso (con cargar.pl):  ?- resolver('cases/caso_01.pl').
 % =====================================================================
 
 :- module(resolutor_v2,
@@ -37,7 +38,7 @@
 :- use_module(library(ordsets)).
 :- use_module(library(aggregate)).
 
-% Máximo de mentirosos que se consideran (como en el v1)
+% Máximo de mentirosos que se consideran (limita la búsqueda)
 max_mentiras(2).
 
 % ---------------------------------------------------------------------
@@ -124,7 +125,7 @@ testimonios_creidos(Ms, Hechos) :-
 %             mata en cada intervalo.
 %   Tc        instante del crimen. No es una variable de CLP(FD): si el
 %             forense da un intervalo, se crea un modelo para cada hora
-%             posible (ver existe_noche/3).
+%             posible (ver modelos/3).
 %
 % Los eventos (move, take, drop, kill) no son variables: se deducen
 % comparando el instante T con T+1. Por ejemplo, si la sala de Ana
@@ -408,19 +409,11 @@ imponer_condicion(noche(_, ArmasM, _, _, _), arma(A, T, lleva(P))) :-
 % cadena de restricciones entre instantes seguidos), así que el resto
 % se asigna casi sin volver atrás.
 
-% existe_noche(+Hechos, +Condiciones, -Noche)
+% completar_condiciones(+Conds, -Tc, -Conds1): fija culpable y hora.
 % Si las condiciones no dicen quién es el culpable o a qué hora fue el
 % crimen, se prueba con cada sospechoso y cada hora posible (para
 % ordenar las variables hay que saber quién es el culpable, y la hora
 % del crimen decide qué restricciones se crean).
-existe_noche(Hechos, Conds, M) :-
-    once(( completar_condiciones(Conds, Tc, Conds1),
-           crear_modelo(Hechos, Tc, M),
-           maplist(imponer_condicion(M), Conds1),
-           variables(M, Conds1, Vs),
-           labeling([], Vs) )).
-
-% completar_condiciones(+Conds, -Tc, -Conds1): fija culpable y hora
 completar_condiciones(Conds, Tc, Conds1) :-
     (   memberchk(culpable(_), Conds)
     ->  Conds0 = Conds
@@ -433,9 +426,10 @@ completar_condiciones(Conds, Tc, Conds1) :-
     ;   horas_crimen(Ts), member(Tc, Ts), Conds1 = [hora_crimen(Tc)|Conds0]
     ).
 
-% Como existe_noche/3, pero prefiere noches "tranquilas": primero
-% intenta que nadie haga nada (acciones a 0) y solo activa una acción
-% si hace falta. Se usa para mostrar una noche al usuario.
+% noche_tranquila(+Hechos, +Condiciones, -Noche): una noche completa que
+% cumple los hechos y las condiciones. Prefiere noches "tranquilas":
+% primero intenta que nadie haga nada (acciones a 0) y solo activa una
+% acción si hace falta. Se usa para mostrar una noche al usuario.
 noche_tranquila(Hechos, Conds, M) :-
     once(( completar_condiciones(Conds, Tc, Conds1),
            crear_modelo(Hechos, Tc, M),
@@ -551,16 +545,11 @@ combinacion(0, _, []) :- !.
 combinacion(K, [X|Xs], [X|Ys]) :- K1 is K - 1, combinacion(K1, Xs, Ys).
 combinacion(K, [_|Xs], Ys) :- K > 0, combinacion(K, Xs, Ys).
 
-% C pudo ser el culpable si los mentirosos son Ms
-puede_ser_culpable(Ms, C) :-
-    hechos(Ms, Hs),
-    existe_noche(Hs, [culpable(C)], _).
-
-% culpables_posibles(+Ms, -Cs): todos los sospechosos que pudieron ser
-% el culpable si los mentirosos son Ms (en el orden en que los declara
-% el caso). Da lo mismo que probar puede_ser_culpable/2 con cada uno,
-% pero crea un solo modelo por hora posible del crimen, con el culpable
-% como variable:
+% culpables_posibles(+Bases, +Ms, -Cs): todos los sospechosos que
+% pudieron ser el culpable si los mentirosos son Ms (en el orden en que
+% los declara el caso). En vez de crear un modelo para cada sospechoso,
+% usa un solo modelo por hora posible del crimen, con el culpable como
+% variable:
 %   - si la propagación ya falla, no hay ninguna noche con esos
 %     mentirosos y no hace falta probar a nadie;
 %   - si no, el dominio de la variable Culpable dice qué sospechosos
@@ -569,10 +558,6 @@ puede_ser_culpable(Ms, C) :-
 % Los modelos base (reglas, pistas y estado inicial, sin testimonios)
 % se construyen una vez y sirven para todas las hipótesis de mentirosos:
 % los testimonios de cada hipótesis se añaden dentro de findall/3.
-culpables_posibles(Ms, Cs) :-
-    bases_abduccion(Bases),
-    culpables_posibles(Bases, Ms, Cs).
-
 bases_abduccion(Bases) :-
     hechos_iniciales(H0),
     modelos(H0, [], Bases).
@@ -608,8 +593,8 @@ explicaciones_v2(Expls) :-
     !.
 explicaciones_v2([]).
 
-% solucion_unica_v2(-Culpable, -Mentirosos): mismo contrato que
-% solucion_unica/2 del v1.
+% solucion_unica_v2(-Culpable, -Mentirosos): el caso tiene un único
+% culpable posible (lo usan el generador y las pruebas).
 solucion_unica_v2(C, Ms) :-
     explicaciones_v2(Expls),
     findall(C1, member(_-C1, Expls), Cs0),
@@ -811,205 +796,17 @@ eventos(noche(Pos, ArmasM, IC, _, Tc), Eventos) :-
     findall(happens(Ev, T), member(T-Ev, E), Eventos).
 
 % ---------------------------------------------------------------------
-%  8. Explicaciones para el usuario
+%  8. Resumen en la consola (la interfaz web lo explica con detalle)
 % ---------------------------------------------------------------------
 resolver_v2 :-
-    (   crimen_v2(SC, Arma, V, _)
-    ->  true
-    ;   format("Faltan pistas del crimen (cuerpo, hora o arma)~n"), fail
-    ),
-    horas_crimen(Ts),
-    texto_horas(Ts, Hc),
-    format("~n=== El crimen ===~n"),
-    format("  Victima: ~w | Sala: ~w | Hora: ~w | Arma: ~w~n",
-           [V, SC, Hc, Arma]),
     explicaciones_v2(Expls),
     (   Expls == []
-    ->  format("~n=== Si todos dicen la verdad ===~n"),
-        explicar_hipotesis([]),
-        max_mentiras(Max),
-        format("~nNo hay ninguna explicacion con ~w mentirosos o menos.~n", [Max])
-    ;   Expls = [Ms0-_|_],
-        (   Ms0 \== []
-        ->  format("~n=== Si todos dicen la verdad ===~n"),
-            explicar_hipotesis([]),
-            format("  Nadie pudo hacerlo: alguien miente.~n")
-        ;   true
-        ),
-        format("~n=== Explicacion mas sencilla ===~n"),
-        findall(Ms, member(Ms-_, Expls), Hs0), sort(Hs0, Hs),
-        forall(member(Ms, Hs), explicar_hipotesis(Ms)),
+    ->  max_mentiras(Max),
+        format("No hay ninguna explicacion con ~w mentirosos o menos.~n", [Max])
+    ;   forall(member(Ms-C, Expls), format("Si mienten ~w, pudo ser ~w~n", [Ms, C])),
         findall(C, member(_-C, Expls), Cs0), sort(Cs0, Cs),
-        format("~n=== Veredicto ===~n"),
         (   Cs = [C]
-        ->  format("  Culpable: ~w~n", [C]),
-            forall(member(Ms-C, Expls),
-                   ( mostrar_tablero(Ms, C), mostrar_noche(Ms, C) ))
-        ;   format("  El caso NO tiene solucion unica. Posibles culpables: ~w~n", [Cs])
+        ->  format("Culpable: ~w~n", [C])
+        ;   format("El caso NO tiene solucion unica. Posibles culpables: ~w~n", [Cs])
         )
     ).
-
-explicar_hipotesis(Ms) :-
-    texto_mentirosos(Ms, TM),
-    format("  Mienten: ~w~n", [TM]),
-    hechos(Ms, Hs),
-    (   nucleo(Hs, [], Nucleo)            % solo si no hay ninguna noche
-    ->  format("    Los hechos se contradicen: no hay ninguna noche posible con~n"),
-        escribir_hechos(Nucleo)
-    ;   forall(sospechoso(P), explicar_sospechoso(Ms, P))
-    ).
-
-explicar_sospechoso(Ms, P) :-
-    (   puede_ser_culpable(Ms, P)
-    ->  format("    ~w: PUDO HACERLO~n", [P])
-    ;   motivo_v2(Ms, P, Nucleo),
-        format("    ~w: descartado, no pudo hacerlo si a la vez~n", [P]),
-        escribir_hechos(Nucleo)
-    ).
-
-escribir_hechos([]) :-
-    format("      - (bastan las pistas de la policia)~n").
-escribir_hechos([H|Hs]) :-
-    forall(member(X, [H|Hs]),
-           ( texto_hecho(X, Txt), format("      - ~w~n", [Txt]) )).
-
-texto_hecho(ini_pos(P, S), Txt) :-
-    format(atom(Txt), 'a las 21:00 ~w estaba en ~w (al empezar la noche)', [P, S]).
-texto_hecho(ini_arma(A, S), Txt) :-
-    format(atom(Txt), 'a las 21:00 el arma ~w estaba en ~w (al empezar la noche)', [A, S]).
-texto_hecho(testimonio(W, F, T), Txt) :-
-    hora(T, H),
-    texto_afirmacion(F, W, Frase),
-    format(atom(Txt), '~w dice que a las ~w ~w', [W, H, Frase]).
-
-% texto_afirmacion(+Afirmacion, +Testigo, -Frase)
-texto_afirmacion(at(W, S), W, F) :- !,
-    format(atom(F), 'estaba en ~w', [S]).
-texto_afirmacion(at(P, S), _, F) :-
-    format(atom(F), 'estaba en ~w con ~w', [S, P]).
-texto_afirmacion(no(at(W, S)), W, F) :- !,
-    format(atom(F), 'no estaba en ~w', [S]).
-texto_afirmacion(no(at(P, S)), _, F) :-
-    format(atom(F), 'estaba en ~w y ~w no estaba alli', [S, P]).
-texto_afirmacion(solo(S), _, F) :-
-    format(atom(F), 'estaba en ~w y no habia nadie mas', [S]).
-texto_afirmacion(arma_en(A, S), _, F) :-
-    format(atom(F), 'estaba en ~w y el arma ~w estaba alli', [S, A]).
-texto_afirmacion(no(arma_en(A, S)), _, F) :-
-    format(atom(F), 'estaba en ~w y el arma ~w no estaba alli', [S, A]).
-texto_afirmacion(has(W, A), W, F) :- !,
-    format(atom(F), 'llevaba el arma ~w', [A]).
-texto_afirmacion(has(P, A), _, F) :-
-    format(atom(F), 'estaba con ~w y ~w llevaba el arma ~w', [P, P, A]).
-
-texto_mentirosos([], nadie) :- !.
-texto_mentirosos(Ms, Txt) :- atomic_list_concat(Ms, ', ', Txt).
-
-% texto_horas(+Ts, -Txt): '22:30' o 'entre 22:00 y 22:30'
-texto_horas([T], H) :- !, hora(T, H).
-texto_horas(Ts, Txt) :-
-    min_list(Ts, T1), max_list(Ts, T2),
-    hora(T1, H1), hora(T2, H2),
-    format(atom(Txt), 'entre ~w y ~w', [H1, H2]).
-
-mostrar_tablero(Ms, C) :-
-    tablero_v2(Ms, C, tablero(FilasP, FilasA, Horas)),
-    texto_mentirosos(Ms, TM),
-    format("~n=== Reconstruccion de la noche (mienten: ~w; culpable: ~w) ===~n", [TM, C]),
-    format("  Donde pudo estar cada persona y cada arma. Con varias opciones,~n"),
-    format("  los hechos del caso no permiten saber cual fue (marcado con ?).~n"),
-    horas_crimen(TsForense),
-    (   TsForense = [_, _|_]
-    ->  maplist(hora, Horas, HsTxt),
-        atomic_list_concat(HsTxt, ' / ', HTxt),
-        format("~n  Hora del crimen: ~w~n", [HTxt])
-    ;   true
-    ),
-    crimen_v2(_, _, V, _),
-    format("~n  Personas~n"),
-    forall(member(P-Fila, FilasP),
-           ( estado_vida(P, V, Horas, Fila, Fila1), escribir_fila(P, Fila1) )),
-    format("~n  Armas~n"),
-    forall(member(A-Fila, FilasA), escribir_fila(A, Fila)),
-    armas(Todas),
-    pairs_keys(FilasA, ConFila),
-    subtract(Todas, ConFila, SinDatos),
-    (   SinDatos == []
-    ->  true
-    ;   atomic_list_concat(SinDatos, ', ', TxtSD),
-        format("    sin datos (ningun hecho habla de ellas despues de las 21:00): ~w~n", [TxtSD])
-    ).
-
-% Marca los instantes en los que la víctima ya está muerta (o puede
-% estarlo, si no se sabe exactamente a qué hora fue el crimen)
-estado_vida(P, V, Horas, Fila, Fila1) :-
-    min_list(Horas, TMin), max_list(Horas, TMax),
-    findall(T-(Ops-Estado),
-            ( member(T-Ops, Fila),
-              (   P == V, T > TMax -> Estado = muerto
-              ;   P == V, T > TMin -> Estado = quiza_muerto
-              ;   Estado = vivo
-              ) ),
-            Fila1).
-
-escribir_fila(Nombre, Fila) :-
-    format("    ~w~n", [Nombre]),
-    tramos(Fila, Tramos),
-    forall(member(tramo(T0, T1, Ops), Tramos), escribir_tramo(T0, T1, Ops)).
-
-% tramos(+[T-Ops...], -Tramos): junta instantes seguidos con lo mismo
-tramos([], []).
-tramos([T-Ops|R], [tramo(T, TF, Ops)|Ts]) :-
-    mismo_tramo(Ops, R, T, TF, Resto),
-    tramos(Resto, Ts).
-
-mismo_tramo(Ops, [T1-Ops1|R], _, TF, Resto) :-
-    Ops1 == Ops, !,
-    mismo_tramo(Ops, R, T1, TF, Resto).
-mismo_tramo(_, R, T, T, R).
-
-escribir_tramo(T0, T1, Ops0) :-
-    hora(T0, H0),
-    (   T0 =:= T1
-    ->  Rango = H0
-    ;   hora(T1, H1), format(atom(Rango), '~w-~w', [H0, H1])
-    ),
-    (   Ops0 = Ops-Estado                       % fila de una persona
-    ->  texto_salas(Ops, Txt),
-        (   Estado == muerto       -> Sufijo = ' (muerto)'
-        ;   Estado == quiza_muerto -> Sufijo = ' (vivo o muerto)'
-        ;   Sufijo = ''
-        )
-    ;   Ops = Ops0,                             % fila de un arma
-        texto_arma(Ops, Txt),
-        Sufijo = ''
-    ),
-    (   Ops = [_, _|_] -> Duda = '  ?' ; Duda = '' ),
-    format("      ~w~t~20|~w~w~w~n", [Rango, Txt, Sufijo, Duda]).
-
-% "salon / vestibulo", o "cualquier sala" si son todas
-texto_salas(Ss, Txt) :-
-    (   salas(Todas), msort(Ss, Orden), msort(Todas, Orden)
-    ->  Txt = 'cualquier sala'
-    ;   atomic_list_concat(Ss, ' / ', Txt)
-    ).
-
-% "en cocina / comedor, o la lleva luis / marta"
-texto_arma(Ops, Txt) :-
-    findall(S, member(sala(S), Ops), Ss),
-    findall(P, member(lleva(P), Ops), Ps),
-    (   Ss == [] -> Partes0 = []
-    ;   texto_salas(Ss, TS), format(atom(T1), 'en ~w', [TS]), Partes0 = [T1]
-    ),
-    (   Ps == [] -> Partes = Partes0
-    ;   atomic_list_concat(Ps, ' / ', TP),
-        format(atom(T2), 'la lleva ~w', [TP]),
-        append(Partes0, [T2], Partes)
-    ),
-    atomic_list_concat(Partes, ', o ', Txt).
-
-mostrar_noche(Ms, C) :-
-    noche_v2(Ms, C, Eventos),
-    format("~n=== Una noche completa compatible con el caso (puede haber otras) ===~n"),
-    forall(member(happens(E, T), Eventos),
-           ( hora(T, H), format("  ~w  ~w~n", [H, E]) )).

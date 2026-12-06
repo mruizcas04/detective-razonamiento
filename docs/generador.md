@@ -3,7 +3,7 @@
 Ficheros:
 - `generator/` (Python): `especificacion.py`, `prolog.py`, `__main__.py`
 - `kb/generador.pl` (Prolog)
-- `generar.pl`: cargador para Python
+- `cargar.pl`: carga todo el sistema (también lo usa Python)
 
 Uso:
 
@@ -54,7 +54,7 @@ plan (JSON completo: reparto, nº de mentirosos, tipos de testimonio, anchura de
             6. comprobación final ◄─ 5. minimizar (+ redundancia en fácil) ◄─┘
    │
    ▼
-caso_XX.pl + solucion_XX.pl + enunciado + resumen
+caso_XX.pl + solucion_XX.pl + resumen
 ```
 
 ### 0. Validar y completar (Python)
@@ -163,9 +163,7 @@ En los casos **fáciles** se devuelven después algunos testimonios de los que s
 1. `explicaciones_v2/1` da las explicaciones con el menor número de mentirosos;
 2. todas tienen el mismo culpable, el real;
 3. la explicación real (los mentirosos reales) está entre ellas, así que el número mínimo de
-   mentirosos coincide con el real;
-4. en los fáciles, además, el v1 llega al mismo culpable (se resuelve con razonamiento de
-   distancias).
+   mentirosos coincide con el real.
 
 Al final se ejecuta `comprobar` (verificacion.pl) sobre el caso y la historia, y se cuentan los
 `ERROR`: tiene que dar 0.
@@ -182,15 +180,16 @@ tablero (ver `docs/resolutor_v2.md`).
 
 Semillas 1–5 de cada ejemplo de `generator/ejemplos/` (portátil normal):
 
-| Dificultad | Casos válidos | Intentos | Tiempo por caso | Testimonios | v1 |
+| Dificultad | Casos válidos | Intentos | Tiempo por caso | Testimonios | v1 (ya quitado) |
 |---|---|---|---|---|---|
-| fácil | 5/5 | 1 | 0,4–2,7 s | 4–5 (`at`) | resuelve los 5 |
-| media | 5/5 | 1 | 6–21 s | 3–6 (`at`, `no_at`, `solo`) | no llega a solución única |
-| difícil | 5/5 | 1–2 | 23–92 s | 6–11 (todos los tipos) | no llega a solución única |
+| fácil | 5/5 | 1 | 0,4–2,7 s | 4–5 (`at`) | resolvía los 5 |
+| media | 5/5 | 1 | 6–21 s | 3–6 (`at`, `no_at`, `solo`) | no llegaba a solución única |
+| difícil | 5/5 | 1–2 | 23–92 s | 6–11 (todos los tipos) | no llegaba a solución única |
 
-Los 15 casos pasan además `pruebas.pl` (50 pruebas, 0 fallos): la solución pasa `comprobar`, el
-resolutor v2 (y el v1 en los fáciles) llega al culpable y la noche que reconstruye el v2 pasa
-`comprobar`. En `generados/` hay dos casos de cada dificultad.
+(Medido cuando los casos fáciles tenían que resolverse también con el v1.)
+
+Los 15 casos pasaron además `pruebas.pl`: la solución pasa `comprobar`, el resolutor llega al
+culpable y la noche que reconstruye pasa `comprobar`. En `generados/` hay dos casos de cada dificultad.
 
 El tiempo crece con la dificultad porque cada comprobación de validez prueba más hipótesis de
 mentirosos: 1 con 0 mentirosos; 1 + n con 1; 1 + n + n(n−1)/2 con 2, para n testigos.

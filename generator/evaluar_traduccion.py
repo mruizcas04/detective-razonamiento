@@ -103,7 +103,7 @@ def main(argv=None):
             print(f"        esperado: {esperado}")
             print(f"        obtenido: {obtenido}" + ("" if not p.get("avisos") or avisos else "  (sin avisos)"))
             for a in avisos:
-                print(f"        aviso: {a}")
+                print(f"        aviso: {sin_tildes(a)}")
 
     n = len(pruebas)
     print(f"\nModelo: {cliente}")

@@ -23,7 +23,7 @@
 %  (menor número de mentirosos) da siempre el mismo culpable, el real, y
 %  la explicación real (los mentirosos reales) está entre ellas.
 %
-%  Uso desde Prolog (cargando generar.pl):
+%  Uso desde Prolog (cargando cargar.pl):
 %     ?- generar_json('{"victima": "conde", ...}', Salida).
 %  Desde Python: generator/ (python -m generator ...).
 % =====================================================================
@@ -346,8 +346,7 @@ guardar_historia(M, C, Ms) :-
 elegir_testimonios(Plan, Crimen, Ms, Final) :-
     campo(tipos, Plan, Tipos),
     Crimen = crimen(C, _, _, _, _),
-    (   campo(exigir_v1, Plan, true) -> V1 = true ; V1 = false ),
-    Ctx = ctx(C, Ms, V1),
+    Ctx = ctx(C, Ms),
     reserva(Tipos, Crimen, Reserva0),
     mentiras(Ms, Tipos, Crimen, Mentiras),
     % El mentiroso no dice también la verdad sobre el mismo instante en
@@ -466,19 +465,14 @@ opcion_mentira(L, Tipos, crimen(C, _, SalaC, _, Tc), T, F) :-
 % ----- Validez -----
 % valido(+Ctx, +Mentiras, +Verdaderos): con esos testimonios, la
 % explicación más sencilla del resolutor v2 da un único culpable (el
-% real) y la explicación real está entre las más sencillas. En los casos
-% fáciles se exige además que el v1 llegue al mismo culpable.
-valido(ctx(C, Ms, V1), Mentiras, Verdaderos) :-
+% real) y la explicación real está entre las más sencillas.
+valido(ctx(C, Ms), Mentiras, Verdaderos) :-
     append(Mentiras, Verdaderos, Todos),
     poner_testimonios(Todos),
     resolutor_v2:explicaciones_v2(Expls),
     Expls \== [],
     forall(member(_-C1, Expls), C1 == C),
-    memberchk(Ms-C, Expls),
-    (   V1 == true
-    ->  user:solucion_unica(Cv1, _), Cv1 == C
-    ;   true
-    ).
+    memberchk(Ms-C, Expls).
 
 poner_testimonios(Ts) :-
     retractall(user:testimonio(_, _, _)),
@@ -554,22 +548,20 @@ primeros(N, L, P) :-
 resultado(Plan, caso(crimen(C, V, SalaC, ArmaC, Tc), Ms, PistaHora, Ts),
           Intento, Segundos, Res) :-
     poner_testimonios(Ts),
-    errores_comprobar(Errores),
-    (   user:solucion_unica(Cv1, _) -> V1 = Cv1 ; V1 = 'sin solucion unica' ),
+    user:lineas_error(LsError),              % verificacion.pl
+    length(LsError, Errores),
     length(Ts, NT),
     findall(Tipo, ( member(testimonio(_, F, _), Ts), tipo(F, Tipo) ), Tipos0),
     sort(Tipos0, Tipos),
     user:hora(Tc, HoraC),
     texto_pista_hora(PistaHora, TxtHora),
-    enunciado(Lineas),
-    atomic_list_concat(Lineas, '\n', Enunciado),
-    with_output_to(string(TextoCaso), escribir_caso(Plan, Lineas)),
+    with_output_to(string(TextoCaso), escribir_caso(Plan)),
     with_output_to(string(TextoSol), escribir_solucion),
-    Res = _{caso: TextoCaso, solucion: TextoSol, enunciado: Enunciado,
+    Res = _{caso: TextoCaso, solucion: TextoSol,
             culpable: C, mentirosos: Ms, victima: V, sala_crimen: SalaC,
             arma_crimen: ArmaC, hora_crimen: HoraC, pista_hora: TxtHora,
             num_testimonios: NT, tipos: Tipos, intentos: Intento,
-            segundos: Segundos, v1: V1, errores_comprobar: Errores}.
+            segundos: Segundos, errores_comprobar: Errores}.
 
 tipo(at(_, _), at).
 tipo(no(at(_, _)), no_at).
@@ -578,45 +570,19 @@ tipo(arma_en(_, _), arma_en).
 tipo(no(arma_en(_, _)), no_arma_en).
 tipo(has(_, _), has).
 
-% Ejecuta comprobar (verificacion.pl) sin mostrarlo y cuenta los ERROR
-errores_comprobar(N) :-
-    with_output_to(string(S), user:comprobar),
-    split_string(S, "\n", "", Lineas),
-    include(linea_con_error, Lineas, Errores),
-    length(Errores, N).
-
-linea_con_error(L) :- sub_string(L, _, _, _, "ERROR").
-
 texto_pista_hora(hora_crimen(T), Txt) :-
     user:hora(T, H), format(atom(Txt), 'a las ~w', [H]).
 texto_pista_hora(hora_crimen(T1, T2), Txt) :-
     user:hora(T1, H1), user:hora(T2, H2),
     format(atom(Txt), 'entre las ~w y las ~w', [H1, H2]).
 
-% Enunciado en lenguaje natural (plantillas del resolutor v2)
-enunciado([L1, L2|Ls]) :-
-    user:pista(cuerpo(V, S, Tb)), user:hora(Tb, Hb),
-    user:pista(arma_homicida(A)),
-    (   user:pista(hora_crimen(Tc)) -> PH = hora_crimen(Tc)
-    ;   user:pista(hora_crimen(T1, T2)), PH = hora_crimen(T1, T2)
-    ),
-    texto_pista_hora(PH, TxtHora),
-    format(atom(L1), 'A las ~w aparece el cuerpo de ~w en ~w.', [Hb, V, S]),
-    format(atom(L2), 'El forense situa la muerte ~w. El arma es ~w.', [TxtHora, A]),
-    findall(L, ( user:testimonio(W, F, T),
-                 resolutor_v2:texto_hecho(testimonio(W, F, T), Txt),
-                 format(atom(L), '- ~w.', [Txt]) ),
-            Ls).
-
-escribir_caso(Plan, Lineas) :-
+escribir_caso(Plan) :-
     campo(dificultad, Plan, Dif),
     campo(semilla, Plan, Semilla),
     format(":- encoding(utf8).~n"),
     format("% =====================================================================~n"),
     format("%  CASO GENERADO (dificultad: ~w, semilla: ~w)~n", [Dif, Semilla]),
-    format("%~n%  Enunciado:~n"),
-    forall(member(L, Lineas), format("%   ~w~n", [L])),
-    format("%~n%  Lo que paso de verdad esta en el fichero de solucion.~n"),
+    format("%  Lo que paso de verdad esta en el fichero de solucion.~n"),
     format("% =====================================================================~n~n"),
     format("% ---------- Reparto ----------~n"),
     forall(user:victima(V), format("~q.~n", [victima(V)])),

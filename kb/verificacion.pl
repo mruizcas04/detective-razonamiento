@@ -16,9 +16,16 @@ comprobar :-
     format("~n=== 3. Pistas ===~n"),
     comprobar_pistas,
     format("~n=== 4. Culpable ===~n"),
-    comprobar_culpable,
-    format("~n=== 5. Tablero: quien estaba donde ===~n"),
-    mostrar_tablero.
+    comprobar_culpable.
+
+% lineas_error(-Ls): ejecuta comprobar sin mostrarlo y devuelve las
+% líneas con ERROR (lo usan las pruebas y el generador)
+lineas_error(Ls) :-
+    with_output_to(string(S), comprobar),
+    split_string(S, "\n", "", Lineas),
+    include(con_error, Lineas, Ls).
+
+con_error(L) :- sub_string(L, _, _, _, "ERROR").
 
 % ---------- 0. Reparto ----------
 % El caso declara su reparto (victima/1, sospechoso/1, arma/1). Se
@@ -191,26 +198,4 @@ comprobar_culpable :-
     (   culpable(C), happens(kill(C, _, _, _), _)
     ->  format("  ok    ~w comete el crimen~n", [C])
     ;   format("  ERROR el culpable declarado no comete el crimen~n")
-    ).
-
-% ---------- 5. Tablero ----------
-mostrar_tablero :-
-    forall(instante(T), mostrar_instante(T)).
-
-mostrar_instante(T) :-
-    hora(T, H),
-    format("  ~w |", [H]),
-    forall(( sala(S),
-             findall(Nombre,
-                     ( persona(P), holdsAt(at(P, S), T), nombre(P, T, Nombre) ),
-                     Ps),
-             Ps \= [] ),
-           ( atomic_list_concat(Ps, ', ', Texto),
-             format(" ~w: ~w |", [S, Texto]) )),
-    nl.
-
-nombre(P, T, Nombre) :-
-    (   holdsAt(alive(P), T)
-    ->  Nombre = P
-    ;   format(atom(Nombre), '~w (muerto)', [P])
     ).

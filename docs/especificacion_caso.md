@@ -42,7 +42,6 @@ sospechosos `ana`, `luis`, `marta`, `pablo`, `elena`, `jorge`, `sofia`, `diego`;
 | `sala_crimen` | sala | debe existir en el escenario | 2 |
 | `hora_crimen` | `"HH:MM"` o `["HH:MM", "HH:MM"]` | hora real del crimen, o intervalo que da el forense (ver abajo) | 2 |
 | `hechos_fijos` | lista de hechos | ver abajo | 3 |
-| `movimientos` | lista completa | ver abajo; si se da, nivel 4 | 4 |
 
 ### Hora del crimen
 
@@ -67,7 +66,6 @@ caso generado. Así, en la evaluación, se puede comprobar que un caso "difícil
 | Hora del crimen | exacta | intervalo de 2 instantes (30 min) | intervalo de 3 instantes (45 min) |
 | Tipos de testimonio | `at` | + `no(at)`, `solo` | todos, también de armas (`arma_en`, `no(arma_en)`, `has`) |
 | Testimonios | sobran (hay redundancia) | mínimos | mínimos |
-| ¿Lo resuelve el v1? | sí | da igual | no (hace falta el v2) |
 
 - **Testimonios mínimos:** el generador produce muchos testimonios verdaderos y luego quita, uno
   a uno, los que no hacen falta para que el culpable siga siendo único (la misma técnica de
@@ -86,17 +84,6 @@ Estructurados, nunca texto libre, para que el generador los pueda convertir en r
 {"tipo": "no_culpable", "persona": "luis"}
 {"tipo": "mentiroso", "persona": "marta"}
 ```
-
-## Movimientos (nivel 4)
-
-La historia real completa de todos los personajes, **sin el crimen**: el generador elige
-el culpable entre quienes tuvieron oportunidad y añade los eventos `take` y `kill`.
-
-```json
-{"persona": "ana", "posiciones": {"21:00": "salon", "21:45": "vestibulo", "22:00": "biblioteca"}}
-```
-
-Entre dos horas indicadas, la persona se queda donde estaba.
 
 ## Ejemplo completo
 

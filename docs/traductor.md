@@ -8,7 +8,6 @@ Ficheros:
 Uso:
 
 ```bash
-python -m generator.traductor "Hazme un caso dificil con 5 sospechosos"   # solo traduce
 python -m generator --texto "Hazme un caso dificil con 5 sospechosos"      # traduce y genera
 python -m generator.evaluar_traduccion [--modelo openai/gpt-oss-20b]      # precisión
 ```
