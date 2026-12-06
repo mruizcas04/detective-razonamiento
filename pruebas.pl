@@ -7,9 +7,10 @@
 %
 %  Para cada caso_XX.pl con su solucion_XX.pl:
 %   1. comprobar: la solución respeta las reglas y cuadra con el caso.
-%   2. El resolutor, sin ver la solución, llega a su culpable.
+%   2. El resolutor, sin ver la solución, llega a su culpable y su arma.
 %   3. Prueba cruzada: la noche que reconstruye el resolutor pasa
-%      comprobar (el modelo CLP(FD) y el Event Calculus coinciden).
+%      comprobar (los recorridos del resolutor y el Event Calculus
+%      coinciden).
 % =====================================================================
 
 :- consult(cargar).
@@ -35,17 +36,19 @@ probar_caso(FCaso, [R1, R2, R3]) :-
     interfaz:anadir_hechos(FSol),
     sin_errores('comprobar(solucion) sin ERROR', R1),
     culpable(Real),
+    once(happens(kill(_, _, ArmaReal, _), _)),
     % --- 2. El resolutor, cargando solo el caso
     cargar_caso(FCaso),
     statistics(cputime, T0),
-    (   solucion_unica_v2(C, Ms) -> true ; C = 'sin solucion unica' ),
+    (   solucion_unica(C, A, Ms) -> true ; C = 'sin solucion unica', A = '-' ),
     statistics(cputime, T1),
     Seg is T1 - T0,
-    format(atom(Desc), 'resolutor: ~w (esperado ~w, ~2f s)', [C, Real, Seg]),
-    prueba(Desc, C == Real, R2),
+    format(atom(Desc), 'resolutor: ~w con ~w (esperado ~w con ~w, ~2f s)',
+           [C, A, Real, ArmaReal, Seg]),
+    prueba(Desc, C-A == Real-ArmaReal, R2),
     % --- 3. Prueba cruzada
     (   nonvar(Ms)
-    ->  noche_v2(Ms, C, Eventos),
+    ->  noche(Ms, C, A, Eventos),
         forall(member(E, Eventos), assertz(E)),
         assertz(culpable(C)),
         forall(member(M, Ms), assertz(mentiroso(M))),

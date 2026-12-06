@@ -136,8 +136,7 @@ def _dibujo_salas(salas, puertas, sala_crimen):
 def fotograma_inicial(caso):
     donde = {x["persona"]: x["sala"] for x in caso["personas_inicio"]}
     personas = [(p, [donde[p]], "vivo") for p in [caso["victima"]] + caso["sospechosos"]]
-    armas = [(a["arma"], [("lleva", a["persona"]) if a.get("persona") else ("sala", a["sala"])])
-             for a in caso["armas_inicio"]]
+    armas = [(a["arma"], [("sala", a["sala"])]) for a in caso["armas_inicio"]]
     return {"personas": personas, "armas": armas}
 
 
@@ -155,8 +154,6 @@ def fotogramas_noche(noche):
 
 def fotogramas_tablero(tablero, caso):
     """La reconstrucción del resolutor: lo que es posible en cada instante."""
-    inicio = fotograma_inicial(caso)
-    armas_inicio = dict(inicio["armas"])
     fotos = []
     for t in range(len(caso["horas"])):
         personas = [(f["persona"], f["celdas"][t]["salas"], f["celdas"][t]["vida"])
@@ -164,9 +161,6 @@ def fotogramas_tablero(tablero, caso):
         armas = [(f["arma"], [("lleva", e["lleva"]) if "lleva" in e else ("sala", e["sala"])
                               for e in f["celdas"][t]["estados"]])
                  for f in tablero["armas"]]
-        # Armas de las que ningún hecho dice nada: solo se sabe dónde empezaron
-        for a in tablero["armas_sin_datos"]:
-            armas.append((a, armas_inicio[a] if t == 0 else []))
         fotos.append({"personas": personas, "armas": armas})
     return fotos
 

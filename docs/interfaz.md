@@ -20,11 +20,11 @@ generator/prolog.py    consulta(caso, que, ...)  con un cerrojo
         │
 kb/interfaz.pl         interfaz:consulta_json(Fichero, Peticion, Salida)
         │
-resolutor_v2, reglas, verificacion  (los mismos predicados que en consola)
+resolutor, reglas, verificacion  (los mismos predicados que en consola)
 ```
 
 - **Prolog devuelve términos, no frases.** `kb/interfaz.pl` convierte lo que dan los
-  predicados del v2 (`explicaciones_v2/1`, `motivo_v2/3`, `tablero_v2/3`, `noche_v2/3`) a JSON
+  predicados del resolutor (`explicaciones/1`, `motivo/3`, `tablero/4`) a JSON
   estructurado (`{"tipo": "solo", "sala": "salon"}`), y Python escribe la frase. Así las frases
   pueden llevar tildes y artículos sin tocar la base de conocimiento.
 - **Un caso cada vez.** Prolog guarda el caso en el módulo `user`. Cada petición borra el caso
@@ -41,10 +41,10 @@ resolutor_v2, reglas, verificacion  (los mismos predicados que en consola)
 | `que` | Datos | Devuelve | Usa |
 |---|---|---|---|
 | `caso` | | reparto, mapa, estado inicial, testimonios, pistas | hechos del caso |
-| `veredicto` | | explicaciones más sencillas, culpable único (o `null`) | `explicaciones_v2/1` |
-| `contradiccion` | | si nadie mintiera, hechos que no pueden ser ciertos a la vez | `nucleo/3` |
-| `motivos` | `mentirosos` | para cada sospechoso: pudo, o el núcleo que lo descarta | `culpables_posibles/3`, `motivo_v2/3` |
-| `tablero` | `mentirosos`, `culpable` | salas posibles de cada persona y arma en cada instante | `tablero_v2/3` |
+| `veredicto` | | explicaciones más sencillas; culpable y arma únicos (o `null`) | `explicaciones/1` |
+| `contradiccion` | | si nadie mintiera, hechos que no pueden ser ciertos a la vez | `motivo([], alguna, _)` |
+| `motivos` | `mentirosos` | para cada sospechoso y cada arma: pudo, o el núcleo que lo descarta | `posible/3`, `motivo/3` |
+| `tablero` | `mentirosos`, `culpable`, `arma` | salas posibles de cada persona y arma en cada instante | `tablero/4` |
 | `solucion` | `fichero` | la noche real, el culpable, los mentirosos y sus mentiras | `happens/2` + `holdsAt/2` + `testimonio_cierto/3` |
 
 El estado de cada instante de una noche concreta (quién está en cada sala, dónde está cada
@@ -68,16 +68,15 @@ desplazan de sala en sala.
 
 **Cómo se representa lo que no se sabe** (en la reconstrucción del resolutor):
 
-| Lo que dice `tablero_v2/3` para una persona en un instante | Cómo se dibuja |
+| Lo que dice `tablero/4` para una persona en un instante | Cómo se dibuja |
 |---|---|
 | una sola sala posible | ficha normal en esa sala (es seguro) |
 | 2 o 3 salas posibles | una ficha translúcida con «?» en cada una |
 | más salas | la ficha va a la franja «paradero incierto», debajo del plano |
 | la víctima ya está muerta / puede estarlo | ficha gris con ✝ / borde discontinuo |
 
-Igual con las armas: en el suelo de una sala, en manos de alguien (pegada a su ficha) o
-«paradero incierto». Las armas de las que ningún hecho dice nada después de las 21:00 solo
-aparecen en su sala inicial a las 21:00.
+Igual con las armas: el arma del crimen está en su sala hasta que el culpable la coge y después
+va pegada a su ficha (con «?» si no se sabe cuándo la cogió); las demás no se mueven.
 
 Se usa el mismo plano en tres sitios:
 - **El caso:** el estado inicial (un solo fotograma, sin deslizador).
@@ -111,9 +110,9 @@ otro caso.
 
 ## Pruebas
 
-- **Sin navegador**, con `streamlit.testing.v1.AppTest`: todos los casos de `cases/` y de
-  `generados/` por *El caso* (con la solución) y *Resolver*; ninguna excepción y el culpable
-  de cada caso es el de su solución. Tiempo de *Resolver* completo: de 0,5 s (fáciles) a 6 s.
+- **Sin navegador**, con `streamlit.testing.v1.AppTest`: los casos de `cases/` y de
+  `mis_casos/` por *El caso* (con la solución) y *Resolver*; ninguna excepción y el culpable
+  y el arma de cada caso son los de su solución. *Resolver* completo tarda unos 0,1 s por caso.
 - **Con navegador** (capturas con Playwright y Edge): el plano se ve, el deslizador mueve las
   fichas, la solución, la traducción, y generar y abrir un caso con el formulario (también con
   una víctima y un arma escritas a mano).

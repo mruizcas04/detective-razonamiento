@@ -64,13 +64,14 @@ caso generado. Así, en la evaluación, se puede comprobar que un caso "difícil
 | Mentirosos | 0 | 1 (el culpable) | 2 (culpable + un inocente) |
 | Sospechosos (por defecto) | 3–4 | 4–5 | 5–6 |
 | Hora del crimen | exacta | intervalo de 2 instantes (30 min) | intervalo de 3 instantes (45 min) |
-| Tipos de testimonio | `at` | + `no(at)`, `solo` | todos, también de armas (`arma_en`, `no(arma_en)`, `has`) |
+| Arma del crimen | la dice el forense | hay que descubrirla | hay que descubrirla |
+| Tipos de testimonio | `at` | + `no(at)`, `solo`, `arma_en` | los mismos que en media |
 | Testimonios | sobran (hay redundancia) | mínimos | mínimos |
 
 - **Testimonios mínimos:** el generador produce muchos testimonios verdaderos y luego quita, uno
-  a uno, los que no hacen falta para que el culpable siga siendo único (la misma técnica de
-  eliminación que `motivo_v2`).
-- **Medida de dificultad:** el tamaño de los motivos de descarte (`motivo_v2/3`). Si a cada
+  a uno, los que no hacen falta para que el culpable y el arma sigan siendo únicos (la misma
+  técnica de eliminación que `motivo/3`).
+- **Medida de dificultad:** el tamaño de los motivos de descarte (`motivo/3`). Si a cada
   sospechoso lo descarta un solo hecho, el caso es fácil; si hacen falta 3 o más combinados,
   difícil. Se usará en la evaluación (punto 5) para comparar con lo que les cuesta a los LLMs.
 
@@ -122,8 +123,9 @@ y con el resolutor.
 
 ## Decisiones
 
-- [x] Lista cerrada de tipos de testimonio: `at`, `no(at)`, `solo`, `arma_en`, `no(arma_en)`,
-  `has` (ver Convenciones en `CLAUDE.md`). Sonidos descartados (habría que modelar cómo se
+- [x] Lista cerrada de tipos de testimonio: `at`, `no(at)`, `solo`, `arma_en` (ver Convenciones
+  en `CLAUDE.md`). `no(arma_en)` y `has` se quitaron con la regla de las armas (solo el culpable
+  toca una): delataban demasiado. Sonidos descartados (habría que modelar cómo se
   oyen a través del mapa).
 - [x] La hora del crimen puede ser un intervalo (`pista(hora_crimen(T1, T2))`). Se pide con
   `hora_crimen` como lista de dos horas; si no se pide, la anchura depende de la dificultad.

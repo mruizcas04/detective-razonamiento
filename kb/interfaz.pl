@@ -2,8 +2,7 @@
 % =====================================================================
 %  PUENTE CON LA INTERFAZ (Streamlit)
 %  La interfaz no razona: le pide a Prolog los datos del caso, el
-%  veredicto, los motivos de descarte, el tablero y la noche, y solo
-%  los dibuja. Todo se devuelve como JSON (términos estructurados, sin
+%  veredicto, los motivos de descarte y el tablero, y solo los dibuja. Todo se devuelve como JSON (términos estructurados, sin
 %  texto): las frases las escribe la interfaz.
 %
 %  Cada petición empieza cargando el caso desde su fichero, después de
@@ -15,10 +14,10 @@
 %     interfaz:consulta_json(Fichero, '{"que": "veredicto"}', Salida)
 %  Peticiones (campo "que"):
 %     caso                         reparto, estado inicial, testimonios y pistas
-%     veredicto                    explicaciones más sencillas y culpable único
-%     motivos   + mentirosos       por qué se descarta a cada sospechoso
+%     veredicto                    explicaciones más sencillas, culpable y arma
+%     motivos   + mentirosos       por qué se descarta cada sospechoso y cada arma
 %     contradiccion                por qué no puede ser que nadie mienta
-%     tablero   + mentirosos, culpable   dónde pudo estar cada uno
+%     tablero   + mentirosos, culpable, arma   dónde pudo estar cada uno
 %     solucion  + fichero          lo que pasó de verdad (solucion_XX.pl)
 % =====================================================================
 
@@ -26,7 +25,6 @@
 
 :- use_module(library(lists)).
 :- use_module(library(apply)).
-:- use_module(library(pairs)).
 :- if(exists_source(library(json))).
 :- use_module(library(json)).
 :- else.
@@ -112,43 +110,44 @@ responder(caso, _, _{victima: V, sospechosos: Ss, armas: As,
             Ts),
     pistas(Pistas).
 
-% --- Veredicto del resolutor
-responder(veredicto, _, _{explicaciones: Ex, culpables: Cs, culpable: C,
+% --- Veredicto del resolutor: las explicaciones más sencillas y, si
+% todas dan el mismo par, el culpable y el arma (si no, null)
+responder(veredicto, _, _{explicaciones: Ex, pares: Pares, culpable: C, arma: A,
                           mentirosos_minimos: K, max_mentiras: Max}) :-
-    resolutor_v2:explicaciones_v2(Expls),
-    findall(_{mentirosos: Ms, culpable: C1}, member(Ms-C1, Expls), Ex),
-    findall(C1, member(_-C1, Expls), Cs0),
-    sort(Cs0, Cs),
-    (   Cs = [C] -> true ; C = null ),
-    (   Expls = [Ms0-_|_] -> length(Ms0, K) ; K = null ),
-    resolutor_v2:max_mentiras(Max).
+    resolutor:explicaciones(Es),
+    findall(_{mentirosos: Ms, culpable: C1, arma: A1},
+            member(expl(Ms, C1, A1), Es), Ex),
+    findall(C1-A1, member(expl(_, C1, A1), Es), Ps0),
+    sort(Ps0, Ps),
+    findall(_{culpable: C1, arma: A1}, member(C1-A1, Ps), Pares),
+    (   Ps = [C-A] -> true ; C = null, A = null ),
+    (   Es = [expl(Ms0, _, _)|_] -> length(Ms0, K) ; K = null ),
+    resolutor:max_mentiras(Max).
 
-% --- Motivos de descarte de cada sospechoso, si mienten Ms
-% Un sospechoso que pudo hacerlo sale con "pudo": true. El núcleo es un
-% conjunto mínimo de hechos que, con las reglas y las pistas, lo hace
-% imposible (motivo_v2/3).
-responder(motivos, Pet, Filas) :-
+% --- Motivos de descarte de cada sospechoso y cada arma, si mienten Ms.
+% Lo que pudo ser sale con "pudo": true. El núcleo es un conjunto mínimo
+% de hechos que, con las reglas y las pistas, lo hace imposible
+% (resolutor:motivo/3).
+responder(motivos, Pet, _{sospechosos: FilasS, armas: FilasA}) :-
     Ms = Pet.mentirosos,
-    resolutor_v2:bases_abduccion(Bases),
-    resolutor_v2:culpables_posibles(Bases, Ms, Cs),
-    findall(Fila,
-            ( user:sospechoso(P), fila_motivo(Ms, Cs, P, Fila) ),
-            Filas).
+    resolutor:hechos(Ms, Hs),
+    findall(C-A, resolutor:posible(Hs, C, A), Pares),
+    findall(Fila, ( user:sospechoso(P), fila_motivo(Ms, Pares, culpable(P), Fila) ),
+            FilasS),
+    findall(Fila, ( user:arma(A), fila_motivo(Ms, Pares, arma(A), Fila) ), FilasA).
 
 % --- Si todos dicen la verdad no hay ninguna noche: ¿por qué?
 responder(contradiccion, _, _{hay_noche: false, nucleo: Hechos}) :-
-    resolutor_v2:hechos([], Hs),
-    resolutor_v2:nucleo(Hs, [], Nucleo),
+    resolutor:motivo([], alguna, Nucleo),
     !,
     maplist(hecho, Nucleo, Hechos).
 responder(contradiccion, _, _{hay_noche: true, nucleo: []}).
 
 % --- Tablero: dónde pudo estar cada persona y cada arma
-responder(tablero, Pet, _{personas: FP, armas: FA, horas_crimen: Horas,
-                          armas_sin_datos: SinDatos}) :-
-    Ms = Pet.mentirosos, C = Pet.culpable,
-    resolutor_v2:tablero_v2(Ms, C, tablero(FilasP, FilasA, Horas)),
-    resolutor_v2:crimen_v2(_, _, V, _),
+responder(tablero, Pet, _{personas: FP, armas: FA, horas_crimen: Horas}) :-
+    Ms = Pet.mentirosos, C = Pet.culpable, A = Pet.arma,
+    resolutor:tablero(Ms, C, A, tablero(FilasP, FilasA, Horas)),
+    resolutor:crimen(V, _, _),
     min_list(Horas, TMin), max_list(Horas, TMax),
     findall(_{persona: P, celdas: Celdas},
             ( member(P-Fila, FilasP),
@@ -157,15 +156,12 @@ responder(tablero, Pet, _{personas: FP, armas: FA, horas_crimen: Horas,
                         vida(P, V, T, TMin, TMax, Vida) ),
                       Celdas) ),
             FP),
-    findall(_{arma: A, celdas: Celdas},
-            ( member(A-Fila, FilasA),
+    findall(_{arma: X, celdas: Celdas},
+            ( member(X-Fila, FilasA),
               findall(_{instante: T, estados: Ests},
                       ( member(T-Es, Fila), maplist(estado_arma, Es, Ests) ),
                       Celdas) ),
-            FA),
-    findall(A, user:arma(A), Todas),
-    pairs_keys(FilasA, ConFila),
-    subtract(Todas, ConFila, SinDatos).
+            FA).
 
 % --- La solución (lo que pasó de verdad). Solo la interfaz la carga, y
 % se borra al terminar la petición.
@@ -189,13 +185,14 @@ responder(solucion, Pet, Noche) :-
 %  3. De términos a JSON
 % ---------------------------------------------------------------------
 arma_inicial(arma_en(A, S), _{arma: A, sala: S}).
-arma_inicial(has(P, A), _{arma: A, persona: P}).
 
+% El arma es null si el forense no la conoce (hay que descubrirla)
 pistas(_{victima: V, sala: S, instante_cuerpo: Tb, hora_cuerpo: Hb,
          arma: A, horas_crimen: Ts, texto_horas: Txt}) :-
-    resolutor_v2:crimen_v2(S, A, V, Tb),
+    resolutor:crimen(V, S, Tb),
+    (   user:pista(arma_homicida(A)) -> true ; A = null ),
     user:hora(Tb, Hb),
-    resolutor_v2:horas_crimen(Ts),
+    resolutor:horas_crimen(Ts),
     (   user:pista(hora_crimen(T1, T2))
     ->  user:hora(T1, H1), user:hora(T2, H2), Txt = [H1, H2]
     ;   user:pista(hora_crimen(T)), user:hora(T, H), Txt = [H]
@@ -205,11 +202,8 @@ afirmacion(at(P, S),           _{tipo: at, persona: P, sala: S}).
 afirmacion(no(at(P, S)),       _{tipo: no_at, persona: P, sala: S}).
 afirmacion(solo(S),            _{tipo: solo, sala: S}).
 afirmacion(arma_en(A, S),      _{tipo: arma_en, arma: A, sala: S}).
-afirmacion(no(arma_en(A, S)),  _{tipo: no_arma_en, arma: A, sala: S}).
-afirmacion(has(P, A),          _{tipo: has, persona: P, arma: A}).
 
 hecho(ini_pos(P, S), _{tipo: ini_pos, persona: P, sala: S}).
-hecho(ini_arma(A, S), _{tipo: ini_arma, arma: A, sala: S}).
 hecho(testimonio(W, F, T), _{tipo: testimonio, testigo: W, instante: T,
                              hora: H, afirmacion: D}) :-
     user:hora(T, H),
@@ -217,7 +211,6 @@ hecho(testimonio(W, F, T), _{tipo: testimonio, testigo: W, instante: T,
 
 evento(move(P, De, A), _{tipo: move, persona: P, de: De, a: A}).
 evento(take(P, Ar, S), _{tipo: take, persona: P, arma: Ar, sala: S}).
-evento(drop(P, Ar, S), _{tipo: drop, persona: P, arma: Ar, sala: S}).
 evento(kill(P, V, Ar, S), _{tipo: kill, persona: P, victima: V, arma: Ar,
                             sala: S}).
 
@@ -233,11 +226,14 @@ vida(_, _, _, _, _, vivo).
 % ---------------------------------------------------------------------
 %  4. Motivos
 % ---------------------------------------------------------------------
-fila_motivo(_, Cs, P, _{persona: P, pudo: true, nucleo: []}) :-
-    memberchk(P, Cs), !.
-fila_motivo(Ms, _, P, _{persona: P, pudo: false, nucleo: Hechos}) :-
-    resolutor_v2:motivo_v2(Ms, P, Nucleo),
-    maplist(hecho, Nucleo, Hechos).
+fila_motivo(Ms, Pares, Cond, Fila) :-
+    Cond =.. [Que, X],                      % culpable(P) o arma(A)
+    (   ( Que == culpable -> memberchk(X-_, Pares) ; memberchk(_-X, Pares) )
+    ->  Fila = _{nombre: X, pudo: true, nucleo: []}
+    ;   resolutor:motivo(Ms, Cond, Nucleo),
+        maplist(hecho, Nucleo, Hechos),
+        Fila = _{nombre: X, pudo: false, nucleo: Hechos}
+    ).
 
 % ---------------------------------------------------------------------
 %  5. Una noche concreta: eventos y dónde está cada cosa en cada instante

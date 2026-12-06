@@ -15,17 +15,17 @@ swipl -g "pruebas('generados')" -t halt pruebas.pl     # probar lo generado
 ## Idea
 
 Generar un caso es el problema **inverso** de resolverlo. El resolutor recibe testimonios y
-deduce el culpable. El generador elige un culpable y tiene que encontrar testimonios con los que
-**solo** ese culpable sea posible.
+deduce el culpable y el arma. El generador elige un culpable y un arma y tiene que encontrar
+testimonios con los que **solo** ese par sea posible.
 
 Tres ideas sostienen el diseño:
 
-1. **La historia real se inventa con el mismo modelo CLP(FD) del resolutor v2**, asignando las
-   variables en orden aleatorio. Así cumple por construcción todas las reglas del Event Calculus
-   y no hace falta un simulador aparte. La prueba cruzada ya demostraba que el modelo y
-   `reglas.pl` dicen lo mismo.
-2. **El resolutor es el juez.** Un caso es válido si el resolutor v2 llega al culpable real y a
-   una explicación con los mentirosos reales. El generador no tiene un criterio de unicidad propio
+1. **La historia real se inventa con las mismas piezas del resolutor**: las condiciones del
+   crimen y los recorridos de cada persona (`docs/resolutor.md`), eligiendo al azar. Así cumple
+   por construcción las reglas del Event Calculus y no hace falta un simulador aparte. La prueba
+   cruzada ya demuestra que los recorridos y `reglas.pl` dicen lo mismo.
+2. **El resolutor es el juez.** Un caso es válido si el resolutor llega al culpable y al arma
+   reales y a una explicación con los mentirosos reales. El generador no tiene un criterio de unicidad propio
    que pudiera discrepar del resolutor.
 3. **Primero sobran testimonios y después se quitan.** Se parte de todos los testimonios
    verdaderos posibles y se eliminan los que no hacen falta. Así sale un conjunto mínimo: cada
@@ -72,7 +72,7 @@ caso_XX.pl + solucion_XX.pl + resumen
 - **Normaliza nombres:** `"Llave inglesa"` → `llave_inglesa`.
 - **Completa según la tabla de dificultad** (`DIFICULTADES`, la misma tabla que
   `docs/especificacion_caso.md`): número de sospechosos, mentirosos, tipos de testimonio, anchura
-  del intervalo de la hora y testimonios redundantes. El reparto que falta sale del catálogo del
+  del intervalo de la hora, si el forense dice el arma (solo en fácil) y testimonios redundantes. El reparto que falta sale del catálogo del
   escenario.
 
 ### 1. Elegir el crimen
@@ -87,30 +87,23 @@ Lo que el plan no fija se elige al azar:
 Mentirosos: primero los fijados. Si faltan, el culpable (es quien tiene motivo para mentir) y
 después inocentes al azar.
 
-### 2. Inventar la historia: labeling aleatorio con inercia
+### 2. Inventar la historia: un recorrido al azar por persona
 
-Se crea el modelo del resolutor v2 **sin ningún hecho del caso**: ni estado inicial ni
-testimonios, todo está por decidir. Al modelo se le añaden:
-
-- el culpable y la hora del crimen;
-- los hechos fijos del plan (`en(P, T, S)`, armas iniciales);
-- **restricciones de realismo**, que solo usa el generador:
-  - nadie más está en la sala del crimen a la hora del crimen (no hay testigos directos) ni
-    después (nadie ve el cuerpo antes de que se descubra);
-  - el culpable se va de la sala justo después del crimen;
-  - la víctima no coge armas.
-
-Después se asignan las variables (`etiquetar_aleatorio/1`):
-
-- **Orden:** primero el arma homicida, después el culpable, después la víctima y luego el resto,
-  instante a instante. Lo más restringido va primero: si una elección no permite llegar al
-  crimen, la propagación lo detecta enseguida.
-- **Valores:** en orden aleatorio, con **inercia**. Con probabilidad 0,6 (personas) o 0,9 (armas)
-  se prueba primero el valor del instante anterior, es decir, quedarse donde se estaba. Así la
-  gente se mueve unas 3 veces en la noche y no en cada instante.
-- **Búsqueda completa:** si un valor no lleva a ninguna noche, se vuelve atrás y se prueban los
-  demás. El trabajo está limitado en **inferencias**, no en segundos, para que con la misma
-  semilla salga siempre lo mismo en cualquier ordenador.
+1. **Las armas:** cada una empieza en una sala (las del plan, fijas; las demás, al azar).
+2. **Cuándo coge el culpable el arma:** un instante `Tt` al azar entre los anteriores al crimen
+   con el que el culpable tiene algún recorrido posible.
+3. **Las condiciones de cada persona:** las del crimen (`resolutor:condiciones_hipotesis/5`:
+   el culpable en la sala del arma en `Tt` y `Tt+1` y en la del crimen en `Tc` y `Tc+1`; la
+   víctima en la sala del crimen desde `Tc`), los hechos fijos del plan y unas condiciones de
+   **realismo** que solo usa el generador: nadie más está en la sala del crimen desde la hora
+   del crimen (no hay testigos directos) hasta el último instante, cuando alguien puede
+   descubrir el cuerpo; el culpable se va justo después del crimen.
+4. **Un recorrido por persona** (`resolutor:recorrido/3`): en cada instante, con probabilidad
+   0,6 se queda en la sala (**inercia**: así la gente se mueve unas 3 veces en la noche) y si no
+   va a una sala al azar. Solo elige salas desde las que se puede seguir cumpliendo todas sus
+   condiciones (lo calcula `atras/2`), así que nunca se queda atascado: **no hay búsqueda ni
+   vuelta atrás**. Las personas no dependen unas de otras, así que cada una se elige por separado.
+5. Los eventos salen de los recorridos (`move`), más el `take` y el `kill` del culpable.
 
 La historia se guarda como si fuera un caso con su solución (`initially/1`, `happens/2`,
 `culpable/1`, `mentiroso/1`). Así `verificacion.pl` sirve para saber qué es verdad en ella.
@@ -146,9 +139,9 @@ Al revés, si sin un grupo de testimonios el caso sigue siendo válido, ese grup
 
 Se prueba a quitar primero grupos grandes (1/4 de la reserva) y después cada vez más pequeños,
 hasta probar uno a uno. Por la monotonía, el resultado es **mínimo**: si se quita cualquier
-testimonio, el caso deja de ser válido. Es la misma idea que el núcleo de `motivo_v2`, en sentido
-contrario: allí se busca un conjunto mínimo que *descarta* a un sospechoso; aquí, uno que deja un
-único culpable.
+testimonio, el caso deja de ser válido. Es la misma idea que el núcleo de `motivo/3`, en sentido
+contrario: allí se busca un conjunto mínimo que *descarta* a un sospechoso o un arma; aquí, uno que
+deja un único par (culpable, arma).
 
 La reserva está ordenada de menos a más interesante: "yo estaba en S", "vi a P en S",
 negativos, armas. Como se intenta quitar primero lo del principio, tienden a quedarse los
@@ -160,36 +153,31 @@ En los casos **fáciles** se devuelven después algunos testimonios de los que s
 ### 6. Validez y comprobación final
 
 `valido/3`:
-1. `explicaciones_v2/1` da las explicaciones con el menor número de mentirosos;
-2. todas tienen el mismo culpable, el real;
+1. `resolutor:explicaciones/1` da las explicaciones con el menor número de mentirosos;
+2. todas tienen el mismo culpable y la misma arma, los reales;
 3. la explicación real (los mentirosos reales) está entre ellas, así que el número mínimo de
    mentirosos coincide con el real.
 
 Al final se ejecuta `comprobar` (verificacion.pl) sobre el caso y la historia, y se cuentan los
 `ERROR`: tiene que dar 0.
 
-## Por qué la abducción se hizo más rápida
-
-Cada comprobación de validez llama a `explicaciones_v2`, decenas de veces por caso. En el
-resolutor, ahora los modelos base (reglas, pistas y estado inicial) se construyen **una vez por
-hora del crimen**, y cada hipótesis de mentirosos les añade sus testimonios dentro de `findall/3`.
-Al terminar, la vuelta atrás los deshace. Lo mismo se hace en los motivos de descarte y en el
-tablero (ver `docs/resolutor_v2.md`).
-
 ## Resultados
 
 Semillas 1–5 de cada ejemplo de `generator/ejemplos/` (portátil normal):
 
-| Dificultad | Casos válidos | Intentos | Tiempo por caso | Testimonios | v1 (ya quitado) |
-|---|---|---|---|---|---|
-| fácil | 5/5 | 1 | 0,4–2,7 s | 4–5 (`at`) | resolvía los 5 |
-| media | 5/5 | 1 | 6–21 s | 3–6 (`at`, `no_at`, `solo`) | no llegaba a solución única |
-| difícil | 5/5 | 1–2 | 23–92 s | 6–11 (todos los tipos) | no llegaba a solución única |
+| Dificultad | Casos válidos | Intentos | Tiempo por caso | Testimonios |
+|---|---|---|---|---|
+| fácil (con el arma) | 5/5 | 1 | < 0,1 s | 3–7 (`at`) |
+| media | 5/5 | 1 | 0–0,2 s | 3–9 (`at`, `no_at`, `solo`, `arma_en`) |
+| difícil | 5/5 | 1–3 | 0,2–0,7 s | 6–15 (`at`, `no_at`, `solo`, `arma_en`) |
 
-(Medido cuando los casos fáciles tenían que resolverse también con el v1.)
+Los 15 casos pasan además `pruebas.pl`: la solución pasa `comprobar`, el resolutor llega al
+culpable y al arma, y la noche que reconstruye pasa `comprobar`. Los casos no se guardan en el
+repositorio: se pueden volver a generar con la misma semilla.
 
-Los 15 casos pasaron además `pruebas.pl`: la solución pasa `comprobar`, el resolutor llega al
-culpable y la noche que reconstruye pasa `comprobar`. En `generados/` hay dos casos de cada dificultad.
+Con el resolutor v2 (CLP(FD)) el mismo generador tardaba 0,4–2,7 s en fácil, 6–21 s en media y
+23–92 s en difícil (sin tener que descubrir el arma): cada comprobación de validez buscaba
+noches con `labeling`.
 
 El tiempo crece con la dificultad porque cada comprobación de validez prueba más hipótesis de
 mentirosos: 1 con 0 mentirosos; 1 + n con 1; 1 + n + n(n−1)/2 con 2, para n testigos.

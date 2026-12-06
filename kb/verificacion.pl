@@ -49,19 +49,26 @@ comprobar_reparto :-
            (   findall(S, initially(at(P, S)), [S]), sala(S) -> true
            ;   format("  ERROR ~w tiene que empezar en exactamente una sala~n", [P])
            )),
-    % Cada arma empieza en el suelo de una sala o en manos de una persona
+    % Cada arma empieza en el suelo de exactamente una sala
     forall(arma(A),
-           (   findall(D, inicio_arma(A, D), [D]) -> true
-           ;   format("  ERROR el arma ~w tiene que empezar en exactamente un sitio~n", [A])
+           (   findall(S, initially(arma_en(A, S)), [S]), sala(S) -> true
+           ;   format("  ERROR el arma ~w tiene que empezar en exactamente una sala~n", [A])
            )),
+    forall(initially(has(P, A)),
+           format("  ERROR ~w no puede empezar con ~w: las armas empiezan en una sala~n", [P, A])),
+    % Los testimonios son de la lista cerrada
+    forall(( testimonio(W, F, T), \+ tipo_testimonio(F) ),
+           format("  ERROR testimonio de un tipo desconocido: ~w~n", [testimonio(W, F, T)])),
     % Todo lo que se nombra en el caso está declarado
     forall(( nombre_usado(Tipo, X, Donde), \+ declarado(Tipo, X) ),
            format("  ERROR ~w no es ~w del caso (aparece en ~w)~n", [X, Tipo, Donde])),
     forall(( pista(cuerpo(X, _, _)), \+ victima(X) ),
            format("  ERROR el cuerpo es de ~w, que no es la victima~n", [X])).
 
-inicio_arma(A, sala(S))   :- initially(arma_en(A, S)), sala(S).
-inicio_arma(A, lleva(P))  :- initially(has(P, A)), persona(P).
+tipo_testimonio(at(_, _)).
+tipo_testimonio(no(at(_, _))).
+tipo_testimonio(solo(_)).
+tipo_testimonio(arma_en(_, _)).
 
 declarado(persona, X) :- persona(X).
 declarado(sala, X)    :- sala(X).
@@ -82,7 +89,6 @@ nombre_usado(Tipo, X, pista(P)) :-
 
 nombre_en_fluente(at(P, S), Tipo, X)      :- member(Tipo-X, [persona-P, sala-S]).
 nombre_en_fluente(arma_en(A, S), Tipo, X) :- member(Tipo-X, [arma-A, sala-S]).
-nombre_en_fluente(has(P, A), Tipo, X)     :- member(Tipo-X, [persona-P, arma-A]).
 
 nombre_en_afirmacion(no(F), Tipo, X)    :- !, nombre_en_fluente(F, Tipo, X).
 nombre_en_afirmacion(solo(S), sala, S)  :- !.
@@ -101,7 +107,14 @@ comprobar_narrativa :-
     forall(member(T-E, Eventos), comprobar_evento(E, T)),
     forall(( happens(E1, T), happens(E2, T), E1 @< E2,
              actor(E1, P), actor(E2, P) ),
-           format("  ERROR: ~w hace dos cosas en el instante ~w~n", [P, T])).
+           format("  ERROR: ~w hace dos cosas en el instante ~w~n", [P, T])),
+    % Regla del juego: solo el culpable toca un arma; coge una y se la queda
+    forall(( happens(take(P, A, _), _), \+ culpable(P) ),
+           format("  ERROR: ~w coge ~w y no es el culpable~n", [P, A])),
+    (   findall(A, happens(take(_, A, _), _), [_, _|_])
+    ->  format("  ERROR: se coge mas de un arma~n")
+    ;   true
+    ).
 
 comprobar_evento(E, T) :-
     hora(T, H),
@@ -129,7 +142,7 @@ comprobar_testimonio(W, F, T) :-
 
 % Cuándo es cierto cada tipo de testimonio (lista cerrada; ver CLAUDE.md).
 % Si el testigo habla de otra persona o de un arma, afirma también que
-% él estaba allí (en has/2: que estaba con esa persona).
+% él estaba allí.
 
 % "Vi a P en S"
 testimonio_cierto(W, at(P, S), T) :-
@@ -147,18 +160,6 @@ testimonio_cierto(W, solo(S), T) :-
 testimonio_cierto(W, arma_en(A, S), T) :-
     holdsAt(arma_en(A, S), T),
     holdsAt(at(W, S), T).
-% "Estaba en S y el arma A no estaba allí"
-testimonio_cierto(W, no(arma_en(A, S)), T) :-
-    \+ holdsAt(arma_en(A, S), T),
-    holdsAt(at(W, S), T).
-% "Estaba con P y P llevaba el arma A" (o "yo llevaba A")
-testimonio_cierto(W, has(P, A), T) :-
-    holdsAt(has(P, A), T),
-    (   W == P
-    ->  true
-    ;   holdsAt(at(P, S), T),
-        holdsAt(at(W, S), T)
-    ).
 
 testigo_presente(W, P, _, _) :- W == P, !.
 testigo_presente(W, _, S, T) :- holdsAt(at(W, S), T).

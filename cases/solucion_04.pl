@@ -10,12 +10,15 @@ happens(move(pablo, comedor, vestibulo),               2).  % 21:30
 happens(move(pablo, vestibulo, biblioteca),            3).  % 21:45
 happens(kill(pablo, conde, candelabro, biblioteca),    4).  % 22:00
 happens(move(pablo, biblioteca, vestibulo),            5).  % 22:15
-happens(drop(pablo, candelabro, vestibulo),            6).  % 22:30
 
 % ---------- Luis: de la cocina al comedor ----------
-happens(move(luis, cocina, comedor),                   2).  % 21:30
+happens(move(luis, cocina, comedor),                   3).  % 21:45
 
-% Ana se queda en el salón y Marta en el comedor toda la noche.
+% ---------- Marta: va a la biblioteca y encuentra el cuerpo ----------
+happens(move(marta, comedor, vestibulo),               6).  % 22:30
+happens(move(marta, vestibulo, biblioteca),            7).  % 22:45
+
+% Ana se queda en el salón toda la noche.
 
 culpable(pablo).
 mentiroso(pablo).

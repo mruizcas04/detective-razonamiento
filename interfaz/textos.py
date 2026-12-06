@@ -141,11 +141,6 @@ def afirmacion(af, testigo):
         return f"estaba en {s} y no había nadie más"
     if tipo == "arma_en":
         return f"estaba en {s} y {arma(af['arma'])} estaba allí"
-    if tipo == "no_arma_en":
-        return f"estaba en {s} y {arma(af['arma'])} no estaba allí"
-    if tipo == "has":
-        return (f"llevaba {arma(af['arma'])}" if p == testigo
-                else f"estaba con {persona(p)}, que llevaba {arma(af['arma'])}")
     return str(af)
 
 
@@ -164,8 +159,6 @@ def hecho(h):
     """Un hecho del caso (de un motivo de descarte o una contradicción)."""
     if h["tipo"] == "ini_pos":
         return f"A las 21:00 {persona(h['persona'])} estaba en {sala(h['sala'])}"
-    if h["tipo"] == "ini_arma":
-        return f"A las 21:00 {arma(h['arma'])} estaba en {sala(h['sala'])}"
     return testimonio_indirecto(h)
 
 
@@ -177,8 +170,6 @@ def evento(e):
         txt = f"{p} va de {sala(ev['de'])} a {sala(ev['a'])}"
     elif ev["tipo"] == "take":
         txt = f"{p} coge {arma(ev['arma'])} en {sala(ev['sala'])}"
-    elif ev["tipo"] == "drop":
-        txt = f"{p} deja {arma(ev['arma'])} en {sala(ev['sala'])}"
     elif ev["tipo"] == "kill":
         txt = (f"{p} mata a {persona(ev['victima'])} con {arma(ev['arma'])} "
                f"en {sala(ev['sala'])}")
@@ -196,8 +187,11 @@ DIFICULTAD = {"facil": "fácil", "fácil": "fácil", "media": "media", "medio": 
 
 
 def titulo_generado(arma_crimen, sala_crimen):
-    """'La cuerda en la biblioteca' (como en el Cluedo)."""
-    return mayus(f"{arma(arma_crimen)} en {sala(sala_crimen)}")
+    """'La cuerda en la biblioteca' (como en el Cluedo) o, si el arma no se
+    conoce, 'Crimen en la biblioteca'."""
+    if arma_crimen:
+        return mayus(f"{arma(arma_crimen)} en {sala(sala_crimen)}")
+    return contraer(f"Crimen en {sala(sala_crimen)}")
 
 
 def _hora(h):

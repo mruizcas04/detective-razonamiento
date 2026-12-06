@@ -2,15 +2,16 @@
 % =====================================================================
 %  GENERADOR DE CASOS
 %  Recibe un plan concreto (lo prepara generator/ en Python a partir de
-%  la especificación) e inventa un caso con un único culpable:
+%  la especificación) e inventa un caso con un único culpable y una
+%  única arma:
 %
 %   1. Elige el crimen: culpable, sala, arma y hora (lo que el plan no
 %      fija se elige al azar).
-%   2. Inventa la historia real con el MISMO modelo CLP(FD) del
-%      resolutor v2, pero asignando las variables en orden aleatorio.
-%      Así la historia cumple por construcción todas las reglas del
-%      Event Calculus (una acción por intervalo, coger el arma en su
-%      sala, ...) y los hechos fijos del plan.
+%   2. Inventa la historia real: dónde empieza cada arma y, persona a
+%      persona, un recorrido al azar por el mapa que cumple las
+%      condiciones del crimen y los hechos fijos del plan. Usa las mismas
+%      piezas del resolutor (condiciones y recorridos), así que la
+%      historia cumple por construcción las reglas del Event Calculus.
 %   3. Inventa las mentiras (una por mentiroso).
 %   4. Reúne los testimonios VERDADEROS que se podrían dar (reserva) y
 %      comprueba con el resolutor que con todos ellos el caso es válido.
@@ -19,9 +20,9 @@
 %      devuelven algunos de los que sobraban.
 %   6. Comprueba el caso final con verificacion.pl y el resolutor.
 %
-%  Un caso es VÁLIDO si la explicación más sencilla del resolutor v2
-%  (menor número de mentirosos) da siempre el mismo culpable, el real, y
-%  la explicación real (los mentirosos reales) está entre ellas.
+%  Un caso es VÁLIDO si la explicación más sencilla del resolutor (menor
+%  número de mentirosos) da siempre el mismo par (culpable, arma), el
+%  real, y la explicación real (los mentirosos reales) está entre ellas.
 %
 %  Uso desde Prolog (cargando cargar.pl):
 %     ?- generar_json('{"victima": "conde", ...}', Salida).
@@ -30,7 +31,6 @@
 
 :- module(generador, [generar/2, generar_json/2]).
 
-:- use_module(library(clpfd)).
 :- use_module(library(lists)).
 :- use_module(library(apply)).
 :- use_module(library(pairs)).
@@ -42,20 +42,14 @@
 :- use_module(library(http/json)).
 :- endif.
 
-% Usa piezas internas del resolutor v2 (resolutor_v2:crear_modelo/3,
-% ...) y los hechos y reglas del módulo user (holdsAt/2, sala/1, ...).
+% Usa piezas internas del resolutor (resolutor:dominios/3, ...) y los
+% hechos y reglas del módulo user (holdsAt/2, sala/1, ...).
 
 % ---------- Parámetros ----------
 % Probabilidad de que una persona se quede en la misma sala al pasar
 % de un instante al siguiente (si no, se elige al azar entre las
 % posibles). Con 0.6 cada persona se mueve unas 3 veces en la noche.
-p_quedarse_persona(0.6).
-% Igual para las armas: casi siempre siguen donde estaban.
-p_quedarse_arma(0.9).
-% Límite de trabajo para inventar una historia (en inferencias, no en
-% segundos, para que con la misma semilla salga siempre lo mismo). Si se
-% supera, se prueba con otro crimen.
-limite_historia(20000000).
+p_quedarse(0.6).
 % Opciones de mentira que se prueban por mentiroso.
 opciones_mentira(3).
 
@@ -131,16 +125,20 @@ intento(Plan, caso(Crimen, Ms, PistaHora, Testimonios)) :-
     elegir_crimen(Plan, Crimen),
     Crimen = crimen(C, V, SalaC, ArmaC, Tc),
     elegir_mentirosos(Plan, C, Ms),
-    % Pistas: el cuerpo aparece al final de la noche
-    resolutor_v2:ultimo_instante(TMax),
+    % Pistas: el cuerpo aparece al final de la noche (la historia la usa
+    % para saber dónde es el crimen); el arma solo se da si el plan lo
+    % pide (casos fáciles)
+    resolutor:ultimo_instante(TMax),
     assertz(user:pista(cuerpo(V, SalaC, TMax))),
-    assertz(user:pista(arma_homicida(ArmaC))),
-    assertz(user:pista(hora_crimen(Tc))),        % provisional (ver 2)
-    inventar_historia(Plan, Crimen, M),
-    guardar_historia(M, C, Ms),
+    inventar_historia(Plan, Crimen),
+    assertz(user:culpable(C)),
+    forall(member(L, Ms), assertz(user:mentiroso(L))),
     pista_hora(Plan, Tc, PistaHora),
-    retractall(user:pista(hora_crimen(_))),
     assertz(user:pista(PistaHora)),
+    (   campo(pista_arma, Plan, true)
+    ->  assertz(user:pista(arma_homicida(ArmaC)))
+    ;   true
+    ),
     elegir_testimonios(Plan, Crimen, Ms, Testimonios).
 
 % ---------------------------------------------------------------------
@@ -184,7 +182,7 @@ elegir_mentirosos(Plan, C, Ms) :-
 % La pista de la hora: exacta o un intervalo que contiene la hora real
 % (en una posición al azar, para que no sea siempre el centro).
 pista_hora(Plan, Tc, P) :-
-    resolutor_v2:ultimo_instante(TMax),
+    resolutor:ultimo_instante(TMax),
     (   campo_opcional(intervalo, Plan, [T1, T2])
     ->  intervalo_a_pista(T1, T2, P)
     ;   campo_opcional(hora_crimen, Plan, _)
@@ -202,151 +200,65 @@ intervalo_a_pista(T, T, hora_crimen(T)) :- !.
 intervalo_a_pista(T1, T2, hora_crimen(T1, T2)).
 
 % ---------------------------------------------------------------------
-%  3. La historia real: el modelo del resolutor con labeling aleatorio
+%  3. La historia real
 % ---------------------------------------------------------------------
-% Se crea el modelo de CLP(FD) del resolutor v2 sin ningún hecho del
-% caso (no hay testimonios ni estado inicial: todo está por decidir),
-% con el culpable fijado, los hechos fijos del plan y unas restricciones
-% de realismo. Después se asignan las variables en orden aleatorio.
-inventar_historia(Plan, crimen(C, V, SalaC, ArmaC, Tc), M) :-
-    resolutor_v2:crear_modelo([], Tc, M),
-    resolutor_v2:imponer_condicion(M, culpable(C)),
+% Primero se coloca cada arma en una sala (las del plan, fijas; las
+% demás al azar). Después se elige cuándo coge el culpable el arma (Tt)
+% y se reúnen las condiciones de todas las personas: las del crimen
+% (resolutor:condiciones_hipotesis/5), las posiciones fijas del plan y
+% las de realismo. Con eso cada persona tiene, en cada instante, las
+% salas permitidas, y se elige un recorrido al azar entre ellas
+% (resolutor:recorrido/3, que nunca se queda atascado). Las personas no
+% dependen unas de otras: no hace falta búsqueda.
+inventar_historia(Plan, crimen(C, _, SalaC, ArmaC, Tc)) :-
+    campo(armas_iniciales, Plan, Fijas),
+    findall(S, user:sala(S), Salas),
+    forall(user:arma(A),
+           (   (   memberchk([A, S], Fijas) -> true ; random_member(S, Salas) ),
+               assertz(user:initially(arma_en(A, S)))
+           )),
     campo(posiciones, Plan, Posiciones),
-    maplist(fijar_posicion(M), Posiciones),
-    campo(armas_iniciales, Plan, ArmasIni),
-    maplist(fijar_arma_inicial(M), ArmasIni),
-    realismo(M, C, V, SalaC, Tc),
-    orden_aleatorio(M, C, V, ArmaC, Pares),
-    limite_historia(Lim),
-    call_with_inference_limit(once(etiquetar_aleatorio(Pares)), Lim, R),
-    R \== inference_limit_exceeded.
+    findall(en(P, T, S), member([P, S, T], Posiciones), Fijos),
+    realismo(C, SalaC, Tc, Realismo),
+    append(Fijos, Realismo, Base),
+    % Cuándo coge el arma: un instante al azar entre los posibles
+    Tc1 is Tc - 1,
+    numlist(0, Tc1, Ts0),
+    random_permutation(Ts0, Ts),
+    member(Tt, Ts),
+    resolutor:condiciones_hipotesis(C, ArmaC, Tc, Tt, CH),
+    append(CH, Base, Conds),
+    resolutor:hay_recorrido(C, Conds),
+    !,
+    p_quedarse(PQ),
+    findall(P, user:persona(P), Ps),
+    maplist(resolutor:recorrido_de(Conds, PQ), Ps, Recorridos),
+    forall(member(P-[S0|_], Recorridos), assertz(user:initially(at(P, S0)))),
+    resolutor:eventos(Recorridos, C, ArmaC, Tc, Tt, Eventos),
+    forall(member(E, Eventos), assertz(user:E)).
 
-fijar_posicion(M, [P, S, T]) :-
-    resolutor_v2:imponer_condicion(M, en(P, T, S)).
-fijar_arma_inicial(M, [A, S]) :-
-    resolutor_v2:imponer_condicion(M, arma(A, 0, sala(S))).
-
-% Restricciones de realismo (solo para inventar la historia; el
-% resolutor no las conoce ni las necesita):
-%  - Nadie más que el culpable y la víctima está en la sala del crimen
-%    a la hora del crimen (no hay testigos directos) ni después (nadie
-%    ve el cuerpo antes de que se descubra).
-%  - El culpable se va de la sala justo después del crimen.
-%  - La víctima no coge armas.
-realismo(noche(Pos, ArmasM, _, _, _), C, V, SalaC, Tc) :-
-    resolutor_v2:num_sala(SalaC, NC),
-    resolutor_v2:num_persona(V, IV),
-    resolutor_v2:ultimo_instante(TMax),
-    maplist(fuera_de_la_escena(C, V, NC, Tc, TMax), Pos),
-    maplist(victima_sin_armas(IV), ArmasM).
-
-fuera_de_la_escena(C, V, NC, Tc, TMax, P-Fila) :-
-    (   P == V
-    ->  true
-    ;   (   P == C -> Desde is Tc + 2 ; Desde = Tc ),
-        (   Desde =< TMax
-        ->  numlist(Desde, TMax, Ts),
-            maplist(no_esta_en(Fila, NC), Ts)
-        ;   true
-        )
-    ).
-
-no_esta_en(Fila, NC, T) :-
-    nth0(T, Fila, X),
-    X #\= NC.
-
-victima_sin_armas(IV, _-_-Ports) :-
-    maplist(#\=(IV), Ports).
-
-% Orden de asignación (cada elemento es Variable-Anterior-Probabilidad,
-% donde Anterior es la misma variable en el instante anterior):
-%  1. El arma homicida, instante a instante (quién la lleva y dónde).
-%  2. El culpable y después la víctima, instante a instante.
-%  3. El resto, en orden cronológico (en cada instante, todas las
-%     personas y después todas las armas).
-% Lo primero es lo más restringido (el crimen); así, si una elección no
-% permite llegar al crimen, se detecta pronto.
-orden_aleatorio(noche(Pos, ArmasM, _, _, _), C, V, ArmaC, Pares) :-
-    p_quedarse_persona(PP),
-    p_quedarse_arma(PA),
-    memberchk(ArmaC-SalasC-PortsC, ArmasM),
-    cadena(PA, PortsC, CP),
-    cadena(PA, SalasC, CS),
-    intercalar(CP, CS, P1),
-    memberchk(C-FilaC, Pos), cadena(PP, FilaC, P2),
-    memberchk(V-FilaV, Pos), cadena(PP, FilaV, P3),
-    exclude(es_clave([C, V]), Pos, PosResto),
-    exclude(es_clave([ArmaC]), ArmasM, ArmasResto),
-    maplist(cadena_persona(PP), PosResto, CadsP),
-    maplist(cadenas_arma(PA), ArmasResto, CadsA0),
-    append(CadsA0, CadsA),
-    append(CadsP, CadsA, Cads),
-    transpose(Cads, PorInstante),
-    append(PorInstante, P4),
-    append([P1, P2, P3, P4], Pares).
-
-es_clave(Claves, Clave-_) :- atom(Clave), !, memberchk(Clave, Claves).
-es_clave(Claves, Clave-_-_) :- memberchk(Clave, Claves).
-
-% cadena(+Prob, +[X0, X1, ...], -[X0-ninguna-Prob, X1-X0-Prob, ...])
-cadena(Prob, [X|Xs], [X-ninguna-Prob|Ps]) :-
-    cadena(Prob, X, Xs, Ps).
-cadena(_, _, [], []).
-cadena(Prob, Ant, [X|Xs], [X-Ant-Prob|Ps]) :-
-    cadena(Prob, X, Xs, Ps).
-
-cadena_persona(PP, _-Fila, Cad) :- cadena(PP, Fila, Cad).
-cadenas_arma(PA, _-Salas-Ports, [CP, CS]) :-
-    cadena(PA, Ports, CP),
-    cadena(PA, Salas, CS).
-
-intercalar([], [], []).
-intercalar([A|As], [B|Bs], [A, B|Cs]) :- intercalar(As, Bs, Cs).
-
-% etiquetar_aleatorio(+Pares): labeling con los valores en orden
-% aleatorio, salvo que con probabilidad Prob se prueba primero el valor
-% del instante anterior (inercia: la gente y las armas tienden a
-% quedarse donde están). Si un valor no lleva a ninguna noche, la vuelta
-% atrás prueba los demás, así que la búsqueda es completa.
-etiquetar_aleatorio([]).
-etiquetar_aleatorio([X-Ant-Prob|Resto]) :-
-    valores_en_orden(X, Ant, Prob, Vs),
-    member(X, Vs),
-    etiquetar_aleatorio(Resto).
-
-valores_en_orden(X, Ant, Prob, Vs) :-
-    fd_dom(X, Dom),
-    findall(V, ( V in Dom, label([V]) ), Vs0),
-    random_permutation(Vs0, Perm),
-    (   integer(Ant),
-        selectchk(Ant, Perm, Otros),
-        random(R), R < Prob
-    ->  Vs = [Ant|Otros]
-    ;   Vs = Perm
-    ).
-
-% Guarda la historia en user como si fuera un caso con su solución:
-% estado inicial (initially/1), eventos (happens/2), culpable y
-% mentirosos. Así se puede usar verificacion.pl para saber qué es cierto.
-guardar_historia(M, C, Ms) :-
-    M = noche(Pos, ArmasM, _, _, _),
-    resolutor_v2:salas(Ss),
-    forall(member(P-[X0|_], Pos),
-           ( nth1(X0, Ss, S), assertz(user:initially(at(P, S))) )),
-    forall(member(A-[S0|_]-_, ArmasM),
-           ( nth1(S0, Ss, S), assertz(user:initially(arma_en(A, S))) )),
-    resolutor_v2:eventos(M, Eventos),
-    forall(member(E, Eventos), assertz(user:E)),
-    assertz(user:culpable(C)),
-    forall(member(L, Ms), assertz(user:mentiroso(L))).
+% Realismo (solo para inventar la historia; el resolutor no lo conoce):
+% nadie más que el culpable y la víctima está en la sala del crimen
+% desde la hora del crimen (no hay testigos directos) hasta que alguien
+% descubre el cuerpo en el último instante. El culpable se va justo
+% después del crimen.
+realismo(C, SalaC, Tc, Conds) :-
+    resolutor:ultimo_instante(TMax),
+    user:victima(V),
+    T2 is TMax - 1,
+    findall(fuera(P, T, SalaC),
+            ( user:persona(P), P \== V,
+              ( P == C -> T1 is Tc + 2 ; T1 = Tc ),
+              between(T1, T2, T) ),
+            Conds).
 
 % ---------------------------------------------------------------------
 %  4. Testimonios
 % ---------------------------------------------------------------------
 elegir_testimonios(Plan, Crimen, Ms, Final) :-
     campo(tipos, Plan, Tipos),
-    Crimen = crimen(C, _, _, _, _),
-    Ctx = ctx(C, Ms),
+    Crimen = crimen(C, _, _, A, _),
+    Ctx = ctx(C, A, Ms),
     reserva(Tipos, Crimen, Reserva0),
     mentiras(Ms, Tipos, Crimen, Mentiras),
     % El mentiroso no dice también la verdad sobre el mismo instante en
@@ -364,11 +276,11 @@ contradice_su_mentira(Mentiras, testimonio(W, _, T)) :-
 
 % ----- Testimonios verdaderos posibles -----
 % candidato(+Tipos, -W, -T, -F): el sospechoso W podría decir F sobre el
-% instante T y sería verdad. Tipos: at, no_at, solo, arma_en,
-% no_arma_en, has (los de la lista cerrada de CLAUDE.md).
+% instante T y sería verdad. Tipos: at, no_at, solo, arma_en (los de la
+% lista cerrada de CLAUDE.md).
 candidato(Tipos, W, T, F) :-
     user:sospechoso(W),
-    resolutor_v2:ultimo_instante(TMax),
+    resolutor:ultimo_instante(TMax),
     between(1, TMax, T),
     user:holdsAt(at(W, S), T),
     member(Tipo, Tipos),
@@ -391,15 +303,6 @@ candidato_tipo(solo, W, S, T, solo(S)) :-
 candidato_tipo(arma_en, _, S, T, arma_en(A, S)) :-
     user:arma(A),
     user:holdsAt(arma_en(A, S), T).
-% "Estaba en S y el arma A ya no estaba" (solo si empezó la noche allí)
-candidato_tipo(no_arma_en, _, S, T, no(arma_en(A, S))) :-
-    user:initially(arma_en(A, S)),
-    \+ user:holdsAt(arma_en(A, S), T).
-% "P llevaba el arma A" (P con el testigo, o el propio testigo)
-candidato_tipo(has, W, S, T, has(P, A)) :-
-    user:persona(P),
-    ( P == W -> true ; user:holdsAt(at(P, S), T) ),
-    user:holdsAt(has(P, A), T).
 
 % El culpable no dice nada de los momentos que le delatan: cuando está
 % en la sala del crimen o lleva el arma homicida.
@@ -447,7 +350,7 @@ mentiras([L|Ls], Tipos, Crimen, [testimonio(L, F, T)|Ms]) :-
     mentiras(Ls, Tipos, Crimen, Ms).
 
 opcion_mentira(L, Tipos, crimen(C, _, SalaC, _, Tc), T, F) :-
-    resolutor_v2:ultimo_instante(TMax),
+    resolutor:ultimo_instante(TMax),
     (   L == C -> T = Tc ; between(1, TMax, T) ),
     user:holdsAt(at(L, SReal), T),
     user:sala(S2), S2 \== SReal, S2 \== SalaC,
@@ -464,15 +367,15 @@ opcion_mentira(L, Tipos, crimen(C, _, SalaC, _, Tc), T, F) :-
 
 % ----- Validez -----
 % valido(+Ctx, +Mentiras, +Verdaderos): con esos testimonios, la
-% explicación más sencilla del resolutor v2 da un único culpable (el
-% real) y la explicación real está entre las más sencillas.
-valido(ctx(C, Ms), Mentiras, Verdaderos) :-
+% explicación más sencilla del resolutor da un único par (culpable,
+% arma), el real, y la explicación real está entre las más sencillas.
+valido(ctx(C, A, Ms), Mentiras, Verdaderos) :-
     append(Mentiras, Verdaderos, Todos),
     poner_testimonios(Todos),
-    resolutor_v2:explicaciones_v2(Expls),
-    Expls \== [],
-    forall(member(_-C1, Expls), C1 == C),
-    memberchk(Ms-C, Expls).
+    resolutor:explicaciones(Es),
+    Es \== [],
+    forall(member(expl(_, C1, A1), Es), C1-A1 == C-A),
+    memberchk(expl(Ms, C, A), Es).
 
 poner_testimonios(Ts) :-
     retractall(user:testimonio(_, _, _)),
@@ -480,13 +383,12 @@ poner_testimonios(Ts) :-
            assertz(user:testimonio(W, F, T))).
 
 % ----- Minimización -----
-% Quitar testimonios verdaderos nunca crea explicaciones nuevas con menos
-% mentirosos... al revés: AÑADIR un testimonio verdadero nunca estropea un
-% caso válido (solo descarta explicaciones, y la real sigue siendo
-% posible). Por eso, si sin un grupo de testimonios el caso sigue siendo
-% válido, se puede quitar el grupo entero. Se prueba primero con grupos
-% grandes (1/4 de la reserva) y después cada vez más pequeños, hasta
-% probar uno a uno. Al final, cada testimonio que queda es necesario.
+% AÑADIR un testimonio verdadero nunca estropea un caso válido (solo
+% descarta explicaciones, y la real sigue siendo posible). Por eso, si
+% sin un grupo de testimonios el caso sigue siendo válido, se puede
+% quitar el grupo entero. Se prueba primero con grupos grandes (1/4 de
+% la reserva) y después cada vez más pequeños, hasta probar uno a uno.
+% Al final, cada testimonio que queda es necesario.
 minimizar(Ctx, Mentiras, Reserva, Min) :-
     length(Reserva, N),
     B is max(1, N // 4),
@@ -567,8 +469,6 @@ tipo(at(_, _), at).
 tipo(no(at(_, _)), no_at).
 tipo(solo(_), solo).
 tipo(arma_en(_, _), arma_en).
-tipo(no(arma_en(_, _)), no_arma_en).
-tipo(has(_, _), has).
 
 texto_pista_hora(hora_crimen(T), Txt) :-
     user:hora(T, H), format(atom(Txt), 'a las ~w', [H]).

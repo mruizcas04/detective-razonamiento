@@ -14,14 +14,14 @@
 :- consult('kb/escenario_mansion').
 :- consult('kb/reglas').
 :- consult('kb/verificacion').
-:- consult('kb/resolutor_v2').
+:- consult('kb/resolutor').
 :- consult('kb/generador').
 :- consult('kb/interfaz').
 
 % resolver(+Caso): carga el caso (nunca la solución) y lo resuelve
 resolver(Caso) :-
     cargar_caso(Caso),
-    resolver_v2.
+    resolver.
 
 % comprobar(+Caso): carga el caso con su solución y los comprueba
 comprobar(Caso) :-

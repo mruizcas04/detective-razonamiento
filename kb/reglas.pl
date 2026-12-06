@@ -59,17 +59,14 @@ clipped(T1, F, T2) :-
 % ---------------------------------------------------------------------
 %  move(P, De, A)            P se mueve de la sala De a la sala A
 %  take(P, Arma, Sala)       P coge un arma de la sala
-%  drop(P, Arma, Sala)       P deja un arma en la sala
 %  kill(P, V, Arma, Sala)    P mata a V con el arma en la sala
+%  (Nadie deja un arma: el culpable se queda la suya.)
 
 initiates(move(P, _, A), at(P, A), _).
 terminates(move(P, De, _), at(P, De), _).
 
 initiates(take(P, Arma, _), has(P, Arma), _).
 terminates(take(_, Arma, Sala), arma_en(Arma, Sala), _).
-
-initiates(drop(_, Arma, Sala), arma_en(Arma, Sala), _).
-terminates(drop(P, Arma, _), has(P, Arma), _).
 
 terminates(kill(_, V, _, _), alive(V), _).
 
@@ -89,12 +86,6 @@ posible(take(P, Arma, Sala), T) :-
     holdsAt(at(P, Sala), T),
     holdsAt(arma_en(Arma, Sala), T).
 
-% Solo dejas un arma que llevas, en la sala donde estás, y si estás vivo
-posible(drop(P, Arma, Sala), T) :-
-    holdsAt(alive(P), T),
-    holdsAt(at(P, Sala), T),
-    holdsAt(has(P, Arma), T).
-
 % Para matar: asesino y víctima en la misma sala, víctima viva
 % y el asesino lleva el arma
 posible(kill(P, V, Arma, Sala), T) :-
@@ -107,5 +98,4 @@ posible(kill(P, V, Arma, Sala), T) :-
 % Quién realiza cada evento
 actor(move(P, _, _), P).
 actor(take(P, _, _), P).
-actor(drop(P, _, _), P).
 actor(kill(P, _, _, _), P).

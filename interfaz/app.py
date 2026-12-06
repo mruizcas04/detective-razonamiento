@@ -83,7 +83,7 @@ def _info_fichero(ruta, fecha):
     arma = re.search(r"pista\(\s*arma_homicida\(\s*(\w+)", texto)
     sala = re.search(r"pista\(\s*cuerpo\(\s*\w+\s*,\s*(\w+)", texto)
     dif = re.search(r"dificultad: (\w+)", texto)
-    titulo = (tx.titulo_generado(arma.group(1), sala.group(1)) if arma and sala
+    titulo = (tx.titulo_generado(arma and arma.group(1), sala.group(1)) if sala
               else Path(ruta).stem.removeprefix("caso_"))
     return {"titulo": titulo, "dificultad": tx.DIFICULTAD.get(dif.group(1)) if dif else None}
 
@@ -153,12 +153,21 @@ def nombre(p):
 
 def texto_crimen(caso):
     p = caso["pistas"]
-    icono = tx.icono_arma(p["arma"])
+    if p["arma"]:
+        icono = tx.icono_arma(p["arma"])
+        arma = (f"El arma del crimen es <b>{tx.arma(p['arma'])}</b>"
+                f"{' ' + icono if icono else ''}.")
+    else:
+        arma = "No se sabe con qué arma."
     return tx.contraer(
         f"A las <b>{p['hora_cuerpo']}</b> aparece el cuerpo de <b>{tx.persona(p['victima'])}</b> "
         f"en <b>{tx.sala(p['sala'])}</b>. El forense sitúa la muerte "
-        f"<b>{tx.horas_crimen(p)}</b>. El arma del crimen es "
-        f"<b>{tx.arma(p['arma'])}</b>{' ' + icono if icono else ''}.")
+        f"<b>{tx.horas_crimen(p)}</b>. {arma}")
+
+
+def con_arma(culpable, arma):
+    """'Pablo, con el candelabro'."""
+    return tx.contraer(f"{nombre(culpable)}, con {tx.arma(arma)}")
 
 
 def lista_testimonios(testimonios, mentiras=()):
@@ -226,16 +235,17 @@ def pagina_caso(ruta, info):
             st.markdown(
                 "- La noche va de las 21:00 a las 23:00, en pasos de 15 minutos.\n"
                 "- En cada paso, cada persona hace como mucho **una** cosa: pasar a una "
-                "sala **vecina**, coger un arma, dejarla o matar.\n"
-                "- Para matar hay que estar en la misma sala que la víctima y llevar "
-                "el arma, que antes hay que coger en la sala donde esté.\n"
+                "sala **vecina**, coger un arma o matar.\n"
+                "- Solo el culpable toca un arma: la coge en la sala donde está, se la "
+                "lleva y mata con ella en la sala de la víctima. Las demás armas no se "
+                "mueven en toda la noche.\n"
                 "- Quien dice «estaba con X» o «no había nadie más» afirma también "
                 "que él estaba allí.\n"
                 "- Se busca la explicación con **menos mentirosos** (como mucho 2).")
     with col_der:
         st.subheader("Testimonios", anchor=False)
         st.caption("Algunos testigos pueden mentir. Las pistas de la policía "
-                   "(cuerpo, hora y arma) son fiables.")
+                   "(el cuerpo, la hora y, si se sabe, el arma) son fiables.")
         lista_testimonios(caso["testimonios"])
 
     sol = ruta_solucion(ruta)
@@ -254,8 +264,9 @@ def solucion(ruta, sol, caso):
     ms = s["mentirosos"]
     mienten = (f"Mienten <b>{tx.lista([nombre(m) for m in ms])}</b>." if len(ms) > 1 else
                f"Miente <b>{nombre(ms[0])}</b>." if ms else "Nadie miente.")
+    arma = next(e["evento"]["arma"] for e in s["eventos"] if e["evento"]["tipo"] == "kill")
     st.html(f'<div class="veredicto"><div class="etiqueta">Culpable</div>'
-            f'<div class="grande">{nombre(s["culpable"])}</div>{mienten}</div>')
+            f'<div class="grande">{con_arma(s["culpable"], arma)}</div>{mienten}</div>')
     if s["mentiras"]:
         st.markdown("**Las mentiras**")
         lista_testimonios(s["mentiras"], s["mentiras"])
@@ -278,7 +289,8 @@ def pagina_resolver(ruta, info):
     if ruta not in resueltos:
         st.markdown("El sistema solo ve lo mismo que el detective: las pistas y los "
                     "testimonios. Busca la explicación con **menos mentirosos** en la que algún "
-                    "sospechoso pudo cometer el crimen sin romper ninguna regla de la noche.")
+                    "sospechoso pudo cometer el crimen con alguna de las armas sin romper "
+                    "ninguna regla de la noche.")
         st.button("Resolver el caso", type="primary", icon=":material/search:",
                   on_click=resueltos.add, args=(ruta,))
         return
@@ -301,18 +313,19 @@ def pagina_resolver(ruta, info):
         frase_k = ("nadie miente" if k == 0 else
                    f"miente{'n' if k > 1 else ''} {k} persona{'s' if k > 1 else ''}")
         st.html(f'<div class="veredicto"><div class="etiqueta">Culpable</div>'
-                f'<div class="grande">{nombre(v["culpable"])}</div>'
+                f'<div class="grande">{con_arma(v["culpable"], v["arma"])}</div>'
                 f'En la explicación más sencilla {frase_k}.</div>')
     else:
         st.warning("El caso **no tiene solución única**. Pudieron ser: " +
-                   tx.lista([nombre(c) for c in v["culpables"]], "o"))
+                   tx.lista([con_arma(x["culpable"], x["arma"]) for x in v["pares"]], "o"))
 
     if len(hipotesis) > 1 or (hipotesis and hipotesis[0]):
         st.markdown("**Explicaciones con el menor número de mentirosos:**")
         for ms in hipotesis:
-            cs = [e["culpable"] for e in v["explicaciones"] if e["mentirosos"] == ms]
+            cs = [con_arma(e["culpable"], e["arma"])
+                  for e in v["explicaciones"] if e["mentirosos"] == ms]
             st.markdown(f"- Si miente **{tx.lista([nombre(m) for m in ms])}**, "
-                        f"solo pudo ser {tx.lista([nombre(c) for c in cs], 'o')}.")
+                        f"solo pudo ser {tx.lista(cs, 'o')}.")
 
     # --- Por qué alguien miente
     if not v["explicaciones"] or v["mentirosos_minimos"] > 0:
@@ -327,7 +340,6 @@ def pagina_resolver(ruta, info):
         return
 
     # --- Sospechosos, en la hipótesis elegida
-    st.subheader("Los sospechosos", anchor=False)
     if len(hipotesis) > 1:
         etiquetas = {json.dumps(ms): ("Miente " if len(ms) == 1 else "Mienten ") +
                      tx.lista([nombre(m) for m in ms]) for ms in hipotesis}
@@ -337,28 +349,16 @@ def pagina_resolver(ruta, info):
         ms = json.loads(elegida)
     else:
         ms = hipotesis[0]
-    with st.spinner("Buscando por qué se descarta a cada sospechoso..."):
+    with st.spinner("Buscando por qué se descarta cada sospechoso y cada arma..."):
         motivos = consulta(ruta, "motivos", mentirosos=ms)
-    if isinstance(motivos, dict) and "error" in motivos:
+    if "error" in motivos:
         st.error(motivos["error"])
         return
-    columnas = st.columns(3)
-    for i, m in enumerate(motivos):
-        with columnas[i % 3].container(border=True):
-            p = m["persona"]
-            st.markdown(f"**{nombre(p)}**")
-            if m["pudo"]:
-                st.badge("Pudo hacerlo", color="red")
-            else:
-                st.badge("Descartado", color="green")
-            if p in ms:
-                st.badge("Miente en esta explicación: sus testimonios no se usan", color="orange")
-            if not m["pudo"]:
-                if m["nucleo"]:
-                    st.markdown("No pudo serlo si a la vez:\n" +
-                                "\n".join(f"- {tx.hecho(h)}." for h in m["nucleo"]))
-                else:
-                    st.markdown("Bastan las pistas de la policía.")
+    st.subheader("Los sospechosos", anchor=False)
+    tarjetas(motivos["sospechosos"], nombre, ms)
+    if not caso["pistas"]["arma"]:
+        st.subheader("Las armas", anchor=False)
+        tarjetas(motivos["armas"], lambda a: tx.mayus(tx.arma(a, articulo=False)), [])
 
     # --- Reconstrucción de la noche
     culpable = v["culpable"]
@@ -370,12 +370,32 @@ def pagina_resolver(ruta, info):
                "salas posibles cuando no se puede saber cuál fue; si hay demasiadas opciones, "
                "la ficha pasa a «paradero incierto».")
     with st.spinner("Reconstruyendo la noche (puede tardar unos segundos)..."):
-        tablero = consulta(ruta, "tablero", mentirosos=ms, culpable=culpable)
+        tablero = consulta(ruta, "tablero", mentirosos=ms, culpable=culpable, arma=v["arma"])
     if "error" in tablero:
         st.error(tablero["error"])
         return
     plano(caso, dib.fotogramas_tablero(tablero, caso),
           pies_reconstruccion(caso, set(tablero["horas_crimen"])), tablero["horas_crimen"])
+
+
+def tarjetas(filas, titulo, mentirosos):
+    """Una tarjeta por sospechoso o arma: si pudo ser y, si no, por qué."""
+    columnas = st.columns(3)
+    for i, m in enumerate(filas):
+        with columnas[i % 3].container(border=True):
+            st.markdown(f"**{titulo(m['nombre'])}**")
+            if m["pudo"]:
+                st.badge("Pudo ser", color="red")
+            else:
+                st.badge("Descartado", color="green")
+            if m["nombre"] in mentirosos:
+                st.badge("Miente en esta explicación: sus testimonios no se usan", color="orange")
+            if not m["pudo"]:
+                if m["nucleo"]:
+                    st.markdown("No pudo ser si a la vez:\n" +
+                                "\n".join(f"- {tx.hecho(h)}." for h in m["nucleo"]))
+                else:
+                    st.markdown("Bastan las pistas de la policía y el mapa.")
 
 
 # ---------------------------------------------------------------------
@@ -499,10 +519,13 @@ def generar(espec, cat):
 
 
 def guardar(res):
-    """Escribe mis_casos/caso_<arma>_<sala>.pl y su solución sin pisar otro caso."""
+    """Escribe mis_casos/caso_<sala>.pl y su solución sin pisar otro caso.
+
+    El nombre no lleva el arma: en los casos medios y difíciles hay que descubrirla.
+    """
     carpeta = CARPETA_USUARIO
     carpeta.mkdir(exist_ok=True)
-    base = f"{res['arma_crimen']}_{res['sala_crimen']}"
+    base = res["sala_crimen"]
     ident, n = base, 1
     while (carpeta / f"caso_{ident}.pl").exists():
         if (carpeta / f"caso_{ident}.pl").read_text(encoding="utf-8") == res["caso"]:

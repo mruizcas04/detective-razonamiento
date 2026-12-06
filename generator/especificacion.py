@@ -28,6 +28,7 @@ DIFICULTADES = {
         "mentirosos": 0,
         "sospechosos": (3, 4),
         "anchura": 1,                      # hora del crimen exacta
+        "pista_arma": True,                # el forense dice el arma
         "tipos": ["at"],
         "extra": 3,                        # testimonios redundantes que se anaden
     },
@@ -35,14 +36,16 @@ DIFICULTADES = {
         "mentirosos": 1,
         "sospechosos": (4, 5),
         "anchura": 2,                      # intervalo de 30 min
-        "tipos": ["at", "no_at", "solo"],
+        "pista_arma": False,               # el arma hay que descubrirla
+        "tipos": ["at", "no_at", "solo", "arma_en"],
         "extra": 0,
     },
     "dificil": {
         "mentirosos": 2,
         "sospechosos": (5, 6),
         "anchura": 3,                      # intervalo de 45 min
-        "tipos": ["at", "no_at", "solo", "arma_en", "no_arma_en", "has"],
+        "pista_arma": False,
+        "tipos": ["at", "no_at", "solo", "arma_en"],
         "extra": 0,
     },
 }
@@ -381,6 +384,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         "hora_crimen": hora_crimen,
         "intervalo": intervalo,
         "anchura": dif["anchura"],
+        "pista_arma": dif["pista_arma"],
         "num_mentirosos": num_mentirosos,
         "mentirosos_fijos": sorted(set(mentirosos_fijos)),
         "no_culpables": sorted(set(no_culpables)),

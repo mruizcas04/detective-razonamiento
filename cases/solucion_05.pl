@@ -18,7 +18,11 @@ happens(move(luis, cocina, comedor),                  2).  % 21:30
 % ---------- Pablo: del vestíbulo al comedor ----------
 happens(move(pablo, vestibulo, comedor),              3).  % 21:45
 
-% Ana y Jorge se quedan en el salón y Marta en el comedor toda la noche.
+% ---------- Marta: va a la biblioteca y encuentra el cuerpo ----------
+happens(move(marta, comedor, vestibulo),              6).  % 22:30
+happens(move(marta, vestibulo, biblioteca),           7).  % 22:45
+
+% Ana y Jorge se quedan en el salón toda la noche.
 
 culpable(elena).
 mentiroso(elena).   % dice que a las 22:15 estaba en la cocina
