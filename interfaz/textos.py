@@ -13,13 +13,30 @@ from generator.especificacion import normalizar
 # ---------------------------------------------------------------------
 #  Nombres
 # ---------------------------------------------------------------------
+MAPAS = {"mansion": ("la", "mansión"), "tren": ("el", "tren"),
+         "universidad": ("la", "universidad")}
+
 SALAS = {
+    # la mansión
     "vestibulo": ("el", "vestíbulo"),
     "salon": ("el", "salón"),
     "comedor": ("el", "comedor"),
     "cocina": ("la", "cocina"),
     "biblioteca": ("la", "biblioteca"),
     "invernadero": ("el", "invernadero"),
+    # el tren
+    "locomotora": ("la", "locomotora"),
+    "primera_clase": ("la", "primera clase"),
+    "restaurante": ("el", "restaurante"),
+    "coche_cama": ("el", "coche cama"),
+    "segunda_clase": ("la", "segunda clase"),
+    "furgon": ("el", "furgón"),
+    # la universidad
+    "pasillo": ("el", "pasillo"),
+    "aula_magna": ("el", "aula magna"),
+    "despacho": ("el", "despacho"),
+    "laboratorio": ("el", "laboratorio"),
+    "cafeteria": ("la", "cafetería"),
 }
 
 ARMAS = {
@@ -33,7 +50,8 @@ ARMAS = {
 }
 
 # Nombres del catálogo que llevan tilde
-PERSONAS = {"sofia": "Sofía", "ines": "Inés", "ramon": "Ramón", "lucia": "Lucía"}
+PERSONAS = {"sofia": "Sofía", "ines": "Inés", "ramon": "Ramón", "lucia": "Lucía",
+            "victor": "Víctor", "tomas": "Tomás"}
 
 # Víctimas que son un título: van con artículo ("el conde")
 TITULOS = {"conde": "conde", "marques": "marqués", "coronel": "coronel",
@@ -58,6 +76,12 @@ def _articulo_por_terminacion(nombre):
     if nombre.split()[0] in A_TONICA:
         return "el"
     return "la" if nombre.endswith(("a", "as", "ión")) else "el"
+
+
+def mapa(m, articulo=True):
+    """'tren' -> 'el tren'."""
+    art, nombre = MAPAS.get(m, ("el", _limpio(m)))
+    return f"{art} {nombre}" if articulo else nombre
 
 
 def sala(s, articulo=True):
@@ -203,6 +227,8 @@ def describir_especificacion(espec):
     """La especificación como lista de frases (para enseñar lo que ha entendido el LLM)."""
     quien = lambda n: mayus(persona(normalizar(n)))            # noqa: E731
     frases = []
+    if "escenario" in espec:
+        frases.append(f"En **{mapa(normalizar(espec['escenario']))}**")
     if "dificultad" in espec:
         frases.append(f"Dificultad **{DIFICULTAD.get(espec['dificultad'], espec['dificultad'])}**")
     if "victima" in espec:

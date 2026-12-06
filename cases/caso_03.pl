@@ -1,32 +1,32 @@
 :- encoding(utf8).
 % =====================================================================
-%  CASO 3: "Muerte en el invernadero" (nivel medio, sin mentiras)
+%  CASO 3: "La hora incierta" (nivel difícil, una mentira,
+%  hora del crimen como intervalo)
 %  Escenario: la mansión
 %
 %  Enunciado:
-%   A las 23:00 aparece el conde muerto en el invernadero. El forense
-%   sitúa la muerte a las 22:30. No se sabe con qué arma.
-%   - Marta dice que a las 21:45 estaba en el comedor y vio allí el candelabro.
-%   - Marta dice que a las 22:00 estaba en la cocina con Luis.
-%   - Pablo dice que a las 22:30 estaba en la biblioteca y no había nadie más.
-%   - Ana dice que a las 22:30 estaba en el salón y no había nadie más.
-%   - Marta dice que a las 22:30 estaba en la cocina y no había nadie más.
-%   - Marta dice que a las 23:00 estaba en la cocina y que Luis no estaba.
-%
-%  Hay que descubrir también el arma: el abrecartas está demasiado lejos
-%  y el candelabro seguía en el comedor cuando Luis ya estaba en la
-%  cocina. Lo que pasó de verdad está en solucion_03.pl.
+%   A las 23:00 aparece Julia muerta en la biblioteca. El forense
+%   solo sabe que murió entre las 22:00 y las 22:30. No se sabe con qué
+%   arma.
+%   - Luis dice que a las 21:45 estaba en la cocina y el cuchillo estaba allí.
+%   - Luis dice que a las 22:00 estaba en el comedor con Marta.
+%   - Marta dice que a las 22:30 estaba en el comedor con Luis.
+%   - Ana dice que a las 22:00 estaba en el salón y no había nadie más.
+%   - Pablo dice que a las 22:00 estaba en el salón con Ana.
+%   - Marta dice que a las 23:00 estaba en la biblioteca y el abrecartas
+%     estaba allí.
 % =====================================================================
 
 % ---------- Reparto ----------
-victima(conde).
+escenario(mansion).
+victima(julia).
 sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
 arma(cuchillo).   arma(candelabro).  arma(abrecartas).
 
 % ---------- Estado inicial (21:00) ----------
-initially(at(conde, invernadero)).
+initially(at(julia, biblioteca)).
 initially(at(ana,   salon)).
-initially(at(pablo, biblioteca)).
+initially(at(pablo, vestibulo)).
 initially(at(luis,  cocina)).
 initially(at(marta, comedor)).
 
@@ -35,13 +35,13 @@ initially(arma_en(candelabro, comedor)).
 initially(arma_en(abrecartas, biblioteca)).
 
 % ---------- Testimonios ----------
-testimonio(marta, arma_en(candelabro, comedor), 3).  % 21:45
-testimonio(marta, at(luis, cocina),            4).   % 22:00
-testimonio(pablo, solo(biblioteca),            6).   % 22:30
-testimonio(ana,   solo(salon),                 6).   % 22:30
-testimonio(marta, solo(cocina),                6).   % 22:30
-testimonio(marta, no(at(luis, cocina)),        8).   % 23:00
+testimonio(luis,  arma_en(cuchillo, cocina),         3).   % 21:45
+testimonio(luis,  at(marta, comedor),                4).   % 22:00
+testimonio(marta, at(luis,  comedor),                6).   % 22:30
+testimonio(ana,   solo(salon),                       4).   % 22:00
+testimonio(pablo, at(ana,   salon),                  4).   % 22:00
+testimonio(marta, arma_en(abrecartas, biblioteca),   8).   % 23:00
 
 % ---------- Pistas fiables ----------
-pista(cuerpo(conde, invernadero, 8)).
-pista(hora_crimen(6)).
+pista(cuerpo(julia, biblioteca, 8)).
+pista(hora_crimen(4, 6)).                  % entre las 22:00 y las 22:30

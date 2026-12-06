@@ -3,16 +3,22 @@
 %  SOLUCIÓN DEL CASO 3 (el resolutor NO debe cargar este fichero)
 % =====================================================================
 
-% ---------- Luis: el culpable ----------
-happens(take(luis, cuchillo, cocina),               4).  % 22:00
-happens(move(luis, cocina, invernadero),            5).  % 22:15
-happens(kill(luis, conde, cuchillo, invernadero),   6).  % 22:30
-happens(move(luis, invernadero, salon),             7).  % 22:45
+% ---------- Pablo: el culpable, miente sobre dónde estaba ----------
+happens(move(pablo, vestibulo, comedor),               0).  % 21:00
+happens(take(pablo, candelabro, comedor),              1).  % 21:15
+happens(move(pablo, comedor, vestibulo),               2).  % 21:30
+happens(move(pablo, vestibulo, biblioteca),            3).  % 21:45
+happens(kill(pablo, julia, candelabro, biblioteca),    4).  % 22:00
+happens(move(pablo, biblioteca, vestibulo),            5).  % 22:15
 
-% ---------- Marta: del comedor a la cocina ----------
-happens(move(marta, comedor, cocina),               3).  % 21:45
+% ---------- Luis: de la cocina al comedor ----------
+happens(move(luis, cocina, comedor),                   3).  % 21:45
 
-% Ana se queda en el salón y Pablo en la biblioteca toda la noche.
+% ---------- Marta: va a la biblioteca y encuentra el cuerpo ----------
+happens(move(marta, comedor, vestibulo),               6).  % 22:30
+happens(move(marta, vestibulo, biblioteca),            7).  % 22:45
 
-culpable(luis).
-% Nadie miente.
+% Ana se queda en el salón toda la noche.
+
+culpable(pablo).
+mentiroso(pablo).

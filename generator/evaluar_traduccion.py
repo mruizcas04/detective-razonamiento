@@ -4,8 +4,9 @@ Para cada frase de pruebas_traduccion.json compara la especificacion del
 LLM con la esperada. La comparacion es por EFECTO (forma canonica):
   - nombres normalizados (como hace el validador);
   - el orden de las listas no importa;
-  - se quitan los valores por defecto (escenario mansion, dificultad
-    media, 3 armas), que dan el mismo caso esten o no;
+  - se quitan los valores por defecto (dificultad media, 3 armas), que
+    dan el mismo caso esten o no, y el escenario si es el unico que tiene
+    las salas nombradas (el validador elegiria ese mismo);
   - num_sospechosos / num_armas sobran si ya hay lista con esa longitud;
   - horas como instantes; en "posicion", desde 21:00 y hasta = desde por
     defecto.
@@ -23,15 +24,15 @@ import time
 from pathlib import Path
 
 from . import prolog
-from .especificacion import hora_a_instante, normalizar
+from .especificacion import hora_a_instante, mapas_posibles, normalizar
 from .llm import ClienteLLM, ErrorLLM
 from .traductor import TraduccionFallida, sin_tildes, traducir
 
 FICHERO = Path(__file__).with_name("pruebas_traduccion.json")
-POR_DEFECTO = {"escenario": "mansion", "dificultad": "media", "num_armas": 3}
+POR_DEFECTO = {"dificultad": "media", "num_armas": 3}
 
 
-def canonica(espec, ultimo=8):
+def canonica(espec, catalogo, ultimo=8):
     """Forma canonica de una especificacion para compararla."""
     c = {}
     for k, v in espec.items():
@@ -39,7 +40,7 @@ def canonica(espec, ultimo=8):
             continue
         if k in ("sospechosos", "armas"):
             v = sorted(normalizar(x) for x in v)
-        elif k in ("victima", "culpable", "arma_crimen", "sala_crimen"):
+        elif k in ("escenario", "victima", "culpable", "arma_crimen", "sala_crimen"):
             v = normalizar(v)
         elif k == "hora_crimen":
             v = (tuple(hora_a_instante(h, ultimo) for h in v) if isinstance(v, list)
@@ -50,6 +51,11 @@ def canonica(espec, ultimo=8):
     for lista, num in (("sospechosos", "num_sospechosos"), ("armas", "num_armas")):
         if lista in c and c.get(num) == len(c[lista]):
             del c[num]
+    if "escenario" in c:
+        salas = [c["sala_crimen"]] if "sala_crimen" in c else []
+        salas += [h[2] for h in c.get("hechos_fijos", []) if h[0] in ("posicion", "arma_inicial")]
+        if mapas_posibles(salas, catalogo) == [c["escenario"]]:
+            del c["escenario"]
     return c
 
 
@@ -81,10 +87,10 @@ def main(argv=None):
     aciertos, campos_bien, campos_total, intentos_total, fallidas = 0, 0, 0, 0, 0
     t0 = time.time()
     for i, p in enumerate(pruebas, 1):
-        esperado = canonica(p["esperado"])
+        esperado = canonica(p["esperado"], cat)
         try:
             t = traducir(p["texto"], cat, cliente)
-            obtenido, avisos, intentos = canonica(t.especificacion), t.avisos, t.intentos
+            obtenido, avisos, intentos = canonica(t.especificacion, cat), t.avisos, t.intentos
         except TraduccionFallida:
             obtenido, avisos, intentos = None, [], 3
             fallidas += 1

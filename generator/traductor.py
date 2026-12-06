@@ -42,7 +42,9 @@ vacia si no hay ninguna.
 "una llave inglesa" -> "llave inglesa".
 
 CAMPOS (todos opcionales)
-- "escenario": "mansion" (es el unico que existe).
+- "escenario": "mansion" | "tren" | "universidad". Ponlo si el usuario dice donde ocurre ("en un \
+tren", "en el campus") o nombra una sala que solo existe en uno de ellos. Si no dice donde, NO lo \
+pongas: el generador elige uno.
 - "dificultad": "facil" | "media" | "dificil". Sencillo/facil -> "facil"; normal/intermedio -> \
 "media"; complicado/dificil/muy dificil -> "dificil".
 - "num_sospechosos": entero de 3 a 6.
@@ -53,7 +55,7 @@ CAMPOS (todos opcionales)
 - "culpable": nombre del culpable, si el usuario lo fija.
 - "armas": lista de nombres de armas (cualquier arma vale: "pistola", "llave inglesa"...).
 - "arma_crimen": el arma del crimen.
-- "sala_crimen": la sala del crimen; tiene que ser una de: {salas}.
+- "sala_crimen": la sala del crimen; tiene que ser una sala del escenario (ver abajo).
 - "hora_crimen": "HH:MM" si el usuario da la hora exacta del crimen, o ["HH:MM", "HH:MM"] si da \
 un intervalo ("entre las 22:00 y las 22:30"). Formato 24 h, minutos multiplo de 15, entre 21:15 y \
 22:45.
@@ -64,10 +66,17 @@ P estuvo en S entre esas horas (si es un solo momento, desde = hasta)
     {{"tipo": "no_culpable", "persona": P}}  P no puede ser el culpable
     {{"tipo": "mentiroso", "persona": P}}  P miente en algun testimonio
 
-EL ESCENARIO
-- Salas de la mansion: {salas}. Traduce sinonimos a estas salas ("jardin de invierno" -> \
-"invernadero"; "recibidor", "entrada" o "hall" -> "vestibulo"; "sala de estar" -> "salon"). Si una \
-sala no corresponde a ninguna, no la pongas y anade un aviso.
+LOS ESCENARIOS
+{mapas}
+- Traduce sinonimos a estas salas. Mansion: "jardin de invierno" -> "invernadero"; "recibidor", \
+"entrada" o "hall" -> "vestibulo"; "sala de estar" -> "salon". Tren: "vagon restaurante" o \
+"vagon comedor" -> "restaurante"; "maquina" -> "locomotora"; "vagon de equipajes" -> "furgon"; \
+"literas" o "coche dormitorio" -> "coche_cama". Universidad: "salon de actos" o "aula" -> \
+"aula_magna"; "despacho del decano" o "decanato" -> "despacho"; "bar" -> "cafeteria"; \
+"vestibulo" o "hall" -> "pasillo".
+- Todas las salas que pongas tienen que ser del mismo escenario. Si una sala no corresponde a \
+ninguna, no la pongas y anade un aviso. Si piden un lugar que no existe (un barco, un hotel...), \
+no pongas "escenario" y anade un aviso.
 - La noche va de las 21:00 a las 23:00, en pasos de 15 minutos. Las horas que el usuario dice sin \
 mas son SIEMPRE de la noche: "las nueve" -> "21:00", "las diez" -> "22:00", "las once" -> "23:00", \
 "las diez y media" -> "22:30", "las diez menos cuarto" -> "21:45" ("menos cuarto" resta 15 \
@@ -75,9 +84,9 @@ minutos). Solo una hora que de verdad cae fuera (por ejemplo "a medianoche", "a 
 madrugada", "por la manana") no se pone (aviso).
 
 EJEMPLOS
-Peticion: "Hazme un caso dificil en la mansion con 5 sospechosos. El arma es el veneno y Luis no \
+Peticion: "Hazme un caso dificil en el tren con 5 sospechosos. El arma es el veneno y Luis no \
 puede ser el culpable."
-Respuesta: {{"especificacion": {{"escenario": "mansion", "dificultad": "dificil", \
+Respuesta: {{"especificacion": {{"escenario": "tren", "dificultad": "dificil", \
 "num_sospechosos": 5, "arma_crimen": "veneno", "hechos_fijos": [{{"tipo": "no_culpable", \
 "persona": "Luis"}}]}}, "avisos": []}}
 
@@ -89,8 +98,8 @@ Respuesta: {{"especificacion": {{"dificultad": "facil", "sospechosos": ["Ana", "
 
 Peticion: "Un asesinato en un barco a medianoche, y que Ana estuviera en la cocina hasta las 22:00"
 Respuesta: {{"especificacion": {{"hechos_fijos": [{{"tipo": "posicion", "persona": "Ana", \
-"sala": "cocina", "desde": "21:00", "hasta": "22:00"}}]}}, "avisos": ["solo existe el escenario de \
-la mansion: se usa la mansion", "la medianoche esta fuera de la noche del caso (21:00-23:00): no \
+"sala": "cocina", "desde": "21:00", "hasta": "22:00"}}]}}, "avisos": ["no hay ningun barco (los \
+escenarios son la mansion, el tren y la universidad): lo elige el generador", "la medianoche esta fuera de la noche del caso (21:00-23:00): no \
 se fija la hora"]}}
 """
 
@@ -123,7 +132,9 @@ def sin_tildes(texto):
 
 
 def prompt_sistema(catalogo):
-    return PROMPT_SISTEMA.format(salas=", ".join(catalogo["salas"]))
+    mapas = "\n".join(f'- Salas de "{m}": {", ".join(d["salas"])}.'
+                      for m, d in catalogo["escenarios"].items())
+    return PROMPT_SISTEMA.format(mapas=mapas)
 
 
 def revisar(respuesta, catalogo):

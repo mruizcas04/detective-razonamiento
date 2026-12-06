@@ -1,4 +1,4 @@
-"""Dibujo de la interfaz: el plano animado de la mansión.
+"""Dibujo de la interfaz: el plano animado de cada mapa.
 
 Solo dibuja lo que le llega de Prolog; no deduce nada.
 
@@ -22,26 +22,50 @@ from html import escape
 from . import textos as tx
 
 # ---------------------------------------------------------------------
-#  El plano de la mansión
+#  Los planos
 # ---------------------------------------------------------------------
-# Cada sala es un rectángulo en una rejilla: (columna, fila, ancho, alto).
-# Las salas con puerta comparten pared, y la puerta se dibuja como un hueco
-# en esa pared (kb/escenario_mansion.pl):
-#
-#   ┌────────────┬────────┬───────────┬────────────┐
-#   │ invernadero│ salón  │ vestíbulo │ biblioteca │
-#   ├──  ────────┴────────┼────  ─────┴────────────┘
-#   │      cocina              comedor │
-#   └─────────────────────┴───────────┘
-PLANO = {
-    "invernadero": (0, 0, 1, 1), "salon": (1, 0, 1, 1),
-    "vestibulo": (2, 0, 1, 1), "biblioteca": (3, 0, 1, 1),
-    "cocina": (0, 1, 2, 1), "comedor": (2, 1, 1, 1),
+# Cada sala es un rectángulo en una rejilla: (columna, fila, ancho, alto),
+# en celdas (se admiten fracciones como 0.75). Las salas con puerta
+# comparten pared, y la puerta se dibuja como un hueco en esa pared. Las
+# puertas salen de kb/escenarios.pl; esto es solo dónde se dibuja cada sala.
+PLANOS = {
+    #   ┌────────────┬────────┬───────────┬────────────┐
+    #   │ invernadero│ salón  │ vestíbulo │ biblioteca │
+    #   ├──  ────────┴────────┼────  ─────┴────────────┘
+    #   │      cocina              comedor │
+    #   └─────────────────────┴───────────┘
+    "mansion": {
+        "invernadero": (0, 0, 1, 1), "salon": (1, 0, 1, 1),
+        "vestibulo": (2, 0, 1, 1), "biblioteca": (3, 0, 1, 1),
+        "cocina": (0, 1, 2, 1), "comedor": (2, 1, 1, 1),
+    },
+    # Seis vagones en fila
+    "tren": {
+        "locomotora": (0, 0, 1, 1), "primera_clase": (1, 0, 1, 1),
+        "restaurante": (2, 0, 1, 1), "coche_cama": (3, 0, 1, 1),
+        "segunda_clase": (4, 0, 1, 1), "furgon": (5, 0, 1, 1),
+    },
+    #   ┌───────────┬────────────┬───────────┐
+    #   │ aula magna│ biblioteca │ despacho  │
+    #   ├──  ───────┴────  ──────┴────  ─────┤
+    #   │               pasillo              │
+    #   ├────────  ────────┬────────  ───────┤
+    #   │   laboratorio    │    cafetería    │
+    #   └──────────────────┴─────────────────┘
+    "universidad": {
+        "aula_magna": (0, 0, 1, 1), "biblioteca": (1, 0, 1, 1), "despacho": (2, 0, 1, 1),
+        "pasillo": (0, 1, 3, 0.75),
+        "laboratorio": (0, 1.75, 1.5, 1), "cafeteria": (1.5, 1.75, 1.5, 1),
+    },
 }
 
 COLOR_SALA = {
     "vestibulo": "#6C7BB8", "salon": "#3E9C94", "comedor": "#B8874A",
     "cocina": "#B85C5C", "biblioteca": "#4F7FB8", "invernadero": "#6A9E4F",
+    "locomotora": "#B85C5C", "primera_clase": "#B8874A", "restaurante": "#3E9C94",
+    "coche_cama": "#6C7BB8", "segunda_clase": "#6A9E4F", "furgon": "#8A7A5A",
+    "pasillo": "#7A8090", "aula_magna": "#B8874A", "despacho": "#B85C5C",
+    "laboratorio": "#3E9C94", "cafeteria": "#6A9E4F",
 }
 OTROS_COLORES = ["#8A7A5A", "#5A8AA0", "#9A6A8A", "#7A9A6A"]
 
@@ -65,14 +89,21 @@ def colores_personas(personas):
     return {p: tx.COLORES[i % len(tx.COLORES)] for i, p in enumerate(personas)}
 
 
-def _rectangulos(salas):
+def _rectangulos(salas, escenario):
     """Rectángulo en píxeles de cada sala: (x, y, ancho, alto)."""
-    if all(s in PLANO for s in salas):
-        celdas = {s: PLANO[s] for s in salas}
-    else:                                   # otro escenario: rejilla simple
+    plano = PLANOS.get(escenario, {})
+    if all(s in plano for s in salas):
+        celdas = {s: plano[s] for s in salas}
+    else:                                   # mapa sin plano: rejilla simple
         celdas = {s: (i % 4, i // 4, 1, 1) for i, s in enumerate(salas)}
-    return {s: (MARGEN + c * CELDA_X, MARGEN + f * CELDA_Y, an * CELDA_X, al * CELDA_Y)
-            for s, (c, f, an, al) in celdas.items()}
+
+    def px(v, celda):                       # bordes enteros: dos salas vecinas
+        return MARGEN + round(v * celda)    # comparten exactamente la pared
+    rects = {}
+    for s, (c, f, an, al) in celdas.items():
+        x0, y0 = px(c, CELDA_X), px(f, CELDA_Y)
+        rects[s] = (x0, y0, px(c + an, CELDA_X) - x0, px(f + al, CELDA_Y) - y0)
+    return rects
 
 
 def _pared_comun(a, b):
@@ -92,8 +123,8 @@ def _pared_comun(a, b):
     return None
 
 
-def _dibujo_salas(salas, puertas, sala_crimen):
-    rects = _rectangulos(salas)
+def _dibujo_salas(salas, puertas, sala_crimen, escenario):
+    rects = _rectangulos(salas, escenario)
     partes = []
     for s in salas:
         x, y, w, h = rects[s]
@@ -235,6 +266,7 @@ def _colocar(foto, orden_personas, orden_armas, rects, todas_salas, y_franja):
 #  El componente
 # ---------------------------------------------------------------------
 _CSS = """
+html, body { overflow:hidden; }   /* el alto ya se ajusta al contenido (_JS_ALTO) */
 body { margin:0; background:transparent; color:%(texto)s;
        font-family:"Source Sans 3","Source Sans Pro",system-ui,sans-serif; }
 svg { width:100%%; max-width:%(ancho)spx; display:block; }
@@ -313,6 +345,19 @@ if (rango) rango.addEventListener('input', e => ir(parseInt(e.target.value)));
 mostrar(actual, false);
 """
 
+# Streamlit ajusta el alto del iframe a su contenido, pero nunca lo encoge: entre
+# lo que mide está documentElement.scrollHeight, que no baja del alto del propio
+# iframe. Si antes se vio un plano más alto (la mansión y luego el tren), quedaba
+# un hueco debajo. El iframe se pone él mismo el alto de su contenido; Streamlit
+# lo vuelve a medir y lo deja así.
+_JS_ALTO = """
+function ajustarAlto() {
+  const f = window.frameElement;
+  if (f) f.style.height = Math.ceil(document.body.getBoundingClientRect().height) + 'px';
+}
+new ResizeObserver(ajustarAlto).observe(document.body);
+"""
+
 
 def _ficha_persona(ident, p, color):
     nombre = escape(tx.persona_corta(p))
@@ -350,7 +395,7 @@ def plano_html(caso, fotos, pies=None, horas_crimen=None):
     personas = [caso["victima"]] + caso["sospechosos"]
     armas = list(caso["armas"])
     colores = colores_personas(personas)
-    dibujo, rects = _dibujo_salas(salas, puertas, caso["pistas"]["sala"])
+    dibujo, rects = _dibujo_salas(salas, puertas, caso["pistas"]["sala"], caso["escenario"])
     ancho = max(x + w for x, y, w, h in rects.values()) + MARGEN
     y_franja = max(y + h for x, y, w, h in rects.values()) + 8
 
@@ -398,5 +443,22 @@ def plano_html(caso, fotos, pies=None, horas_crimen=None):
     js = _JS % {"fotos": json.dumps(colocadas), "pies": json.dumps(pies or []),
                 "horas": json.dumps(horas)}
     html = (f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>'
-            f'{svg}{controles}{pie}{ley}<script>{js}</script></body></html>')
+            f'{svg}{controles}{pie}{ley}<script>{js}{_JS_ALTO}</script></body></html>')
     return html
+
+
+def mapa_html(escenario, salas, puertas):
+    """Solo el plano, sin fichas ni deslizador (para elegir el mapa).
+
+    Ocupa todo el ancho de su columna (la interfaz hace las columnas
+    proporcionales al ancho de cada plano, así todos salen a la misma escala).
+    El nombre de las salas va más grande porque el dibujo se ve en pequeño."""
+    dibujo, rects = _dibujo_salas(salas, puertas, None, escenario)
+    ancho = max(x + w for x, y, w, h in rects.values()) + MARGEN
+    alto = max(y + h for x, y, w, h in rects.values()) + MARGEN
+    css = (_CSS % {"texto": TEXTO, "acento": ACENTO, "ancho": ancho} +
+           "svg { max-width:none; } "
+           ".sala { font-size:27px; transform:translate(0, 14px); }")
+    return (f'<html><head><meta charset="utf-8"><style>{css}</style></head><body>'
+            f'<svg viewBox="0 0 {ancho} {alto}" xmlns="http://www.w3.org/2000/svg">{dibujo}</svg>'
+            f'<script>{_JS_ALTO}</script></body></html>')

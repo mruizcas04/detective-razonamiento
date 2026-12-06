@@ -55,7 +55,6 @@ CAMPOS = {
     "sospechosos", "victima", "culpable", "armas", "arma_crimen", "sala_crimen", "hora_crimen",
     "hechos_fijos",
 }
-ESCENARIOS = {"mansion"}
 MIN_SOSPECHOSOS, MAX_SOSPECHOSOS = 3, 6
 MIN_ARMAS, MAX_ARMAS = 2, 5
 ARMAS_POR_DEFECTO = 3
@@ -124,20 +123,26 @@ def distancias(salas, conexiones):
     return dist
 
 
+def mapas_posibles(salas, catalogo):
+    """Mapas que tienen todas las salas dadas, en orden alfabetico."""
+    return sorted(m for m, d in catalogo["escenarios"].items() if set(salas) <= set(d["salas"]))
+
+
 # ---------------------------------------------------------------------
 #  Validar y completar
 # ---------------------------------------------------------------------
 def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
     """Valida la especificacion y devuelve el plan para el generador.
 
-    `catalogo` es el que devuelve prolog.catalogo(): salas, conexiones,
-    catalogos de nombres y ultimo instante. Lanza EspecificacionInvalida
-    con todos los errores encontrados.
+    `catalogo` es el que devuelve prolog.catalogo(): los mapas (salas y
+    conexiones), los catalogos de nombres y el ultimo instante. Lanza
+    EspecificacionInvalida con todos los errores encontrados.
     """
     errores = []
     rng = random.Random(semilla)
     ultimo = catalogo["ultimo_instante"]
-    salas = catalogo["salas"]
+    mapas = catalogo["escenarios"]
+    salas_citadas = []          # (donde, sala): se comprueban cuando se sabe el mapa
 
     if not isinstance(espec, dict):
         raise EspecificacionInvalida(["la especificacion tiene que ser un objeto JSON"])
@@ -163,9 +168,8 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
 
     def sala(valor, que):
         s = nombre(valor, que)
-        if s is not None and s not in salas:
-            errores.append(f"{que}: la sala {s!r} no existe; las salas son: {', '.join(salas)}")
-            return None
+        if s is not None:
+            salas_citadas.append((que, s))
         return s
 
     def instante(valor, que):
@@ -175,10 +179,8 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
             errores.append(f"{que}: {e}")
             return None
 
-    # --- Escenario y dificultad
-    escenario = espec.get("escenario", "mansion")
-    if escenario not in ESCENARIOS:
-        errores.append(f"escenario {escenario!r} desconocido; hay: {', '.join(sorted(ESCENARIOS))}")
+    # --- Escenario (se comprueba con las salas, mas abajo) y dificultad
+    escenario = nombre(espec["escenario"], "escenario") if "escenario" in espec else None
     dificultad = espec.get("dificultad", "media")
     if dificultad not in DIFICULTADES:
         errores.append(f"dificultad {dificultad!r} desconocida; hay: {', '.join(DIFICULTADES)}")
@@ -294,13 +296,34 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         except KeyError as e:
             errores.append(f"{que}: falta el campo {e.args[0]!r}")
 
+    # --- El mapa: el pedido o, si no se pide, uno al azar entre los que
+    # tienen todas las salas que se nombran
+    if escenario is not None and escenario not in mapas:
+        errores.append(f"escenario {escenario!r} desconocido; hay: {', '.join(mapas)}")
+    elif escenario is not None:
+        for que, s in salas_citadas:
+            if s not in mapas[escenario]["salas"]:
+                errores.append(f"{que}: la sala {s!r} no existe en el escenario {escenario}; "
+                               f"las salas son: {', '.join(mapas[escenario]['salas'])}")
+    elif not errores:
+        posibles = mapas_posibles({s for _, s in salas_citadas}, catalogo)
+        if posibles:
+            escenario = rng.choice(posibles)
+        else:
+            errores.append("ningun escenario tiene todas estas salas: " +
+                           ", ".join(sorted({s for _, s in salas_citadas})) + ". Las salas son: " +
+                           "; ".join(f"{m}: {', '.join(d['salas'])}" for m, d in mapas.items()))
+    if errores:
+        raise EspecificacionInvalida(errores)
+    salas = mapas[escenario]["salas"]
+
     # Una persona no puede estar en dos salas a la vez...
     donde = {}
     for p, s, t in posiciones:
         if donde.setdefault((p, t), s) != s:
             errores.append(f"{p} no puede estar en {donde[(p, t)]} y en {s} a la vez (instante {t})")
     # ...ni ir a una sala mas lejos de lo que le da tiempo (un movimiento por intervalo)
-    dist = distancias(salas, catalogo["conexiones"])
+    dist = distancias(salas, mapas[escenario]["conexiones"])
     por_persona = {}
     for (p, t), s in donde.items():
         por_persona.setdefault(p, []).append((t, s))
@@ -326,7 +349,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
     # Victima: si no se da, del catalogo (sin chocar con los sospechosos)
     if victima is None:
         ocupados = set(sospechosos or []) | personas_citadas
-        libres = [v for v in catalogo["victimas"] if v not in ocupados]
+        libres = [v for v in catalogo["personas"] if v not in ocupados]
         victima = rng.choice(libres)
 
     # Sospechosos: los citados en los hechos (salvo la victima) + catalogo
@@ -335,7 +358,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         if num_sosp is None:
             num_sosp = rng.randint(*dif["sospechosos"])
         num_sosp = max(num_sosp, len(citados))
-        libres = [s for s in catalogo["sospechosos"] if s not in citados and s != victima]
+        libres = [s for s in catalogo["personas"] if s not in citados and s != victima]
         if len(citados) + len(libres) < num_sosp:
             errores.append("no hay suficientes nombres en el catalogo de sospechosos")
         else:
@@ -372,6 +395,7 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
 
     num_mentirosos = max(dif["mentirosos"], len(set(mentirosos_fijos)))
     return {
+        "escenario": escenario,
         "dificultad": dificultad,
         "semilla": semilla,
         "max_intentos": max_intentos,

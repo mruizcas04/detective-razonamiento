@@ -1,7 +1,7 @@
 :- encoding(utf8).
 % =====================================================================
 %  CARGA TODO EL SISTEMA
-%  Escenario, reglas, verificación, resolutor, generador y puente con la
+%  Escenarios, reglas, verificación, resolutor, generador y puente con la
 %  interfaz. Lo usan Python (generator/prolog.py) y pruebas.pl.
 %
 %  Desde la consola (en la carpeta del proyecto):
@@ -11,7 +11,7 @@
 %    ?- generar_json('{"victima": "conde", ...}', Salida).
 % =====================================================================
 
-:- consult('kb/escenario_mansion').
+:- consult('kb/escenarios').
 :- consult('kb/reglas').
 :- consult('kb/verificacion').
 :- consult('kb/resolutor').

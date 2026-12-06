@@ -97,14 +97,17 @@ generar(Plan, Res) :-
 % un fichero de caso. Antes se borra cualquier caso anterior.
 preparar_reparto(Plan) :-
     limpiar_caso,
+    campo(escenario, Plan, E),
     campo(victima, Plan, V),
     campo(sospechosos, Plan, Ss),
     campo(armas, Plan, As),
+    assertz(user:escenario(E)),
     assertz(user:victima(V)),
     forall(member(S, Ss), assertz(user:sospechoso(S))),
     forall(member(A, As), assertz(user:arma(A))).
 
 limpiar_caso :-
+    retractall(user:escenario(_)),
     retractall(user:victima(_)),
     retractall(user:sospechoso(_)),
     retractall(user:arma(_)),
@@ -484,7 +487,8 @@ escribir_caso(Plan) :-
     format("%  CASO GENERADO (dificultad: ~w, semilla: ~w)~n", [Dif, Semilla]),
     format("%  Lo que paso de verdad esta en el fichero de solucion.~n"),
     format("% =====================================================================~n~n"),
-    format("% ---------- Reparto ----------~n"),
+    format("% ---------- Mapa y reparto ----------~n"),
+    forall(user:escenario(E), format("~q.~n", [escenario(E)])),
     forall(user:victima(V), format("~q.~n", [victima(V)])),
     forall(user:sospechoso(S), format("~q.~n", [sospechoso(S)])),
     forall(user:arma(A), format("~q.~n", [arma(A)])),

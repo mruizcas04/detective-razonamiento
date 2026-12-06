@@ -4,7 +4,7 @@
 %  Escenario: la mansión
 %
 %  Enunciado:
-%   A las 23:00 aparece el conde muerto en la biblioteca. El forense
+%   A las 23:00 aparece Víctor muerto en la biblioteca. El forense
 %   sitúa la muerte a las 22:30 y el arma es el abrecartas.
 %   - Pablo dice que a las 21:30 estaba en el salón con Ana.
 %   - Ana dice que a las 21:30 estaba en el salón con Pablo.
@@ -18,12 +18,13 @@
 % =====================================================================
 
 % ---------- Reparto ----------
-victima(conde).
+escenario(mansion).
+victima(victor).
 sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
 arma(cuchillo).   arma(candelabro).  arma(abrecartas).
 
 % ---------- Estado inicial (21:00) ----------
-initially(at(conde, biblioteca)).
+initially(at(victor, biblioteca)).
 initially(at(ana,   salon)).
 initially(at(pablo, salon)).
 initially(at(luis,  cocina)).
@@ -44,6 +45,6 @@ testimonio(luis,  at(pablo, salon),  6).   % 22:30
 testimonio(pablo, at(luis,  salon),  6).
 
 % ---------- Pistas fiables (nunca mienten) ----------
-pista(cuerpo(conde, biblioteca, 8)).   % el cuerpo aparece a las 23:00
+pista(cuerpo(victor, biblioteca, 8)).   % el cuerpo aparece a las 23:00
 pista(hora_crimen(6)).                 % el forense: 22:30
 pista(arma_homicida(abrecartas)).

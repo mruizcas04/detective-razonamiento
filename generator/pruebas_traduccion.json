@@ -1,6 +1,6 @@
 [
   {"texto": "Hazme un caso difícil en la mansión con 5 sospechosos. El arma es el veneno y Luis no puede ser el culpable.",
-   "esperado": {"dificultad": "dificil", "num_sospechosos": 5, "arma_crimen": "veneno",
+   "esperado": {"escenario": "mansion", "dificultad": "dificil", "num_sospechosos": 5, "arma_crimen": "veneno",
                 "hechos_fijos": [{"tipo": "no_culpable", "persona": "luis"}]}},
   {"texto": "Un caso fácil, por favor.",
    "esperado": {"dificultad": "facil"}},
@@ -34,5 +34,11 @@
   {"texto": "Caso sencillo: la víctima es el coronel y lo mataron en la sala de estar a las nueve y cuarto.",
    "esperado": {"dificultad": "facil", "victima": "coronel", "sala_crimen": "salon", "hora_crimen": "21:15"}},
   {"texto": "Que el crimen sea a medianoche.",
-   "esperado": {}, "avisos": true}
+   "esperado": {}, "avisos": true},
+  {"texto": "Un caso difícil en el tren en el que el cuerpo aparezca en el coche cama.",
+   "esperado": {"escenario": "tren", "dificultad": "dificil", "sala_crimen": "coche_cama"}},
+  {"texto": "Quiero un misterio en la universidad con cuatro sospechosos; la víctima se llama Irene.",
+   "esperado": {"escenario": "universidad", "num_sospechosos": 4, "victima": "irene"}},
+  {"texto": "Que el asesinato sea en el vagón restaurante a las diez.",
+   "esperado": {"sala_crimen": "restaurante", "hora_crimen": "22:00"}}
 ]

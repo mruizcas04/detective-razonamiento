@@ -3,7 +3,7 @@
 Carga cargar.pl (escenario, reglas, verificacion, resolutor, generador
 y puente con la interfaz) una sola vez y ofrece:
 
-- catalogo(): salas, conexiones y catalogos de nombres del escenario.
+- catalogo(): los mapas (salas y conexiones de cada uno) y los catalogos de nombres.
 - generar(plan): llama a generador:generar_json/2 y devuelve el resultado.
 - consulta(caso, que, **datos): pregunta sobre un caso guardado
   (interfaz:consulta_json/3, ver kb/interfaz.pl).
@@ -44,15 +44,22 @@ def _lista(objetivo):
 
 
 def catalogo():
-    """Lo que el validador necesita saber del escenario."""
+    """Lo que el validador necesita saber de los escenarios.
+
+    {"escenarios": {mapa: {"salas": [...], "conexiones": [[a, b], ...]}},
+     "personas": [...], "armas": [...], "ultimo_instante": 8}
+    """
     j = _prolog()
     with _cerrojo:
         ultimo = j.query_once("aggregate_all(max(_T), instante(_T), M)")["M"]
+    escenarios = {
+        m: {"salas": _lista(f"sala_de({m}, _X)"),
+            "conexiones": _lista(f"(puerta_de({m}, _A, _B), _X = [_A, _B])")}
+        for m in _lista("mapa(_X)")
+    }
     return {
-        "salas": _lista("sala(_X)"),
-        "conexiones": _lista("(puerta(_A, _B), _X = [_A, _B])"),
-        "victimas": _lista("catalogo_victima(_X)"),
-        "sospechosos": _lista("catalogo_sospechoso(_X)"),
+        "escenarios": escenarios,
+        "personas": _lista("catalogo_persona(_X)"),
         "armas": _lista("catalogo_arma(_X)"),
         "ultimo_instante": ultimo,
     }

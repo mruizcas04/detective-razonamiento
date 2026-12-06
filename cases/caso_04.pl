@@ -1,46 +1,37 @@
 :- encoding(utf8).
 % =====================================================================
-%  CASO 4: "La hora incierta" (nivel difícil, una mentira,
-%  hora del crimen como intervalo)
-%  Escenario: la mansión
-%
-%  Enunciado:
-%   A las 23:00 aparece el conde muerto en la biblioteca. El forense
-%   solo sabe que murió entre las 22:00 y las 22:30. No se sabe con qué
-%   arma.
-%   - Luis dice que a las 21:45 estaba en la cocina y el cuchillo estaba allí.
-%   - Luis dice que a las 22:00 estaba en el comedor con Marta.
-%   - Marta dice que a las 22:30 estaba en el comedor con Luis.
-%   - Ana dice que a las 22:00 estaba en el salón y no había nadie más.
-%   - Pablo dice que a las 22:00 estaba en el salón con Ana.
-%   - Marta dice que a las 23:00 estaba en la biblioteca y el abrecartas
-%     estaba allí.
+%  CASO 4: "El expreso nocturno" (nivel fácil, escenario: tren)
+%  Generado con python -m generator (dificultad facil, semilla 1).
+%  Lo que paso de verdad esta en el fichero de solucion.
 % =====================================================================
 
-% ---------- Reparto ----------
-victima(conde).
-sospechoso(ana).  sospechoso(luis).  sospechoso(marta).  sospechoso(pablo).
-arma(cuchillo).   arma(candelabro).  arma(abrecartas).
+% ---------- Mapa y reparto ----------
+escenario(tren).
+victima(elena).
+sospechoso(jorge).
+sospechoso(luis).
+sospechoso(lucia).
+arma(llave_inglesa).
+arma(veneno).
+arma(revolver).
 
 % ---------- Estado inicial (21:00) ----------
-initially(at(conde, biblioteca)).
-initially(at(ana,   salon)).
-initially(at(pablo, vestibulo)).
-initially(at(luis,  cocina)).
-initially(at(marta, comedor)).
-
-initially(arma_en(cuchillo,   cocina)).
-initially(arma_en(candelabro, comedor)).
-initially(arma_en(abrecartas, biblioteca)).
+initially(arma_en(llave_inglesa,furgon)).
+initially(arma_en(veneno,segunda_clase)).
+initially(arma_en(revolver,coche_cama)).
+initially(at(elena,furgon)).
+initially(at(jorge,locomotora)).
+initially(at(luis,coche_cama)).
+initially(at(lucia,segunda_clase)).
 
 % ---------- Testimonios ----------
-testimonio(luis,  arma_en(cuchillo, cocina),         3).   % 21:45
-testimonio(luis,  at(marta, comedor),                4).   % 22:00
-testimonio(marta, at(luis,  comedor),                6).   % 22:30
-testimonio(ana,   solo(salon),                       4).   % 22:00
-testimonio(pablo, at(ana,   salon),                  4).   % 22:00
-testimonio(marta, arma_en(abrecartas, biblioteca),   8).   % 23:00
+testimonio(lucia,at(luis,coche_cama),1).   % 21:15
+testimonio(jorge,at(jorge,locomotora),4).   % 22:00
+testimonio(jorge,at(jorge,locomotora),5).   % 22:15
+testimonio(jorge,at(jorge,primera_clase),6).   % 22:30
+testimonio(luis,at(luis,coche_cama),6).   % 22:30
 
 % ---------- Pistas fiables ----------
-pista(cuerpo(conde, biblioteca, 8)).
-pista(hora_crimen(4, 6)).                  % entre las 22:00 y las 22:30
+pista(cuerpo(elena,restaurante,8)).
+pista(hora_crimen(5)).
+pista(arma_homicida(revolver)).

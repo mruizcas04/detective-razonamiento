@@ -36,6 +36,7 @@ PESTANAS = ["El caso", "Resolver", "Crear un caso"]
 CARPETA_EJEMPLOS = RAIZ / "cases"
 CARPETA_USUARIO = RAIZ / "mis_casos"
 QUE_SE_PUEDE_PEDIR = """
+- el **mapa**: la mansión, el tren o la universidad
 - la **dificultad**: fácil, media o difícil
 - cuántos **sospechosos** (de 3 a 6) y cuántas **armas** (de 2 a 5), o sus nombres
 - quién es la **víctima**
@@ -45,10 +46,7 @@ QUE_SE_PUEDE_PEDIR = """
   entre las 21:15 y las 22:45
 - **dónde estaba alguien** a una hora o entre dos horas
 - **dónde estaba un arma** al empezar la noche
-
-Salas: vestíbulo, salón, comedor, cocina, biblioteca e invernadero.
 """
-
 st.set_page_config(page_title=TITULO, layout="wide",
                    initial_sidebar_state="collapsed")
 
@@ -74,18 +72,21 @@ def consulta(ruta, que, **datos):
 
 @st.cache_data(show_spinner=False)
 def _info_fichero(ruta, fecha):
-    """Título y dificultad leídos del fichero del caso (sin Prolog)."""
+    """Título, mapa y dificultad leídos del fichero del caso (sin Prolog)."""
     texto = Path(ruta).read_text(encoding="utf-8")
+    esc = re.search(r"^escenario\(\s*(\w+)", texto, re.MULTILINE)
+    mapa = tx.mayus(tx.mapa(esc.group(1) if esc else "mansion", articulo=False))
     m = re.search(r'CASO (\d+): "(.+?)"(?: \(nivel (\w+))?', texto)
     if m:
-        return {"titulo": f"Caso {int(m.group(1))}: {m.group(2)}",
+        return {"titulo": f"Caso {int(m.group(1))}: {m.group(2)}", "mapa": mapa,
                 "dificultad": tx.DIFICULTAD.get(m.group(3) or "", None)}
     arma = re.search(r"pista\(\s*arma_homicida\(\s*(\w+)", texto)
     sala = re.search(r"pista\(\s*cuerpo\(\s*\w+\s*,\s*(\w+)", texto)
     dif = re.search(r"dificultad: (\w+)", texto)
     titulo = (tx.titulo_generado(arma and arma.group(1), sala.group(1)) if sala
               else Path(ruta).stem.removeprefix("caso_"))
-    return {"titulo": titulo, "dificultad": tx.DIFICULTAD.get(dif.group(1)) if dif else None}
+    return {"titulo": titulo, "mapa": mapa,
+            "dificultad": tx.DIFICULTAD.get(dif.group(1)) if dif else None}
 
 
 def listar_casos():
@@ -215,11 +216,10 @@ def pagina_caso(ruta, info):
         st.error(f"No se ha podido leer el caso: {caso['error']}")
         return
     st.header(info["titulo"], anchor=False)
-    if info["dificultad"]:
-        st.caption(f"Dificultad {info['dificultad']}")
+    st.caption(f"{info['mapa']}" + (f" · dificultad {info['dificultad']}" if info["dificultad"] else ""))
     ficha(texto_crimen(caso))
 
-    st.subheader("La mansión a las 21:00", anchor=False)
+    st.subheader(f"{tx.mayus(tx.mapa(caso['escenario']))} a las 21:00", anchor=False)
     st.caption("Las puertas son los huecos de las paredes. En cada cuarto de hora, cada persona "
                "solo puede pasar a una sala vecina.")
     plano(caso, [dib.fotograma_inicial(caso)])
@@ -431,6 +431,11 @@ def paso_texto(cat, llm_ok):
     with col_ayuda:
         st.markdown("**Puedes pedir:**")
         st.markdown(QUE_SE_PUEDE_PEDIR)
+        st.markdown("**Salas de cada mapa:**")
+        st.markdown("\n".join(
+            f"- **{tx.mayus(tx.mapa(m, articulo=False))}:** "
+            f"{tx.lista([tx.sala(s, articulo=False) for s in d['salas']])}"
+            for m, d in cat["escenarios"].items()))
     with col_texto:
         texto = st.text_area("Petición", key="peticion", height=150,
                              placeholder="Por ejemplo: un caso difícil con cinco sospechosos "
@@ -469,7 +474,34 @@ def traducir(texto, cat):
                                    "avisos": t.avisos}
 
 
+def elegir_mapa(cat):
+    """Los tres planos en fila, cada uno con su botón. Devuelve el elegido (o None)."""
+    st.markdown("**Elige el mapa**")
+    mapas = cat["escenarios"]
+    # Columnas proporcionales al ancho de cada plano y cada plano a todo el ancho
+    # de su columna: así los tres se ven a la misma escala. Los planos van en una
+    # fila (centrados en vertical) y los botones en otra, para que queden alineados.
+    anchos = [max(c + an for c, f, an, al in dib.PLANOS[m].values()) * dib.CELDA_X
+              + 2 * dib.MARGEN for m in mapas]
+    for col, (m, d) in zip(st.columns(anchos, gap="medium", vertical_alignment="center"),
+                           mapas.items()):
+        with col:
+            st.iframe(dib.mapa_html(m, d["salas"], d["conexiones"]))
+    for col, m in zip(st.columns(anchos, gap="medium"), mapas):
+        with col:
+            elegido = st.session_state.get("mapa_form") == m
+            st.button(tx.mayus(tx.mapa(m, articulo=False)), key=f"mapa_{m}", width="stretch",
+                      type="primary" if elegido else "secondary",
+                      icon=":material/check:" if elegido else None,
+                      on_click=st.session_state.__setitem__, args=("mapa_form", m))
+    return st.session_state.get("mapa_form")
+
+
 def paso_formulario(cat):
+    mapa = elegir_mapa(cat)
+    if mapa is None:
+        st.info("Elige un mapa para seguir.")
+        return None
     azar = "Al azar"
 
     def fmt(f):
@@ -478,17 +510,17 @@ def paso_formulario(cat):
     dificultad = c1.selectbox("Dificultad", list(DIFICULTADES), index=1,
                               format_func=tx.DIFICULTAD.get)
     num = c2.selectbox("Sospechosos", [azar, 3, 4, 5, 6])
-    victima = c3.selectbox("Víctima", [azar] + cat["victimas"], accept_new_options=True,
-                           format_func=fmt(nombre),
-                           help="Elige una o escribe cualquier nombre.")
+    victima = c3.text_input("Víctima", placeholder="Al azar",
+                            help="Escribe cualquier nombre o déjalo vacío.").strip()
     c4, c5, c6 = st.columns(3)
-    sala = c4.selectbox("Sala del crimen", [azar] + cat["salas"], format_func=fmt(tx.sala_titulo))
+    sala = c4.selectbox("Sala del crimen", [azar] + cat["escenarios"][mapa]["salas"],
+                        format_func=fmt(tx.sala_titulo), key=f"sala_{mapa}")
     arma = c5.selectbox("Arma del crimen", [azar] + cat["armas"], accept_new_options=True,
                         format_func=fmt(lambda a: tx.mayus(tx.arma(a, False))),
                         help="Elige una o escribe cualquier arma.")
     horas = [f"{21 + m // 60}:{m % 60:02d}" for m in range(15, 120, 15)]
     hora = c6.selectbox("Hora del crimen", [azar] + horas)
-    espec = {"dificultad": dificultad}
+    espec = {"escenario": mapa, "dificultad": dificultad}
     for campo, valor in [("num_sospechosos", num), ("victima", victima), ("sala_crimen", sala),
                          ("arma_crimen", arma), ("hora_crimen", hora)]:
         if valor not in (azar, None, ""):
@@ -556,8 +588,9 @@ def main():
     with col_caso:
         if st.session_state.get("caso") not in casos:
             st.session_state.caso = next(iter(casos))
-        st.selectbox("Caso", list(casos), key="caso", format_func=lambda r: casos[r]["titulo"] + (
-            f" · {casos[r]['dificultad']}" if casos[r]["dificultad"] else ""))
+        st.selectbox("Caso", list(casos), key="caso", format_func=lambda r: (
+            f"{casos[r]['titulo']} · {casos[r]['mapa']}" +
+            (f" · {casos[r]['dificultad']}" if casos[r]["dificultad"] else "")))
     ruta = st.session_state.caso
 
     caso_tab, resolver_tab, crear_tab = st.tabs(PESTANAS, key="pestana", on_change="rerun")

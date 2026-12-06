@@ -35,6 +35,11 @@ comprobar_reparto :-
     findall(P, sospechoso(P), Ss),
     findall(A, arma(A), As),
     format("  victima: ~w | sospechosos: ~w | armas: ~w~n", [Vs, Ss, As]),
+    % El mapa: como mucho uno declarado, y que exista (si no hay, la mansión)
+    findall(E, escenario(E), Es),
+    (   ( Es = [] ; Es = [E1], mapa(E1) ) -> true
+    ;   format("  ERROR escenario desconocido o repetido: ~w~n", [Es])
+    ),
     (   Vs = [_] -> true
     ;   format("  ERROR tiene que haber exactamente una victima: ~w~n", [Vs])
     ),

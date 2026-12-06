@@ -36,6 +36,7 @@
 % ---------------------------------------------------------------------
 % Los hechos del caso y de la solución viven en el módulo user (allí
 % los leen las reglas y los resolutores).
+predicado_de_caso(escenario(_)).
 predicado_de_caso(victima(_)).
 predicado_de_caso(sospechoso(_)).
 predicado_de_caso(arma(_)).
@@ -93,10 +94,11 @@ consulta_json(Fichero, PeticionTxt, SalidaTxt) :-
     atom_json_dict(SalidaTxt, Salida, [width(0)]).
 
 % --- Datos del caso (lo que ve el detective)
-responder(caso, _, _{victima: V, sospechosos: Ss, armas: As,
+responder(caso, _, _{escenario: E, victima: V, sospechosos: Ss, armas: As,
                      salas: Salas, puertas: Puertas, horas: Horas,
                      personas_inicio: PI, armas_inicio: AI,
                      testimonios: Ts, pistas: Pistas}) :-
+    user:escenario_actual(E),
     user:victima(V),
     findall(S, user:sospechoso(S), Ss),
     findall(A, user:arma(A), As),

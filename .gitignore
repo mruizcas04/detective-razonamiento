@@ -5,3 +5,5 @@ __pycache__/
 .env
 mis_casos/
 CLAUDE.md
+docs/
+.claude/
