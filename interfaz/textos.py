@@ -194,6 +194,8 @@ def evento(e):
         txt = f"{p} va de {sala(ev['de'])} a {sala(ev['a'])}"
     elif ev["tipo"] == "take":
         txt = f"{p} coge {arma(ev['arma'])} en {sala(ev['sala'])}"
+    elif ev["tipo"] == "drop":
+        txt = f"{p} deja {arma(ev['arma'])} en {sala(ev['sala'])}"
     elif ev["tipo"] == "kill":
         txt = (f"{p} mata a {persona(ev['victima'])} con {arma(ev['arma'])} "
                f"en {sala(ev['sala'])}")

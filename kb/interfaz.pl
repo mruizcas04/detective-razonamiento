@@ -213,6 +213,7 @@ hecho(testimonio(W, F, T), _{tipo: testimonio, testigo: W, instante: T,
 
 evento(move(P, De, A), _{tipo: move, persona: P, de: De, a: A}).
 evento(take(P, Ar, S), _{tipo: take, persona: P, arma: Ar, sala: S}).
+evento(drop(P, Ar, S), _{tipo: drop, persona: P, arma: Ar, sala: S}).
 evento(kill(P, V, Ar, S), _{tipo: kill, persona: P, victima: V, arma: Ar,
                             sala: S}).
 

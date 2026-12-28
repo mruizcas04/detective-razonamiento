@@ -31,6 +31,7 @@ DIFICULTADES = {
         "pista_arma": True,                # el forense dice el arma
         "tipos": ["at"],
         "extra": 3,                        # testimonios redundantes que se anaden
+        "movimientos": 0,                  # armas que mueven los inocentes
     },
     "media": {
         "mentirosos": 1,
@@ -39,6 +40,7 @@ DIFICULTADES = {
         "pista_arma": False,               # el arma hay que descubrirla
         "tipos": ["at", "no_at", "solo", "arma_en"],
         "extra": 0,
+        "movimientos": 1,
     },
     "dificil": {
         "mentirosos": 2,
@@ -47,6 +49,7 @@ DIFICULTADES = {
         "pista_arma": False,
         "tipos": ["at", "no_at", "solo", "arma_en"],
         "extra": 0,
+        "movimientos": 2,
     },
 }
 
@@ -416,5 +419,6 @@ def completar(espec, catalogo, semilla, max_intentos=MAX_INTENTOS):
         "armas_iniciales": armas_iniciales,
         "tipos": dif["tipos"],
         "extra": dif["extra"],
+        "movimientos": dif["movimientos"],
         "num_testimonios": num_test,
     }
