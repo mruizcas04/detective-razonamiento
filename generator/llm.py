@@ -76,11 +76,16 @@ class ClienteLLM:
         self.reintentos = reintentos
         self.tokens = 0          # tokens gastados (para la evaluacion)
 
-    def chat(self, mensajes, json_salida=True):
-        """Envia la conversacion y devuelve el texto de la respuesta."""
+    def chat(self, mensajes, json_salida=True, **extra):
+        """Envia la conversacion y devuelve el texto de la respuesta.
+
+        extra: campos que se anaden tal cual a la peticion (por ejemplo
+        max_completion_tokens), para la evaluacion.
+        """
         cuerpo = {"model": self.modelo, "messages": mensajes, "temperature": self.temperatura}
         if json_salida:
             cuerpo["response_format"] = {"type": "json_object"}
+        cuerpo.update(extra)
         cabeceras = {"Content-Type": "application/json", "User-Agent": "detective"}
         if self._clave:
             cabeceras["Authorization"] = "Bearer " + self._clave
