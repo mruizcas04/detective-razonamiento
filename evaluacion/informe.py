@@ -139,9 +139,21 @@ def seccion_llm(out):
         tf.append([m, len(rs), pct(rs, "culpable_ok"), pct(rs, "arma_ok"), pct(rs, "par_ok"),
                    pct(rs, "mentirosos_ok"), pct(rs, "todo_ok"),
                    sum(bool(r.get("agotado")) or not r["valida"] for r in rs),
-                   f"{media([r['segundos'] for r in rs]):.1f} s", f"{media([r['tokens'] for r in rs]):.0f}"])
+                   f"{st.median([r['segundos'] for r in rs]):.1f} s",
+                   f"{media([r['tokens'] for r in rs if r['valida']]):.0f}"])
     out += tabla(["Quién resuelve", "Casos", "Culpable", "Arma", "Culpable y arma", "Mentirosos",
-                  "Todo", "Sin respuesta", "Tiempo medio", "Tokens medios"], tf) + [""]
+                  "Todo", "Sin respuesta", "Tiempo (mediana)", "Tokens (con respuesta)"], tf) + [""]
+    t = []
+    for m in modelos:
+        rs = [r for r in filas if r["modelo"] == m and r["valida"]]
+        t.append([m, len(rs), pct(rs, "culpable_ok"), pct(rs, "arma_ok"), pct(rs, "par_ok"),
+                  pct(rs, "mentirosos_ok"), pct(rs, "todo_ok")])
+    out += ["Solo entre los casos en los que el modelo respondió:", ""]
+    out += tabla(["Modelo", "Con respuesta", "Culpable", "Arma", "Culpable y arma", "Mentirosos",
+                  "Todo"], t) + [""]
+    out += ["«Sin respuesta»: el modelo agota los tokens de salida razonando o devuelve un JSON "
+            "no válido; cuenta como fallo. El tiempo es la mediana porque alguna petición incluye "
+            "la espera al límite de peticiones de Groq.", ""]
     for titulo, clave, valores in (("dificultad", "dificultad", DIFS), ("mapa", "escenario", MAPAS)):
         out += [f"Acierto de **culpable y arma** por {titulo} (entre paréntesis, nº de casos):", ""]
         t = []
@@ -160,16 +172,43 @@ def seccion_traduccion(out):
     for f in logs:
         lineas = f.read_text(encoding="utf-8", errors="replace").splitlines()
         get = lambda p: next((l.split(":", 1)[1].strip() for l in lineas if l.startswith(p)), "–")
+        tokens = get("Tokens").split("|")
         t.append([f.stem.replace("traduccion_", ""), get("Frases traducidas"), get("Campos correctos"),
-                  get("Intentos medios"), get("Tokens")])
-    out += tabla(["Ejecución", "Frases exactas", "Campos correctos", "Intentos medios", "Tokens | tiempo"],
-                 t) + [""]
+                  get("Intentos medios").split("|")[0].strip(), tokens[0].strip(),
+                  tokens[-1].replace("tiempo:", "").strip()])
+    out += tabla(["Ejecución", "Frases exactas", "Campos correctos", "Intentos medios", "Tokens",
+                  "Tiempo"], t) + [""]
+
+
+def seccion_nivel2(out):
+    ruta = RES / "generacion_nivel2.csv"
+    if not ruta.exists():
+        return
+    v4 = list(csv.DictReader(ruta.open(encoding="utf-8")))
+    semillas = {f["semilla"] for f in v4}
+    v3 = [f for f in leer("generacion.csv") if f["semilla"] in semillas]
+    out += ["## 6. Nivel 2: los inocentes pueden mover un arma (rama armas-nivel2)", "",
+            f"Mismas semillas ({len(semillas)} por mapa y dificultad) con el resolutor y el generador "
+            "actuales (v3) y con los del nivel 2 (v4).", ""]
+    t = []
+    for d in DIFS:
+        for nombre, fs in (("v3", v3), ("v4", v4)):
+            x = [f for f in fs if f["dificultad"] == d]
+            ok = [f for f in x if f["valido"] == "True"]
+            g = [num(f, "seg_generar") for f in ok]
+            r = [num(f, "seg_resolver") for f in ok]
+            t.append([NOMBRE[d], nombre, f"{len(ok)}/{len(x)}", f"{media(g):.2f} / {max(g):.2f}",
+                      f"{media(r):.3f} / {max(r):.3f}",
+                      f"{media([num(f, 'num_testimonios') for f in ok]):.1f}",
+                      f"{media([num(f, 'nucleo_sosp_medio') for f in ok]):.2f}"])
+    out += tabla(["Dificultad", "Versión", "Válidos", "Generar: media / máx (s)",
+                  "Resolver: media / máx (s)", "Testimonios", "Núcleo sospechoso"], t) + [""]
 
 
 def main():
     out = ["# Resultados de la evaluación", "",
            "Generado con `python -m evaluacion.informe` a partir de `evaluacion/resultados/`.", ""]
-    for s in (seccion_generacion, seccion_dificultad, seccion_escala, seccion_llm, seccion_traduccion):
+    for s in (seccion_generacion, seccion_dificultad, seccion_escala, seccion_llm, seccion_traduccion, seccion_nivel2):
         s(out)
     (RES / "resumen.md").write_text("\n".join(out) + "\n", encoding="utf-8")
     print(f"Escrito {RES / 'resumen.md'} ({len(out)} lineas)")
