@@ -1,0 +1,36 @@
+gemini-3.8-flash: 44 casos pendientes de 45
+  02                           OK  culpable si, arma si, mentirosos si  (127.4 s, 2745 tok)
+  03                           OK  culpable si, arma si, mentirosos si  (20.8 s, 3858 tok)
+  04                           OK  culpable si, arma si, mentirosos si  (20.2 s, 3153 tok)
+  05                           OK  culpable si, arma si, mentirosos si  (25.0 s, 4285 tok)
+  06                           OK  culpable si, arma si, mentirosos si  (229.7 s, 31834 tok)
+  07                           OK  culpable si, arma si, mentirosos si  (37.0 s, 2744 tok)
+  08                           OK  culpable si, arma si, mentirosos si  (74.4 s, 5029 tok)
+  09                           OK  culpable si, arma si, mentirosos si  (153.5 s, 7270 tok)
+  mansion_facil_s1001          --  culpable si, arma si, mentirosos no  (70.4 s, 4302 tok)
+  mansion_facil_s1002          OK  culpable si, arma si, mentirosos si  (72.3 s, 2520 tok)
+  mansion_facil_s1003          OK  culpable si, arma si, mentirosos si  (71.0 s, 5663 tok)
+  mansion_facil_s1004          OK  culpable si, arma si, mentirosos si  (93.9 s, 2750 tok)
+  mansion_media_s1001          OK  culpable si, arma si, mentirosos si  (20.9 s, 3933 tok)
+  mansion_media_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  mansion_media_s1003: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  mansion_media_s1004: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  mansion_dificil_s1001: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  5 errores seguidos: se para
+gemini-3.8-flash: 31 casos pendientes de 45

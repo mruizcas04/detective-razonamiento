@@ -569,11 +569,15 @@ tablero(Ms, C, A, tablero(FilasP, FilasA, Horas)) :-
     findall(P-Fila, ( persona(P), fila_persona(P, C, Pos, Opciones, Fila) ), FilasP),
     findall(X-Fila, ( arma(X), fila_arma(X, C, A, Opciones, Fila) ), FilasA).
 
+% A P solo le afecta su parte de cada opción (dominios/3 solo mira las
+% condiciones sobre P): se agrupan las opciones por esa parte y cada grupo
+% se calcula una vez.
 fila_persona(P, C, Pos, Opciones, Fila) :-
-    findall(Ps, ( member(Tc-op(Tt, ST, Movs), Opciones),
-                  condiciones_hipotesis(C, Tc, Tt, ST, CH),
-                  condiciones_movs(Movs, CM),
-                  append([CH, CM, Pos], Pos1),
+    findall(K, ( member(Tc-Op, Opciones), clave_persona(P, C, Tc, Op, K) ), Ks0),
+    sort(Ks0, Ks),
+    findall(Ps, ( member(K, Ks),
+                  condiciones_clave(K, C, CK),
+                  append(CK, Pos, Pos1),
                   dominios(P, Pos1, Ds),
                   posibles(Ds, Ps) ),
             [L|Ls]),
@@ -581,6 +585,18 @@ fila_persona(P, C, Pos, Opciones, Fila) :-
     findall(T-Ss, nth0(T, U, Ss), Fila).
 
 unir_instantes(L, Acc, U) :- maplist(ord_union, Acc, L, U).
+
+% clave_persona(+P, +C, +Tc, +op(Tt, ST, Movs), -Clave): lo que importa a P
+clave_persona(P, C, Tc, op(Tt, ST, _), culpable(Tc, Tt, ST)) :- P == C, !.
+clave_persona(P, _, Tc, _, victima(Tc)) :- crimen(V, _, _), P == V, !.
+clave_persona(P, _, _, op(_, _, Movs), mueve(M)) :-
+    member(M, Movs), arg(1, M, Q), Q == P, !.
+clave_persona(_, _, _, _, nada).
+
+condiciones_clave(culpable(Tc, Tt, ST), C, CH) :- condiciones_hipotesis(C, Tc, Tt, ST, CH).
+condiciones_clave(victima(Tc), _, CV) :- condiciones_victima(Tc, CV).
+condiciones_clave(mueve(M), _, CM) :- condiciones_mov(M, CM).
+condiciones_clave(nada, _, []).
 
 % Estados de cada arma en cada instante, juntando las opciones
 fila_arma(X, C, A, Opciones, Fila) :-

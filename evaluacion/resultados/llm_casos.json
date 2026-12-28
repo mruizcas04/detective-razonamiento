@@ -20,7 +20,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0011
+   "segundos": 0.001
   }
  },
  {
@@ -48,7 +48,7 @@
      "marta"
     ]
    ],
-   "segundos": 0.0053
+   "segundos": 0.0046
   }
  },
  {
@@ -79,7 +79,7 @@
      "pablo"
     ]
    ],
-   "segundos": 0.0062
+   "segundos": 0.006
   }
  },
  {
@@ -103,7 +103,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0008
+   "segundos": 0.0007
   }
  },
  {
@@ -131,7 +131,7 @@
      "julia"
     ]
    ],
-   "segundos": 0.004
+   "segundos": 0.0044
   }
  },
  {
@@ -161,7 +161,7 @@
      "tomas"
     ]
    ],
-   "segundos": 0.0062
+   "segundos": 0.0084
   }
  },
  {
@@ -185,7 +185,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.001
+   "segundos": 0.0009
   }
  },
  {
@@ -213,7 +213,7 @@
      "lucia"
     ]
    ],
-   "segundos": 0.0098
+   "segundos": 0.0125
   }
  },
  {
@@ -243,7 +243,7 @@
      "victor"
     ]
    ],
-   "segundos": 0.0065
+   "segundos": 0.0054
   }
  },
  {
@@ -253,9 +253,9 @@
   "escenario": "mansion",
   "dificultad": "facil",
   "num_sospechosos": 3,
-  "num_testimonios": 4,
+  "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en el invernadero.\n- Carmen está en el comedor.\n- Marta está en el invernadero.\n- Carlos está en la cocina.\n- El veneno está en la biblioteca.\n- El candelabro está en el invernadero.\n- La llave inglesa está en el salón.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el comedor.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el salón.\n- Carmen dice que a las 22:30 estaba en el salón con Marta.\n- Carmen dice que a las 23:00 estaba en el salón con Marta.\n- Marta dice que a las 23:00 estaba en el salón con Carmen.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en el salón.\n- Carmen está en la biblioteca.\n- Marta está en el invernadero.\n- Carlos está en el vestíbulo.\n- El veneno está en la biblioteca.\n- El candelabro está en el invernadero.\n- La llave inglesa está en el salón.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el comedor.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Carlos dice que a las 21:15 estaba en el vestíbulo.\n- Marta dice que a las 21:30 estaba en el salón.\n- Carmen dice que a las 22:30 estaba en el vestíbulo.\n- Carmen dice que a las 23:00 estaba en el comedor con Carlos.\n- Marta dice que a las 23:00 estaba en el salón.",
   "real": {
    "culpable": "carlos",
    "arma": "candelabro",
@@ -267,7 +267,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0009
+   "segundos": 0.0007
   }
  },
  {
@@ -279,7 +279,7 @@
   "num_sospechosos": 3,
   "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en el invernadero.\n- Marta está en el invernadero.\n- Hugo está en el comedor.\n- Elena está en el vestíbulo.\n- El veneno está en el salón.\n- El candelabro está en la cocina.\n- La cuerda está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 22:15 estaba en el vestíbulo.\n- Marta dice que a las 22:15 estaba en el invernadero con Víctor.\n- Marta dice que a las 22:30 estaba en el invernadero.\n- Marta dice que a las 22:45 estaba en el invernadero.\n- Elena dice que a las 23:00 estaba en la biblioteca.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en la cocina.\n- Marta está en el vestíbulo.\n- Hugo está en la cocina.\n- Elena está en la cocina.\n- El veneno está en el salón.\n- El candelabro está en la cocina.\n- La cuerda está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 21:15 estaba en la cocina con Hugo.\n- Elena dice que a las 21:15 estaba en la cocina con Víctor.\n- Marta dice que a las 22:00 estaba en el vestíbulo.\n- Elena dice que a las 23:00 estaba en el salón.\n- Marta dice que a las 23:00 estaba en el vestíbulo.",
   "real": {
    "culpable": "hugo",
    "arma": "cuerda",
@@ -291,7 +291,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0009
+   "segundos": 0.0007
   }
  },
  {
@@ -301,9 +301,9 @@
   "escenario": "mansion",
   "dificultad": "facil",
   "num_sospechosos": 4,
-  "num_testimonios": 6,
+  "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en la cocina.\n- Pablo está en el comedor.\n- Tomás está en el invernadero.\n- Diego está en el comedor.\n- Julia está en el vestíbulo.\n- La cuerda está en la cocina.\n- El veneno está en la biblioteca.\n- El revólver está en el salón.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el invernadero.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:15 estaba en el invernadero.\n- Julia dice que a las 21:30 estaba en el vestíbulo.\n- Julia dice que a las 22:00 estaba en el salón.\n- Tomás dice que a las 22:15 estaba en el salón.\n- Pablo dice que a las 22:45 estaba en el vestíbulo con Julia.\n- Pablo dice que a las 22:45 estaba en el vestíbulo.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en el vestíbulo.\n- Pablo está en la cocina.\n- Tomás está en el vestíbulo.\n- Diego está en el salón.\n- Julia está en el invernadero.\n- La cuerda está en la cocina.\n- El veneno está en la biblioteca.\n- El revólver está en el salón.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el invernadero.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:45 estaba en la cocina.\n- Pablo dice que a las 22:00 estaba en el comedor.\n- Julia dice que a las 22:30 estaba en el comedor con Pablo.\n- Pablo dice que a las 22:45 estaba en el vestíbulo.\n- Pablo dice que a las 22:45 estaba en el vestíbulo con Tomás.",
   "real": {
    "culpable": "diego",
    "arma": "cuerda",
@@ -315,7 +315,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.001
+   "segundos": 0.0014
   }
  },
  {
@@ -325,9 +325,9 @@
   "escenario": "mansion",
   "dificultad": "facil",
   "num_sospechosos": 3,
-  "num_testimonios": 4,
+  "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en el comedor.\n- Tomás está en el vestíbulo.\n- Carlos está en el vestíbulo.\n- Lucía está en el vestíbulo.\n- El revólver está en el invernadero.\n- La llave inglesa está en la cocina.\n- La cuerda está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:30 estaba en el comedor.\n- Tomás dice que a las 22:00 estaba en el comedor.\n- Tomás dice que a las 22:15 estaba en el comedor.\n- Lucía dice que a las 22:30 estaba en el vestíbulo con Tomás.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en el salón.\n- Tomás está en el salón.\n- Carlos está en el vestíbulo.\n- Lucía está en la biblioteca.\n- El revólver está en el invernadero.\n- La llave inglesa está en la cocina.\n- La cuerda está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en la biblioteca.\n- Tomás dice que a las 21:30 estaba en el invernadero.\n- Tomás dice que a las 21:45 estaba en el invernadero.\n- Lucía dice que a las 22:30 estaba en el vestíbulo.\n- Tomás dice que a las 22:45 estaba en el salón.",
   "real": {
    "culpable": "carlos",
    "arma": "cuerda",
@@ -339,7 +339,7 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0009
+   "segundos": 0.0011
   }
  },
  {
@@ -349,9 +349,9 @@
   "escenario": "mansion",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 9,
+  "num_testimonios": 5,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en la cocina.\n- Carmen está en la cocina.\n- Marta está en el comedor.\n- Carlos está en la cocina.\n- Diego está en el invernadero.\n- La llave inglesa está en el comedor.\n- El candelabro está en la biblioteca.\n- El veneno está en el invernadero.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el comedor.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carlos dice que a las 21:15 estaba en la cocina y Diego no estaba allí.\n- Carmen dice que a las 21:30 estaba en el comedor y la llave inglesa estaba allí.\n- Carmen dice que a las 21:30 estaba en el comedor con Carlos.\n- Carlos dice que a las 21:45 estaba en la cocina con Marta.\n- Carmen dice que a las 21:45 estaba en el vestíbulo y Carlos no estaba allí.\n- Diego dice que a las 21:45 estaba en el salón.\n- Marta dice que a las 21:45 estaba en la cocina con Carlos.\n- Carlos dice que a las 22:00 estaba en el invernadero y no había nadie más.\n- Marta dice que a las 22:15 estaba en la cocina con Diego.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en la biblioteca.\n- Carmen está en la cocina.\n- Marta está en el comedor.\n- Carlos está en la biblioteca.\n- Diego está en el invernadero.\n- La llave inglesa está en el comedor.\n- El candelabro está en la biblioteca.\n- El veneno está en el invernadero.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el comedor.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:15 estaba en la cocina y no había nadie más.\n- Diego dice que a las 21:45 estaba en el salón.\n- Marta dice que a las 21:45 estaba en el salón y no había nadie más.\n- Carlos dice que a las 22:00 estaba en la biblioteca y el candelabro estaba allí.\n- Carmen dice que a las 23:00 estaba en el comedor y la llave inglesa estaba allí.",
   "real": {
    "culpable": "diego",
    "arma": "veneno",
@@ -367,7 +367,7 @@
      "diego"
     ]
    ],
-   "segundos": 0.0056
+   "segundos": 0.0057
   }
  },
  {
@@ -377,25 +377,25 @@
   "escenario": "mansion",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 6,
+  "num_testimonios": 4,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en el salón.\n- Marta está en la cocina.\n- Hugo está en la biblioteca.\n- Elena está en el comedor.\n- Diego está en el comedor.\n- El candelabro está en la cocina.\n- El revólver está en la biblioteca.\n- La cuerda está en la biblioteca.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el salón.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en la cocina y Diego no estaba allí.\n- Diego dice que a las 21:30 estaba en el comedor y Marta no estaba allí.\n- Elena dice que a las 21:30 estaba en el comedor y Marta no estaba allí.\n- Hugo dice que a las 21:45 estaba en la biblioteca y Elena no estaba allí.\n- Marta dice que a las 22:00 estaba en la biblioteca.\n- Hugo dice que a las 22:45 estaba en la biblioteca y Diego no estaba allí.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en el salón.\n- Marta está en la biblioteca.\n- Hugo está en la cocina.\n- Elena está en el salón.\n- Diego está en la biblioteca.\n- El candelabro está en la cocina.\n- El revólver está en la cocina.\n- La cuerda está en la biblioteca.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la biblioteca.\n- El forense sitúa la muerte entre las 21:30 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en la biblioteca y la cuerda estaba allí.\n- Diego dice que a las 21:30 estaba en el vestíbulo y Marta no estaba allí.\n- Marta dice que a las 21:30 estaba en el invernadero y no había nadie más.\n- Elena dice que a las 22:00 estaba en el invernadero y Diego no estaba allí.",
   "real": {
    "culpable": "marta",
-   "arma": "candelabro",
+   "arma": "cuerda",
    "mentirosos": [
     "marta"
    ]
   },
   "resolutor": {
    "culpable": "marta",
-   "arma": "candelabro",
+   "arma": "cuerda",
    "explicaciones": [
     [
      "marta"
     ]
    ],
-   "segundos": 0.0032
+   "segundos": 0.0047
   }
  },
  {
@@ -405,9 +405,9 @@
   "escenario": "mansion",
   "dificultad": "media",
   "num_sospechosos": 5,
-  "num_testimonios": 5,
+  "num_testimonios": 6,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en el invernadero.\n- Pablo está en la biblioteca.\n- Tomás está en el comedor.\n- Diego está en el comedor.\n- Julia está en la biblioteca.\n- Lucía está en el comedor.\n- El veneno está en el salón.\n- La llave inglesa está en la biblioteca.\n- El cuchillo está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la cocina.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Pablo dice que a las 22:00 estaba en el vestíbulo y Lucía no estaba allí.\n- Diego dice que a las 22:30 estaba en el comedor y Lucía no estaba allí.\n- Lucía dice que a las 22:30 estaba en el comedor con Diego.\n- Julia dice que a las 22:45 estaba en el salón y el veneno estaba allí.\n- Tomás dice que a las 22:45 estaba en la biblioteca y la llave inglesa estaba allí.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en la biblioteca.\n- Pablo está en el vestíbulo.\n- Tomás está en el invernadero.\n- Diego está en la biblioteca.\n- Julia está en el comedor.\n- Lucía está en el invernadero.\n- El veneno está en el salón.\n- La llave inglesa está en la biblioteca.\n- El cuchillo está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la cocina.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en la biblioteca y la llave inglesa estaba allí.\n- Diego dice que a las 22:30 estaba en el invernadero y Lucía no estaba allí.\n- Julia dice que a las 22:30 estaba en el comedor y Tomás no estaba allí.\n- Lucía dice que a las 22:30 estaba en el invernadero.\n- Pablo dice que a las 22:30 estaba en el salón y el veneno estaba allí.\n- Tomás dice que a las 22:30 estaba en el invernadero y Lucía no estaba allí.",
   "real": {
    "culpable": "lucia",
    "arma": "cuchillo",
@@ -423,7 +423,7 @@
      "lucia"
     ]
    ],
-   "segundos": 0.0063
+   "segundos": 0.0064
   }
  },
  {
@@ -433,9 +433,9 @@
   "escenario": "mansion",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 6,
+  "num_testimonios": 5,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en el comedor.\n- Tomás está en el vestíbulo.\n- Carlos está en el vestíbulo.\n- Lucía está en el vestíbulo.\n- Hugo está en el salón.\n- El revólver está en el invernadero.\n- La cuerda está en la cocina.\n- El candelabro está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:30 estaba en el vestíbulo con Carlos.\n- Carlos dice que a las 22:00 estaba en el comedor con Tomás.\n- Hugo dice que a las 22:00 estaba en el invernadero y no había nadie más.\n- Tomás dice que a las 22:00 estaba en el comedor y no había nadie más.\n- Hugo dice que a las 22:30 estaba en el invernadero con Carlos.\n- Lucía dice que a las 22:30 estaba en el vestíbulo con Tomás.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en el vestíbulo.\n- Tomás está en la cocina.\n- Carlos está en el vestíbulo.\n- Lucía está en el comedor.\n- Hugo está en la biblioteca.\n- El revólver está en el invernadero.\n- La cuerda está en la cocina.\n- El candelabro está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cocina.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:30 estaba en el comedor con Carlos.\n- Tomás dice que a las 21:45 estaba en el vestíbulo y no había nadie más.\n- Carlos dice que a las 22:00 estaba en el salón y no había nadie más.\n- Hugo dice que a las 22:15 estaba en la biblioteca y la cuerda estaba allí.\n- Lucía dice que a las 22:30 estaba en el vestíbulo y no había nadie más.",
   "real": {
    "culpable": "carlos",
    "arma": "candelabro",
@@ -451,7 +451,7 @@
      "carlos"
     ]
    ],
-   "segundos": 0.0041
+   "segundos": 0.0059
   }
  },
  {
@@ -463,25 +463,29 @@
   "num_sospechosos": 5,
   "num_testimonios": 9,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en la cocina.\n- Carmen está en el vestíbulo.\n- Marta está en el vestíbulo.\n- Carlos está en la cocina.\n- Diego está en la biblioteca.\n- Pablo está en el vestíbulo.\n- El veneno está en el salón.\n- El revólver está en el vestíbulo.\n- El abrecartas está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el salón.\n- El forense sitúa la muerte entre las 21:30 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el vestíbulo y Carmen no estaba allí.\n- Pablo dice que a las 21:15 estaba en el invernadero.\n- Carmen dice que a las 21:30 estaba en el vestíbulo.\n- Marta dice que a las 21:30 estaba en el vestíbulo y Carmen no estaba allí.\n- Diego dice que a las 21:45 estaba en el vestíbulo con Marta.\n- Diego dice que a las 21:45 estaba en el vestíbulo con Pablo.\n- Carlos dice que a las 22:00 estaba en el invernadero con Carmen.\n- Diego dice que a las 22:00 estaba en el vestíbulo con Marta.\n- Diego dice que a las 22:00 estaba en el vestíbulo con Pablo.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en el vestíbulo.\n- Carmen está en el invernadero.\n- Marta está en el invernadero.\n- Carlos está en el salón.\n- Diego está en el invernadero.\n- Pablo está en el vestíbulo.\n- El veneno está en el invernadero.\n- El revólver está en el salón.\n- El abrecartas está en el invernadero.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el comedor.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:15 estaba en el invernadero con Diego.\n- Marta dice que a las 21:30 estaba en el salón con Carmen.\n- Pablo dice que a las 21:30 estaba en el vestíbulo y Carlos no estaba allí.\n- Carlos dice que a las 21:45 estaba en el salón.\n- Diego dice que a las 21:45 estaba en la biblioteca.\n- Carlos dice que a las 22:15 estaba en la cocina y el revólver estaba allí.\n- Marta dice que a las 22:15 estaba en el vestíbulo con Pablo.\n- Pablo dice que a las 22:15 estaba en el vestíbulo y el veneno estaba allí.\n- Pablo dice que a las 22:15 estaba en el vestíbulo con Marta.",
   "real": {
-   "culpable": "carmen",
-   "arma": "veneno",
+   "culpable": "diego",
+   "arma": "abrecartas",
    "mentirosos": [
-    "carmen",
-    "pablo"
+    "carlos",
+    "diego"
    ]
   },
   "resolutor": {
-   "culpable": "carmen",
-   "arma": "veneno",
+   "culpable": "diego",
+   "arma": "abrecartas",
    "explicaciones": [
     [
+     "carlos",
+     "diego"
+    ],
+    [
      "carmen",
-     "pablo"
+     "diego"
     ]
    ],
-   "segundos": 0.0084
+   "segundos": 0.0485
   }
  },
  {
@@ -491,39 +495,27 @@
   "escenario": "mansion",
   "dificultad": "dificil",
   "num_sospechosos": 5,
-  "num_testimonios": 8,
+  "num_testimonios": 10,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en el salón.\n- Marta está en la biblioteca.\n- Hugo está en el invernadero.\n- Elena está en la biblioteca.\n- Diego está en la biblioteca.\n- Carmen está en el comedor.\n- El revólver está en el vestíbulo.\n- La cuerda está en el vestíbulo.\n- La llave inglesa está en el comedor.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el invernadero.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:30 estaba en la biblioteca con Elena.\n- Carmen dice que a las 22:00 estaba en el salón con Hugo.\n- Hugo dice que a las 22:00 estaba en el salón y no había nadie más.\n- Marta dice que a las 22:00 estaba en la biblioteca y Hugo no estaba allí.\n- Diego dice que a las 22:15 estaba en el vestíbulo con Hugo.\n- Elena dice que a las 22:15 estaba en la biblioteca con Diego.\n- Marta dice que a las 23:00 estaba en el vestíbulo y la cuerda estaba allí.\n- Marta dice que a las 23:00 estaba en el vestíbulo y el revólver estaba allí.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en el comedor.\n- Marta está en la cocina.\n- Hugo está en la cocina.\n- Elena está en el vestíbulo.\n- Diego está en el comedor.\n- Carmen está en el salón.\n- El revólver está en el comedor.\n- La cuerda está en el comedor.\n- La llave inglesa está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el vestíbulo.\n- El forense sitúa la muerte entre las 21:30 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en el comedor y Marta no estaba allí.\n- Carmen dice que a las 21:45 estaba en el salón y Hugo no estaba allí.\n- Elena dice que a las 21:45 estaba en la biblioteca y Marta no estaba allí.\n- Marta dice que a las 21:45 estaba en la biblioteca con Elena.\n- Diego dice que a las 22:15 estaba en el invernadero y el revólver estaba allí.\n- Hugo dice que a las 22:15 estaba en el comedor y no había nadie más.\n- Carmen dice que a las 22:30 estaba en el salón y no había nadie más.\n- Hugo dice que a las 22:30 estaba en el invernadero y el revólver estaba allí.\n- Carmen dice que a las 22:45 estaba en el salón y Marta no estaba allí.\n- Carmen dice que a las 23:00 estaba en el salón y la cuerda estaba allí.",
   "real": {
-   "culpable": "carmen",
+   "culpable": "marta",
    "arma": "llave_inglesa",
    "mentirosos": [
-    "carmen",
-    "diego"
+    "hugo",
+    "marta"
    ]
   },
   "resolutor": {
-   "culpable": "carmen",
+   "culpable": "marta",
    "arma": "llave_inglesa",
    "explicaciones": [
     [
-     "carmen",
-     "diego"
-    ],
-    [
-     "carmen",
-     "elena"
-    ],
-    [
-     "diego",
-     "hugo"
-    ],
-    [
-     "elena",
-     "hugo"
+     "hugo",
+     "marta"
     ]
    ],
-   "segundos": 0.0164
+   "segundos": 0.006
   }
  },
  {
@@ -533,31 +525,31 @@
   "escenario": "mansion",
   "dificultad": "dificil",
   "num_sospechosos": 6,
-  "num_testimonios": 11,
+  "num_testimonios": 17,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en la cocina.\n- Pablo está en el comedor.\n- Tomás está en el salón.\n- Diego está en el invernadero.\n- Julia está en el vestíbulo.\n- Lucía está en el comedor.\n- Víctor está en el vestíbulo.\n- El veneno está en la cocina.\n- El cuchillo está en el vestíbulo.\n- El abrecartas está en el salón.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la biblioteca.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Julia dice que a las 21:45 estaba en el vestíbulo y no había nadie más.\n- Diego dice que a las 22:00 estaba en el salón con Julia.\n- Julia dice que a las 22:00 estaba en el salón y Diego no estaba allí.\n- Tomás dice que a las 22:00 estaba en el vestíbulo y Diego no estaba allí.\n- Lucía dice que a las 22:15 estaba en la cocina y el veneno estaba allí.\n- Tomás dice que a las 22:15 estaba en el vestíbulo y Julia no estaba allí.\n- Pablo dice que a las 22:30 estaba en el comedor y Víctor no estaba allí.\n- Tomás dice que a las 22:30 estaba en el comedor y Víctor no estaba allí.\n- Víctor dice que a las 22:30 estaba en el comedor con Pablo.\n- Diego dice que a las 22:45 estaba en el invernadero y Víctor no estaba allí.\n- Tomás dice que a las 23:00 estaba en el vestíbulo y el cuchillo estaba allí.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en la biblioteca.\n- Pablo está en el vestíbulo.\n- Tomás está en el invernadero.\n- Diego está en la cocina.\n- Julia está en el invernadero.\n- Lucía está en el comedor.\n- Víctor está en el comedor.\n- El veneno está en el invernadero.\n- El cuchillo está en la cocina.\n- El abrecartas está en la cocina.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el vestíbulo.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en la cocina y el abrecartas estaba allí.\n- Julia dice que a las 21:15 estaba en el comedor con Víctor.\n- Tomás dice que a las 21:15 estaba en el invernadero y el veneno estaba allí.\n- Lucía dice que a las 21:30 estaba en el invernadero y no había nadie más.\n- Víctor dice que a las 21:30 estaba en la cocina y el cuchillo estaba allí.\n- Lucía dice que a las 21:45 estaba en el invernadero y Diego no estaba allí.\n- Pablo dice que a las 21:45 estaba en el vestíbulo y Diego no estaba allí.\n- Víctor dice que a las 21:45 estaba en la cocina con Julia.\n- Diego dice que a las 22:00 estaba en el salón.\n- Pablo dice que a las 22:00 estaba en el comedor y Julia no estaba allí.\n- Tomás dice que a las 22:15 estaba en la cocina y Diego no estaba allí.\n- Lucía dice que a las 22:30 estaba en el comedor con Pablo.\n- Pablo dice que a las 22:30 estaba en el comedor y Julia no estaba allí.\n- Víctor dice que a las 22:30 estaba en el comedor y el veneno estaba allí.\n- Tomás dice que a las 22:45 estaba en la cocina y Diego no estaba allí.\n- Lucía dice que a las 23:00 estaba en el invernadero y el cuchillo estaba allí.\n- Tomás dice que a las 23:00 estaba en la cocina con Julia.",
   "real": {
-   "culpable": "victor",
+   "culpable": "diego",
    "arma": "abrecartas",
    "mentirosos": [
     "diego",
-    "victor"
+    "julia"
    ]
   },
   "resolutor": {
-   "culpable": "victor",
+   "culpable": "diego",
    "arma": "abrecartas",
    "explicaciones": [
     [
      "diego",
-     "victor"
+     "julia"
     ],
     [
      "julia",
-     "victor"
+     "lucia"
     ]
    ],
-   "segundos": 0.0155
+   "segundos": 0.0157
   }
  },
  {
@@ -567,341 +559,9 @@
   "escenario": "mansion",
   "dificultad": "dificil",
   "num_sospechosos": 5,
-  "num_testimonios": 9,
+  "num_testimonios": 10,
   "arma_dada": false,
-  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en el invernadero.\n- Tomás está en el salón.\n- Carlos está en el salón.\n- Lucía está en el salón.\n- Hugo está en el vestíbulo.\n- Irene está en el vestíbulo.\n- La cuerda está en la cocina.\n- El revólver está en el vestíbulo.\n- El candelabro está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el comedor.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:30 estaba en el invernadero con Lucía.\n- Lucía dice que a las 21:30 estaba en el invernadero y Hugo no estaba allí.\n- Carlos dice que a las 21:45 estaba en el invernadero con Lucía.\n- Irene dice que a las 21:45 estaba en el vestíbulo y el revólver estaba allí.\n- Tomás dice que a las 21:45 estaba en el vestíbulo y el revólver estaba allí.\n- Tomás dice que a las 21:45 estaba en el vestíbulo con Irene.\n- Irene dice que a las 22:00 estaba en el vestíbulo con Tomás.\n- Irene dice que a las 22:30 estaba en la biblioteca.\n- Tomás dice que a las 22:30 estaba en el salón con Irene.",
-  "real": {
-   "culpable": "hugo",
-   "arma": "candelabro",
-   "mentirosos": [
-    "hugo",
-    "irene"
-   ]
-  },
-  "resolutor": {
-   "culpable": "hugo",
-   "arma": "candelabro",
-   "explicaciones": [
-    [
-     "hugo",
-     "irene"
-    ],
-    [
-     "hugo",
-     "tomas"
-    ]
-   ],
-   "segundos": 0.0208
-  }
- },
- {
-  "id": "tren_facil_s1001",
-  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1001.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "facil",
-  "num_sospechosos": 3,
-  "num_testimonios": 4,
-  "arma_dada": true,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en la primera clase.\n- Carmen está en la segunda clase.\n- Marta está en la primera clase.\n- Carlos está en el furgón.\n- El veneno está en la segunda clase.\n- El candelabro está en el furgón.\n- La llave inglesa está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el restaurante.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 22:00 estaba en la primera clase.\n- Marta dice que a las 22:45 estaba en la primera clase con Carmen.\n- Marta dice que a las 23:00 estaba en la primera clase con Carmen.\n- Marta dice que a las 23:00 estaba en la primera clase.",
-  "real": {
-   "culpable": "carlos",
-   "arma": "candelabro",
-   "mentirosos": []
-  },
-  "resolutor": {
-   "culpable": "carlos",
-   "arma": "candelabro",
-   "explicaciones": [
-    []
-   ],
-   "segundos": 0.001
-  }
- },
- {
-  "id": "tren_facil_s1002",
-  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1002.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "facil",
-  "num_sospechosos": 3,
-  "num_testimonios": 4,
-  "arma_dada": true,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en la primera clase.\n- Marta está en el furgón.\n- Hugo está en la segunda clase.\n- Elena está en la segunda clase.\n- El veneno está en la primera clase.\n- El candelabro está en el coche cama.\n- La cuerda está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el furgón.\n- Marta dice que a las 22:15 estaba en la segunda clase.\n- Elena dice que a las 22:30 estaba en la segunda clase con Marta.\n- Marta dice que a las 23:00 estaba en el furgón con Elena.",
-  "real": {
-   "culpable": "hugo",
-   "arma": "cuerda",
-   "mentirosos": []
-  },
-  "resolutor": {
-   "culpable": "hugo",
-   "arma": "cuerda",
-   "explicaciones": [
-    []
-   ],
-   "segundos": 0.0012
-  }
- },
- {
-  "id": "tren_facil_s1003",
-  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1003.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "facil",
-  "num_sospechosos": 4,
-  "num_testimonios": 5,
-  "arma_dada": true,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en el furgón.\n- Pablo está en la segunda clase.\n- Tomás está en el coche cama.\n- Diego está en la segunda clase.\n- Julia está en el restaurante.\n- La cuerda está en el coche cama.\n- El veneno está en la segunda clase.\n- El revólver está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el furgón.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Pablo dice que a las 21:30 estaba en la segunda clase con Hugo.\n- Julia dice que a las 21:45 estaba en el restaurante.\n- Julia dice que a las 22:15 estaba en el coche cama.\n- Julia dice que a las 22:30 estaba en el coche cama con Tomás.\n- Tomás dice que a las 22:30 estaba en el coche cama con Julia.",
-  "real": {
-   "culpable": "diego",
-   "arma": "cuerda",
-   "mentirosos": []
-  },
-  "resolutor": {
-   "culpable": "diego",
-   "arma": "cuerda",
-   "explicaciones": [
-    []
-   ],
-   "segundos": 0.0019
-  }
- },
- {
-  "id": "tren_facil_s1004",
-  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1004.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "facil",
-  "num_sospechosos": 3,
-  "num_testimonios": 4,
-  "arma_dada": true,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en la locomotora.\n- Tomás está en la locomotora.\n- Carlos está en la locomotora.\n- Lucía está en el restaurante.\n- El revólver está en el furgón.\n- La llave inglesa está en el coche cama.\n- La cuerda está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en el restaurante.\n- Tomás dice que a las 21:15 estaba en la locomotora.\n- Tomás dice que a las 21:45 estaba en la primera clase.\n- Tomás dice que a las 22:15 estaba en el restaurante.",
-  "real": {
-   "culpable": "carlos",
-   "arma": "cuerda",
-   "mentirosos": []
-  },
-  "resolutor": {
-   "culpable": "carlos",
-   "arma": "cuerda",
-   "explicaciones": [
-    []
-   ],
-   "segundos": 0.0012
-  }
- },
- {
-  "id": "tren_media_s1001",
-  "fichero": "evaluacion/casos/llm/caso_tren_media_s1001.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "media",
-  "num_sospechosos": 4,
-  "num_testimonios": 5,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en el coche cama.\n- Carmen está en el restaurante.\n- Marta está en el restaurante.\n- Carlos está en la primera clase.\n- Diego está en la primera clase.\n- La llave inglesa está en la segunda clase.\n- El candelabro está en el coche cama.\n- El veneno está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la locomotora.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:30 estaba en la primera clase y Carmen no estaba allí.\n- Carmen dice que a las 21:45 estaba en el restaurante y no había nadie más.\n- Carlos dice que a las 22:00 estaba en la primera clase y Carmen no estaba allí.\n- Marta dice que a las 22:00 estaba en el coche cama.\n- Diego dice que a las 22:15 estaba en la primera clase con Carlos.",
-  "real": {
-   "culpable": "marta",
-   "arma": "veneno",
-   "mentirosos": [
-    "marta"
-   ]
-  },
-  "resolutor": {
-   "culpable": "marta",
-   "arma": "veneno",
-   "explicaciones": [
-    [
-     "marta"
-    ]
-   ],
-   "segundos": 0.0051
-  }
- },
- {
-  "id": "tren_media_s1002",
-  "fichero": "evaluacion/casos/llm/caso_tren_media_s1002.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "media",
-  "num_sospechosos": 4,
-  "num_testimonios": 9,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en la primera clase.\n- Marta está en la segunda clase.\n- Hugo está en la segunda clase.\n- Elena está en la segunda clase.\n- Diego está en el furgón.\n- El candelabro está en la primera clase.\n- El revólver está en el coche cama.\n- La cuerda está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la primera clase.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:15 estaba en la segunda clase con Diego.\n- Diego dice que a las 21:30 estaba en el coche cama y la cuerda estaba allí.\n- Hugo dice que a las 21:45 estaba en la segunda clase con Marta.\n- Marta dice que a las 21:45 estaba en la segunda clase con Hugo.\n- Marta dice que a las 22:00 estaba en el coche cama y el revólver estaba allí.\n- Marta dice que a las 22:00 estaba en el coche cama con Diego.\n- Diego dice que a las 22:30 estaba en la segunda clase con Marta.\n- Elena dice que a las 22:30 estaba en la segunda clase con Marta.\n- Marta dice que a las 22:30 estaba en la segunda clase con Elena.",
-  "real": {
-   "culpable": "diego",
-   "arma": "cuerda",
-   "mentirosos": [
-    "diego"
-   ]
-  },
-  "resolutor": {
-   "culpable": "diego",
-   "arma": "cuerda",
-   "explicaciones": [
-    [
-     "diego"
-    ]
-   ],
-   "segundos": 0.0093
-  }
- },
- {
-  "id": "tren_media_s1003",
-  "fichero": "evaluacion/casos/llm/caso_tren_media_s1003.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "media",
-  "num_sospechosos": 5,
-  "num_testimonios": 9,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en la primera clase.\n- Pablo está en el coche cama.\n- Tomás está en el coche cama.\n- Diego está en la primera clase.\n- Julia está en la segunda clase.\n- Lucía está en la primera clase.\n- El veneno está en la primera clase.\n- La llave inglesa está en la segunda clase.\n- El cuchillo está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el coche cama.\n- El forense sitúa la muerte entre las 22:30 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Pablo dice que a las 21:30 estaba en el coche cama con Lucía.\n- Pablo dice que a las 22:00 estaba en el coche cama con Lucía.\n- Julia dice que a las 22:15 estaba en el coche cama con Lucía.\n- Pablo dice que a las 22:15 estaba en el coche cama con Lucía.\n- Lucía dice que a las 22:30 estaba en el furgón.\n- Pablo dice que a las 22:30 estaba en la segunda clase con Julia.\n- Tomás dice que a las 22:30 estaba en la primera clase con Diego.\n- Julia dice que a las 23:00 estaba en la segunda clase.\n- Pablo dice que a las 23:00 estaba en el furgón.",
-  "real": {
-   "culpable": "lucia",
-   "arma": "cuchillo",
-   "mentirosos": [
-    "lucia"
-   ]
-  },
-  "resolutor": {
-   "culpable": "lucia",
-   "arma": "cuchillo",
-   "explicaciones": [
-    [
-     "lucia"
-    ]
-   ],
-   "segundos": 0.0043
-  }
- },
- {
-  "id": "tren_media_s1004",
-  "fichero": "evaluacion/casos/llm/caso_tren_media_s1004.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "media",
-  "num_sospechosos": 4,
-  "num_testimonios": 6,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en la locomotora.\n- Tomás está en la locomotora.\n- Carlos está en la locomotora.\n- Lucía está en el restaurante.\n- Hugo está en la locomotora.\n- El revólver está en el furgón.\n- La cuerda está en el coche cama.\n- El candelabro está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:30 estaba en la primera clase con Carlos.\n- Hugo dice que a las 21:45 estaba en la locomotora y Tomás no estaba allí.\n- Carlos dice que a las 22:00 estaba en el furgón.\n- Lucía dice que a las 22:15 estaba en el furgón y Carlos no estaba allí.\n- Tomás dice que a las 22:15 estaba en el restaurante y Carlos no estaba allí.\n- Tomás dice que a las 22:30 estaba en el restaurante con Carlos.",
-  "real": {
-   "culpable": "carlos",
-   "arma": "candelabro",
-   "mentirosos": [
-    "carlos"
-   ]
-  },
-  "resolutor": {
-   "culpable": "carlos",
-   "arma": "candelabro",
-   "explicaciones": [
-    [
-     "carlos"
-    ]
-   ],
-   "segundos": 0.0028
-  }
- },
- {
-  "id": "tren_dificil_s1001",
-  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1001.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "dificil",
-  "num_sospechosos": 5,
-  "num_testimonios": 8,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en el coche cama.\n- Carmen está en el furgón.\n- Marta está en la primera clase.\n- Carlos está en la primera clase.\n- Diego está en el restaurante.\n- Pablo está en la segunda clase.\n- El veneno está en la segunda clase.\n- El revólver está en la primera clase.\n- El abrecartas está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el furgón.\n- El forense sitúa la muerte entre las 21:45 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carlos dice que a las 21:30 estaba en el restaurante con Marta.\n- Carlos dice que a las 22:00 estaba en el restaurante con Diego.\n- Carmen dice que a las 22:00 estaba en el furgón y no había nadie más.\n- Pablo dice que a las 22:00 estaba en la segunda clase con Marta.\n- Marta dice que a las 22:15 estaba en la locomotora.\n- Carmen dice que a las 22:30 estaba en la segunda clase con Pablo.\n- Diego dice que a las 22:30 estaba en la primera clase y Pablo no estaba allí.\n- Diego dice que a las 23:00 estaba en la segunda clase.",
-  "real": {
-   "culpable": "marta",
-   "arma": "revolver",
-   "mentirosos": [
-    "diego",
-    "marta"
-   ]
-  },
-  "resolutor": {
-   "culpable": "marta",
-   "arma": "revolver",
-   "explicaciones": [
-    [
-     "diego",
-     "marta"
-    ]
-   ],
-   "segundos": 0.0065
-  }
- },
- {
-  "id": "tren_dificil_s1002",
-  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1002.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "dificil",
-  "num_sospechosos": 5,
-  "num_testimonios": 12,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en la locomotora.\n- Marta está en la primera clase.\n- Hugo está en la locomotora.\n- Elena está en el restaurante.\n- Diego está en la primera clase.\n- Carmen está en el coche cama.\n- El revólver está en la primera clase.\n- La cuerda está en el furgón.\n- La llave inglesa está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte entre las 22:15 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:15 estaba en el restaurante con Elena.\n- Diego dice que a las 21:45 estaba en la primera clase y Elena no estaba allí.\n- Diego dice que a las 21:45 estaba en la primera clase y el revólver estaba allí.\n- Elena dice que a las 21:45 estaba en la primera clase.\n- Elena dice que a las 22:00 estaba en el coche cama y no había nadie más.\n- Carmen dice que a las 22:15 estaba en el restaurante con Elena.\n- Diego dice que a las 22:15 estaba en la primera clase y Marta no estaba allí.\n- Hugo dice que a las 22:15 estaba en la primera clase y Marta no estaba allí.\n- Marta dice que a las 22:15 estaba en la primera clase.\n- Hugo dice que a las 22:45 estaba en el restaurante con Carmen.\n- Hugo dice que a las 22:45 estaba en el restaurante con Marta.\n- Diego dice que a las 23:00 estaba en el restaurante y Elena no estaba allí.",
-  "real": {
-   "culpable": "marta",
-   "arma": "llave_inglesa",
-   "mentirosos": [
-    "elena",
-    "marta"
-   ]
-  },
-  "resolutor": {
-   "culpable": "marta",
-   "arma": "llave_inglesa",
-   "explicaciones": [
-    [
-     "elena",
-     "marta"
-    ]
-   ],
-   "segundos": 0.0064
-  }
- },
- {
-  "id": "tren_dificil_s1003",
-  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1003.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "dificil",
-  "num_sospechosos": 6,
-  "num_testimonios": 12,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en el furgón.\n- Pablo está en el coche cama.\n- Tomás está en la locomotora.\n- Diego está en la locomotora.\n- Julia está en el coche cama.\n- Lucía está en el furgón.\n- Víctor está en la locomotora.\n- El veneno está en el coche cama.\n- El cuchillo está en la locomotora.\n- El abrecartas está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la segunda clase.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:15 estaba en la locomotora y Víctor no estaba allí.\n- Diego dice que a las 21:30 estaba en la locomotora y Julia no estaba allí.\n- Lucía dice que a las 21:30 estaba en la segunda clase y Pablo no estaba allí.\n- Diego dice que a las 21:45 estaba en el restaurante.\n- Julia dice que a las 22:00 estaba en el coche cama y Diego no estaba allí.\n- Julia dice que a las 22:00 estaba en el coche cama y Víctor no estaba allí.\n- Lucía dice que a las 22:00 estaba en la segunda clase y Julia no estaba allí.\n- Tomás dice que a las 22:00 estaba en la locomotora y Víctor no estaba allí.\n- Julia dice que a las 22:15 estaba en el coche cama y Diego no estaba allí.\n- Pablo dice que a las 22:30 estaba en el restaurante y no había nadie más.\n- Víctor dice que a las 22:30 estaba en el restaurante con Pablo.\n- Julia dice que a las 22:45 estaba en el coche cama y Tomás no estaba allí.",
-  "real": {
-   "culpable": "victor",
-   "arma": "abrecartas",
-   "mentirosos": [
-    "diego",
-    "victor"
-   ]
-  },
-  "resolutor": {
-   "culpable": "victor",
-   "arma": "abrecartas",
-   "explicaciones": [
-    [
-     "diego",
-     "victor"
-    ]
-   ],
-   "segundos": 0.0153
-  }
- },
- {
-  "id": "tren_dificil_s1004",
-  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1004.pl",
-  "origen": "generado",
-  "escenario": "tren",
-  "dificultad": "dificil",
-  "num_sospechosos": 5,
-  "num_testimonios": 11,
-  "arma_dada": false,
-  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en la segunda clase.\n- Tomás está en la primera clase.\n- Carlos está en la locomotora.\n- Lucía está en la segunda clase.\n- Hugo está en el restaurante.\n- Irene está en el furgón.\n- La cuerda está en la segunda clase.\n- El revólver está en la segunda clase.\n- El candelabro está en el restaurante.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la segunda clase.\n- El forense sitúa la muerte entre las 22:15 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en la segunda clase y Irene no estaba allí.\n- Carlos dice que a las 22:15 estaba en la primera clase y Hugo no estaba allí.\n- Lucía dice que a las 22:15 estaba en la segunda clase y Irene no estaba allí.\n- Hugo dice que a las 22:30 estaba en el coche cama con Tomás.\n- Irene dice que a las 22:30 estaba en la primera clase con Carlos.\n- Tomás dice que a las 22:30 estaba en el coche cama y no había nadie más.\n- Irene dice que a las 22:45 estaba en el furgón y Tomás no estaba allí.\n- Lucía dice que a las 23:00 estaba en la segunda clase y Irene no estaba allí.\n- Lucía dice que a las 23:00 estaba en la segunda clase y Tomás no estaba allí.\n- Lucía dice que a las 23:00 estaba en la segunda clase y la cuerda estaba allí.\n- Lucía dice que a las 23:00 estaba en la segunda clase y el revólver estaba allí.",
+  "texto": "MAPA: la mansión.\nSalas: vestíbulo, salón, comedor, cocina, biblioteca y invernadero.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): vestíbulo - salón; vestíbulo - comedor; vestíbulo - biblioteca; salón - invernadero; comedor - cocina; cocina - invernadero.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en la biblioteca.\n- Tomás está en el vestíbulo.\n- Carlos está en el comedor.\n- Lucía está en la biblioteca.\n- Hugo está en el vestíbulo.\n- Irene está en la cocina.\n- La cuerda está en la cocina.\n- El revólver está en el vestíbulo.\n- El candelabro está en el vestíbulo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el comedor.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carlos dice que a las 21:15 estaba en el comedor y no había nadie más.\n- Lucía dice que a las 21:15 estaba en la biblioteca y Hugo no estaba allí.\n- Hugo dice que a las 21:30 estaba en el vestíbulo.\n- Tomás dice que a las 21:30 estaba en el vestíbulo y Hugo no estaba allí.\n- Lucía dice que a las 21:45 estaba en la biblioteca y Hugo no estaba allí.\n- Irene dice que a las 22:15 estaba en la biblioteca.\n- Lucía dice que a las 22:15 estaba en la biblioteca y Hugo no estaba allí.\n- Lucía dice que a las 22:15 estaba en la biblioteca y el revólver estaba allí.\n- Irene dice que a las 22:30 estaba en el invernadero y la cuerda estaba allí.\n- Carlos dice que a las 22:45 estaba en el invernadero y la cuerda estaba allí.",
   "real": {
    "culpable": "hugo",
    "arma": "candelabro",
@@ -923,19 +583,19 @@
      "tomas"
     ]
    ],
-   "segundos": 0.0136
+   "segundos": 0.0131
   }
  },
  {
-  "id": "universidad_facil_s1001",
-  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1001.pl",
+  "id": "tren_facil_s1001",
+  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1001.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "facil",
   "num_sospechosos": 3,
   "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en el despacho.\n- Carmen está en la cafetería.\n- Marta está en el despacho.\n- Carlos está en la biblioteca.\n- El veneno está en el laboratorio.\n- El candelabro está en la cafetería.\n- La llave inglesa está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la biblioteca.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:15 estaba en la cafetería.\n- Carmen dice que a las 22:15 estaba en la cafetería.\n- Marta dice que a las 22:15 estaba en el pasillo con Carlos.\n- Carmen dice que a las 22:30 estaba en el pasillo.\n- Marta dice que a las 22:45 estaba en la cafetería.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en la segunda clase.\n- Carmen está en la primera clase.\n- Marta está en la primera clase.\n- Carlos está en el furgón.\n- El veneno está en la segunda clase.\n- El candelabro está en el furgón.\n- La llave inglesa está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el restaurante.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:45 estaba en el restaurante con Luis.\n- Carmen dice que a las 22:15 estaba en el restaurante.\n- Marta dice que a las 22:15 estaba en el restaurante con Carmen.\n- Carmen dice que a las 22:30 estaba en la primera clase.\n- Marta dice que a las 22:45 estaba en el coche cama.",
   "real": {
    "culpable": "carlos",
    "arma": "candelabro",
@@ -947,43 +607,43 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.001
+   "segundos": 0.0007
   }
  },
  {
-  "id": "universidad_facil_s1002",
-  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1002.pl",
+  "id": "tren_facil_s1002",
+  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1002.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "facil",
   "num_sospechosos": 3,
-  "num_testimonios": 6,
-  "arma_dada": true,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en el despacho.\n- Marta está en el pasillo.\n- Hugo está en la cafetería.\n- Elena está en la cafetería.\n- El veneno está en el aula magna.\n- El candelabro está en el despacho.\n- La cuerda está en el despacho.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el despacho.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el pasillo con Hugo.\n- Elena dice que a las 22:00 estaba en el pasillo.\n- Marta dice que a las 22:00 estaba en el aula magna.\n- Elena dice que a las 22:30 estaba en la biblioteca.\n- Marta dice que a las 22:30 estaba en el pasillo.\n- Marta dice que a las 23:00 estaba en el pasillo.",
-  "real": {
-   "culpable": "hugo",
-   "arma": "cuerda",
-   "mentirosos": []
-  },
-  "resolutor": {
-   "culpable": "hugo",
-   "arma": "cuerda",
-   "explicaciones": [
-    []
-   ],
-   "segundos": 0.001
-  }
- },
- {
-  "id": "universidad_facil_s1003",
-  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1003.pl",
-  "origen": "generado",
-  "escenario": "universidad",
-  "dificultad": "facil",
-  "num_sospechosos": 4,
   "num_testimonios": 5,
   "arma_dada": true,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en la biblioteca.\n- Pablo está en la cafetería.\n- Tomás está en el aula magna.\n- Diego está en el pasillo.\n- Julia está en la cafetería.\n- La cuerda está en el despacho.\n- El veneno está en el laboratorio.\n- El revólver está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la cafetería.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en el despacho.\n- Julia dice que a las 22:15 estaba en el pasillo con Pablo.\n- Julia dice que a las 22:15 estaba en el pasillo con Tomás.\n- Pablo dice que a las 22:15 estaba en el pasillo con Tomás.\n- Julia dice que a las 22:45 estaba en la biblioteca.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en el furgón.\n- Marta está en la segunda clase.\n- Hugo está en el coche cama.\n- Elena está en el furgón.\n- El veneno está en la primera clase.\n- El candelabro está en el coche cama.\n- La cuerda está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 21:30 estaba en la segunda clase con Marta.\n- Elena dice que a las 21:45 estaba en la segunda clase con Marta.\n- Marta dice que a las 22:15 estaba en la segunda clase con Víctor.\n- Elena dice que a las 22:45 estaba en el furgón.\n- Marta dice que a las 22:45 estaba en la segunda clase.",
+  "real": {
+   "culpable": "hugo",
+   "arma": "cuerda",
+   "mentirosos": []
+  },
+  "resolutor": {
+   "culpable": "hugo",
+   "arma": "cuerda",
+   "explicaciones": [
+    []
+   ],
+   "segundos": 0.0007
+  }
+ },
+ {
+  "id": "tren_facil_s1003",
+  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1003.pl",
+  "origen": "generado",
+  "escenario": "tren",
+  "dificultad": "facil",
+  "num_sospechosos": 4,
+  "num_testimonios": 4,
+  "arma_dada": true,
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en el furgón.\n- Pablo está en el furgón.\n- Tomás está en la locomotora.\n- Diego está en el coche cama.\n- Julia está en el coche cama.\n- La cuerda está en el coche cama.\n- El veneno está en la segunda clase.\n- El revólver está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el furgón.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Julia dice que a las 21:15 estaba en el coche cama.\n- Pablo dice que a las 21:15 estaba en el furgón.\n- Tomás dice que a las 21:45 estaba en la locomotora.\n- Julia dice que a las 22:15 estaba en la segunda clase con Pablo.",
   "real": {
    "culpable": "diego",
    "arma": "cuerda",
@@ -995,19 +655,19 @@
    "explicaciones": [
     []
    ],
-   "segundos": 0.0012
+   "segundos": 0.0008
   }
  },
  {
-  "id": "universidad_facil_s1004",
-  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1004.pl",
+  "id": "tren_facil_s1004",
+  "fichero": "evaluacion/casos/llm/caso_tren_facil_s1004.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "facil",
   "num_sospechosos": 3,
-  "num_testimonios": 6,
+  "num_testimonios": 3,
   "arma_dada": true,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en la cafetería.\n- Tomás está en la cafetería.\n- Carlos está en el pasillo.\n- Lucía está en el pasillo.\n- El revólver está en la cafetería.\n- La llave inglesa está en el despacho.\n- La cuerda está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el despacho.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en el despacho.\n- Lucía dice que a las 21:30 estaba en el despacho.\n- Tomás dice que a las 21:30 estaba en el pasillo.\n- Tomás dice que a las 21:45 estaba en el pasillo.\n- Tomás dice que a las 22:00 estaba en el aula magna.\n- Lucía dice que a las 23:00 estaba en la biblioteca.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en el restaurante.\n- Tomás está en la segunda clase.\n- Carlos está en la locomotora.\n- Lucía está en el coche cama.\n- El revólver está en el furgón.\n- La llave inglesa está en el coche cama.\n- La cuerda está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 22:00 estaba en el restaurante.\n- Lucía dice que a las 22:45 estaba en el restaurante.\n- Lucía dice que a las 23:00 estaba en la primera clase.",
   "real": {
    "culpable": "carlos",
    "arma": "cuerda",
@@ -1023,71 +683,71 @@
   }
  },
  {
-  "id": "universidad_media_s1001",
-  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1001.pl",
+  "id": "tren_media_s1001",
+  "fichero": "evaluacion/casos/llm/caso_tren_media_s1001.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 6,
+  "num_testimonios": 5,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en la biblioteca.\n- Carmen está en el laboratorio.\n- Marta está en el pasillo.\n- Carlos está en la biblioteca.\n- Diego está en la cafetería.\n- La llave inglesa está en la biblioteca.\n- El candelabro está en el laboratorio.\n- El veneno está en la cafetería.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la biblioteca.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en la cafetería con Diego.\n- Carlos dice que a las 21:45 estaba en el despacho y no había nadie más.\n- Carmen dice que a las 21:45 estaba en el pasillo y Diego no estaba allí.\n- Diego dice que a las 21:45 estaba en el pasillo con Marta.\n- Marta dice que a las 22:00 estaba en el pasillo con Carmen.\n- Carlos dice que a las 22:15 estaba en el despacho con Diego.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en el restaurante.\n- Carmen está en el coche cama.\n- Marta está en el restaurante.\n- Carlos está en la primera clase.\n- Diego está en la primera clase.\n- La llave inglesa está en el restaurante.\n- El candelabro está en el coche cama.\n- El veneno está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la segunda clase.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:15 estaba en el restaurante y Carlos no estaba allí.\n- Carlos dice que a las 22:00 estaba en la primera clase con Diego.\n- Carmen dice que a las 22:00 estaba en el restaurante y no había nadie más.\n- Diego dice que a las 22:00 estaba en la primera clase y Carlos no estaba allí.\n- Marta dice que a las 22:00 estaba en la primera clase y Carlos no estaba allí.",
   "real": {
-   "culpable": "diego",
+   "culpable": "carlos",
    "arma": "veneno",
    "mentirosos": [
-    "diego"
+    "carlos"
    ]
   },
   "resolutor": {
-   "culpable": "diego",
+   "culpable": "carlos",
    "arma": "veneno",
    "explicaciones": [
     [
-     "diego"
+     "carlos"
     ]
    ],
-   "segundos": 0.0043
+   "segundos": 0.0025
   }
  },
  {
-  "id": "universidad_media_s1002",
-  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1002.pl",
+  "id": "tren_media_s1002",
+  "fichero": "evaluacion/casos/llm/caso_tren_media_s1002.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 7,
+  "num_testimonios": 9,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en el pasillo.\n- Marta está en el despacho.\n- Hugo está en el laboratorio.\n- Elena está en el aula magna.\n- Diego está en la biblioteca.\n- El candelabro está en el pasillo.\n- El revólver está en el pasillo.\n- La cuerda está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la cafetería.\n- El forense sitúa la muerte entre las 22:30 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 21:45 estaba en el aula magna y Hugo no estaba allí.\n- Diego dice que a las 22:30 estaba en el pasillo y Hugo no estaba allí.\n- Elena dice que a las 22:30 estaba en el pasillo y Hugo no estaba allí.\n- Hugo dice que a las 22:30 estaba en el pasillo.\n- Diego dice que a las 22:45 estaba en el pasillo y el revólver estaba allí.\n- Elena dice que a las 23:00 estaba en el laboratorio y Diego no estaba allí.\n- Marta dice que a las 23:00 estaba en la biblioteca y Hugo no estaba allí.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en la segunda clase.\n- Marta está en el coche cama.\n- Hugo está en la segunda clase.\n- Elena está en la primera clase.\n- Diego está en la primera clase.\n- El candelabro está en el furgón.\n- El revólver está en la primera clase.\n- La cuerda está en el restaurante.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la segunda clase.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:30 estaba en el restaurante y Marta no estaba allí.\n- Hugo dice que a las 21:45 estaba en el furgón y el candelabro estaba allí.\n- Elena dice que a las 22:00 estaba en el coche cama y el revólver estaba allí.\n- Diego dice que a las 22:15 estaba en el coche cama y Marta no estaba allí.\n- Marta dice que a las 22:15 estaba en el restaurante y no había nadie más.\n- Elena dice que a las 22:30 estaba en la primera clase.\n- Diego dice que a las 22:45 estaba en el coche cama y Hugo no estaba allí.\n- Hugo dice que a las 22:45 estaba en el furgón y el candelabro estaba allí.\n- Marta dice que a las 23:00 estaba en el restaurante y la cuerda estaba allí.",
   "real": {
-   "culpable": "hugo",
-   "arma": "candelabro",
+   "culpable": "elena",
+   "arma": "revolver",
    "mentirosos": [
-    "hugo"
+    "elena"
    ]
   },
   "resolutor": {
-   "culpable": "hugo",
-   "arma": "candelabro",
+   "culpable": "elena",
+   "arma": "revolver",
    "explicaciones": [
     [
-     "hugo"
+     "elena"
     ]
    ],
-   "segundos": 0.0035
+   "segundos": 0.0055
   }
  },
  {
-  "id": "universidad_media_s1003",
-  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1003.pl",
+  "id": "tren_media_s1003",
+  "fichero": "evaluacion/casos/llm/caso_tren_media_s1003.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "media",
   "num_sospechosos": 5,
-  "num_testimonios": 10,
+  "num_testimonios": 6,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en el despacho.\n- Pablo está en la cafetería.\n- Tomás está en el aula magna.\n- Diego está en el aula magna.\n- Julia está en la cafetería.\n- Lucía está en la cafetería.\n- El veneno está en el aula magna.\n- La llave inglesa está en el laboratorio.\n- El cuchillo está en el despacho.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el despacho.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en el pasillo y Diego no estaba allí.\n- Pablo dice que a las 22:00 estaba en el pasillo con Diego.\n- Julia dice que a las 22:15 estaba en el pasillo con Diego.\n- Tomás dice que a las 22:15 estaba en el aula magna y el veneno estaba allí.\n- Diego dice que a las 22:30 estaba en el pasillo con Julia.\n- Lucía dice que a las 22:30 estaba en la cafetería y no había nadie más.\n- Pablo dice que a las 22:30 estaba en el aula magna con Tomás.\n- Tomás dice que a las 22:30 estaba en el aula magna con Pablo.\n- Julia dice que a las 22:45 estaba en el pasillo y Lucía no estaba allí.\n- Diego dice que a las 23:00 estaba en el laboratorio y la llave inglesa estaba allí.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en el furgón.\n- Pablo está en la segunda clase.\n- Tomás está en la locomotora.\n- Diego está en el coche cama.\n- Julia está en la segunda clase.\n- Lucía está en la segunda clase.\n- El veneno está en la primera clase.\n- La llave inglesa está en la segunda clase.\n- El cuchillo está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el coche cama.\n- El forense sitúa la muerte entre las 22:15 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 22:15 estaba en el coche cama con Lucía.\n- Diego dice que a las 22:30 estaba en el restaurante y Tomás no estaba allí.\n- Julia dice que a las 22:30 estaba en la segunda clase y no había nadie más.\n- Lucía dice que a las 22:30 estaba en la primera clase.\n- Pablo dice que a las 22:30 estaba en el furgón y la llave inglesa estaba allí.\n- Tomás dice que a las 22:30 estaba en la primera clase y Lucía no estaba allí.",
   "real": {
    "culpable": "lucia",
    "arma": "cuchillo",
@@ -1103,81 +763,77 @@
      "lucia"
     ]
    ],
-   "segundos": 0.0139
+   "segundos": 0.0038
   }
  },
  {
-  "id": "universidad_media_s1004",
-  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1004.pl",
+  "id": "tren_media_s1004",
+  "fichero": "evaluacion/casos/llm/caso_tren_media_s1004.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "media",
   "num_sospechosos": 4,
-  "num_testimonios": 5,
+  "num_testimonios": 6,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en la biblioteca.\n- Tomás está en el despacho.\n- Carlos está en el despacho.\n- Lucía está en la biblioteca.\n- Hugo está en el despacho.\n- El revólver está en el despacho.\n- La cuerda está en la cafetería.\n- El candelabro está en la biblioteca.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el laboratorio.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:15 estaba en el despacho y el revólver estaba allí.\n- Hugo dice que a las 21:45 estaba en el laboratorio y Tomás no estaba allí.\n- Carlos dice que a las 22:00 estaba en el despacho y Tomás no estaba allí.\n- Tomás dice que a las 22:00 estaba en el despacho con Carlos.\n- Lucía dice que a las 22:15 estaba en la biblioteca y el candelabro estaba allí.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en la segunda clase.\n- Tomás está en el coche cama.\n- Carlos está en la locomotora.\n- Lucía está en el restaurante.\n- Hugo está en el coche cama.\n- El revólver está en el furgón.\n- La cuerda está en el coche cama.\n- El candelabro está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el coche cama.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:45 estaba en el restaurante con Carlos.\n- Carlos dice que a las 22:00 estaba en el restaurante con Lucía.\n- Hugo dice que a las 22:00 estaba en el restaurante y Carlos no estaba allí.\n- Lucía dice que a las 22:15 estaba en el restaurante con Hugo.\n- Tomás dice que a las 22:15 estaba en la segunda clase y no había nadie más.\n- Lucía dice que a las 22:30 estaba en el restaurante con Carlos.",
   "real": {
-   "culpable": "tomas",
-   "arma": "revolver",
+   "culpable": "carlos",
+   "arma": "candelabro",
    "mentirosos": [
-    "tomas"
+    "carlos"
    ]
   },
   "resolutor": {
-   "culpable": "tomas",
-   "arma": "revolver",
+   "culpable": "carlos",
+   "arma": "candelabro",
    "explicaciones": [
     [
-     "tomas"
+     "carlos"
     ]
    ],
-   "segundos": 0.0047
+   "segundos": 0.0027
   }
  },
  {
-  "id": "universidad_dificil_s1001",
-  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1001.pl",
+  "id": "tren_dificil_s1001",
+  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1001.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "dificil",
   "num_sospechosos": 5,
-  "num_testimonios": 9,
+  "num_testimonios": 13,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en la biblioteca.\n- Carmen está en el aula magna.\n- Marta está en el aula magna.\n- Carlos está en el despacho.\n- Diego está en el despacho.\n- Pablo está en el pasillo.\n- El veneno está en el laboratorio.\n- El revólver está en la biblioteca.\n- El abrecartas está en el laboratorio.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el aula magna.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:30 estaba en el pasillo con Carmen.\n- Carlos dice que a las 21:45 estaba en la biblioteca y Marta no estaba allí.\n- Carlos dice que a las 21:45 estaba en la biblioteca y el revólver estaba allí.\n- Carmen dice que a las 22:00 estaba en el despacho con Diego.\n- Diego dice que a las 22:00 estaba en el despacho y Carmen no estaba allí.\n- Carlos dice que a las 22:30 estaba en el laboratorio y el abrecartas estaba allí.\n- Marta dice que a las 22:30 estaba en la cafetería con Pablo.\n- Pablo dice que a las 22:30 estaba en la cafetería y Marta no estaba allí.\n- Diego dice que a las 22:45 estaba en el pasillo con Carmen.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en la primera clase.\n- Carmen está en el furgón.\n- Marta está en el restaurante.\n- Carlos está en el furgón.\n- Diego está en la segunda clase.\n- Pablo está en el restaurante.\n- El veneno está en el furgón.\n- El revólver está en el furgón.\n- El abrecartas está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en el restaurante.\n- El forense sitúa la muerte entre las 21:45 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carlos dice que a las 21:15 estaba en el furgón y el veneno estaba allí.\n- Carmen dice que a las 21:15 estaba en el furgón y el revólver estaba allí.\n- Diego dice que a las 21:15 estaba en el furgón con Carmen.\n- Pablo dice que a las 21:15 estaba en la primera clase y el abrecartas estaba allí.\n- Carmen dice que a las 21:30 estaba en la segunda clase y no había nadie más.\n- Diego dice que a las 21:30 estaba en el coche cama y Marta no estaba allí.\n- Marta dice que a las 21:30 estaba en el restaurante y Diego no estaba allí.\n- Pablo dice que a las 21:45 estaba en la segunda clase.\n- Carmen dice que a las 22:30 estaba en el coche cama y Diego no estaba allí.\n- Marta dice que a las 22:30 estaba en la primera clase y Diego no estaba allí.\n- Carlos dice que a las 23:00 estaba en la segunda clase y el revólver estaba allí.\n- Carlos dice que a las 23:00 estaba en la segunda clase y el veneno estaba allí.\n- Carmen dice que a las 23:00 estaba en el coche cama y Marta no estaba allí.",
   "real": {
-   "culpable": "marta",
-   "arma": "veneno",
+   "culpable": "pablo",
+   "arma": "abrecartas",
    "mentirosos": [
-    "carmen",
-    "marta"
+    "diego",
+    "pablo"
    ]
   },
   "resolutor": {
-   "culpable": "marta",
-   "arma": "veneno",
+   "culpable": "pablo",
+   "arma": "abrecartas",
    "explicaciones": [
-    [
-     "carmen",
-     "marta"
-    ],
     [
      "diego",
-     "marta"
+     "pablo"
     ]
    ],
-   "segundos": 0.0199
+   "segundos": 0.0081
   }
  },
  {
-  "id": "universidad_dificil_s1002",
-  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1002.pl",
+  "id": "tren_dificil_s1002",
+  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1002.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "dificil",
   "num_sospechosos": 5,
-  "num_testimonios": 18,
+  "num_testimonios": 13,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en el laboratorio.\n- Marta está en el pasillo.\n- Hugo está en el aula magna.\n- Elena está en el aula magna.\n- Diego está en la cafetería.\n- Carmen está en el laboratorio.\n- El revólver está en el despacho.\n- La cuerda está en el pasillo.\n- La llave inglesa está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el aula magna.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:30 estaba en el pasillo con Marta.\n- Elena dice que a las 21:30 estaba en el aula magna con Hugo.\n- Marta dice que a las 21:30 estaba en el pasillo y la llave inglesa estaba allí.\n- Diego dice que a las 21:45 estaba en el pasillo y la llave inglesa estaba allí.\n- Elena dice que a las 21:45 estaba en la biblioteca y no había nadie más.\n- Marta dice que a las 21:45 estaba en el pasillo y la cuerda estaba allí.\n- Marta dice que a las 21:45 estaba en el pasillo y la llave inglesa estaba allí.\n- Marta dice que a las 21:45 estaba en el pasillo con Diego.\n- Carmen dice que a las 22:00 estaba en el aula magna con Hugo.\n- Carmen dice que a las 22:15 estaba en el aula magna y Elena no estaba allí.\n- Hugo dice que a las 22:15 estaba en el aula magna y Elena no estaba allí.\n- Carmen dice que a las 22:30 estaba en el pasillo con Marta.\n- Diego dice que a las 22:30 estaba en el laboratorio y no había nadie más.\n- Hugo dice que a las 22:30 estaba en el pasillo con Carmen.\n- Marta dice que a las 22:30 estaba en el pasillo con Carmen.\n- Carmen dice que a las 22:45 estaba en el pasillo con Elena.\n- Hugo dice que a las 22:45 estaba en el pasillo y la cuerda estaba allí.\n- Hugo dice que a las 22:45 estaba en el pasillo con Elena.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en la segunda clase.\n- Marta está en la primera clase.\n- Hugo está en el furgón.\n- Elena está en la primera clase.\n- Diego está en la primera clase.\n- Carmen está en la locomotora.\n- El revólver está en el coche cama.\n- La cuerda está en la locomotora.\n- La llave inglesa está en la locomotora.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la primera clase.\n- El forense sitúa la muerte entre las 22:15 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:30 estaba en la primera clase con Diego.\n- Elena dice que a las 21:30 estaba en la locomotora y la cuerda estaba allí.\n- Marta dice que a las 21:30 estaba en la locomotora y la cuerda estaba allí.\n- Elena dice que a las 22:00 estaba en la segunda clase.\n- Marta dice que a las 22:00 estaba en la locomotora y Diego no estaba allí.\n- Carmen dice que a las 22:15 estaba en la primera clase y Elena no estaba allí.\n- Carmen dice que a las 22:30 estaba en la locomotora y Diego no estaba allí.\n- Diego dice que a las 22:30 estaba en la locomotora.\n- Hugo dice que a las 22:30 estaba en el coche cama y el revólver estaba allí.\n- Marta dice que a las 22:30 estaba en la locomotora y Diego no estaba allí.\n- Carmen dice que a las 22:45 estaba en la locomotora y Elena no estaba allí.\n- Hugo dice que a las 22:45 estaba en el coche cama con Elena.\n- Marta dice que a las 23:00 estaba en la locomotora y no había nadie más.",
   "real": {
    "culpable": "diego",
    "arma": "llave_inglesa",
@@ -1195,19 +851,19 @@
      "elena"
     ]
    ],
-   "segundos": 0.0234
+   "segundos": 0.0057
   }
  },
  {
-  "id": "universidad_dificil_s1003",
-  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1003.pl",
+  "id": "tren_dificil_s1003",
+  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1003.pl",
   "origen": "generado",
-  "escenario": "universidad",
+  "escenario": "tren",
   "dificultad": "dificil",
   "num_sospechosos": 6,
-  "num_testimonios": 12,
+  "num_testimonios": 14,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en la biblioteca.\n- Pablo está en la cafetería.\n- Tomás está en el aula magna.\n- Diego está en el aula magna.\n- Julia está en la cafetería.\n- Lucía está en la cafetería.\n- Víctor está en el aula magna.\n- El veneno está en el despacho.\n- El cuchillo está en el pasillo.\n- El abrecartas está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el laboratorio.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Pablo dice que a las 21:15 estaba en la cafetería con Lucía.\n- Tomás dice que a las 21:15 estaba en el pasillo con Julia.\n- Diego dice que a las 21:30 estaba en el aula magna con Víctor.\n- Diego dice que a las 21:45 estaba en la cafetería con Pablo.\n- Tomás dice que a las 21:45 estaba en el pasillo y el cuchillo estaba allí.\n- Julia dice que a las 22:00 estaba en el despacho y el veneno estaba allí.\n- Julia dice que a las 22:15 estaba en el pasillo con Diego.\n- Pablo dice que a las 22:15 estaba en el pasillo y el cuchillo estaba allí.\n- Julia dice que a las 22:30 estaba en el pasillo con Diego.\n- Lucía dice que a las 22:30 estaba en el pasillo y Víctor no estaba allí.\n- Víctor dice que a las 22:30 estaba en el pasillo con Diego.\n- Pablo dice que a las 22:45 estaba en el pasillo con Lucía.",
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en el coche cama.\n- Pablo está en el restaurante.\n- Tomás está en el coche cama.\n- Diego está en el restaurante.\n- Julia está en el coche cama.\n- Lucía está en el restaurante.\n- Víctor está en el restaurante.\n- El veneno está en el coche cama.\n- El cuchillo está en la locomotora.\n- El abrecartas está en la primera clase.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la segunda clase.\n- El forense sitúa la muerte entre las 22:15 y las 22:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Víctor dice que a las 21:15 estaba en la primera clase y Pablo no estaba allí.\n- Pablo dice que a las 21:30 estaba en el restaurante y Tomás no estaba allí.\n- Tomás dice que a las 21:30 estaba en la primera clase y Diego no estaba allí.\n- Diego dice que a las 21:45 estaba en la primera clase.\n- Lucía dice que a las 21:45 estaba en el restaurante y Víctor no estaba allí.\n- Tomás dice que a las 21:45 estaba en la locomotora y Diego no estaba allí.\n- Diego dice que a las 22:00 estaba en la segunda clase y Lucía no estaba allí.\n- Lucía dice que a las 22:00 estaba en el restaurante y Julia no estaba allí.\n- Lucía dice que a las 22:00 estaba en el restaurante y Pablo no estaba allí.\n- Lucía dice que a las 22:15 estaba en el restaurante y no había nadie más.\n- Pablo dice que a las 22:30 estaba en el coche cama y Víctor no estaba allí.\n- Víctor dice que a las 22:30 estaba en el coche cama con Pablo.\n- Julia dice que a las 23:00 estaba en el furgón y el veneno estaba allí.\n- Lucía dice que a las 23:00 estaba en el restaurante y Julia no estaba allí.",
   "real": {
    "culpable": "victor",
    "arma": "abrecartas",
@@ -1222,14 +878,346 @@
    "explicaciones": [
     [
      "diego",
-     "lucia"
+     "pablo"
     ],
     [
      "diego",
      "victor"
     ]
    ],
-   "segundos": 0.0162
+   "segundos": 0.0143
+  }
+ },
+ {
+  "id": "tren_dificil_s1004",
+  "fichero": "evaluacion/casos/llm/caso_tren_dificil_s1004.pl",
+  "origen": "generado",
+  "escenario": "tren",
+  "dificultad": "dificil",
+  "num_sospechosos": 5,
+  "num_testimonios": 6,
+  "arma_dada": false,
+  "texto": "MAPA: el tren.\nSalas: locomotora, primera clase, restaurante, coche cama, segunda clase y furgón.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): locomotora - primera clase; primera clase - restaurante; restaurante - coche cama; coche cama - segunda clase; segunda clase - furgón.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en el coche cama.\n- Tomás está en la primera clase.\n- Carlos está en el coche cama.\n- Lucía está en la segunda clase.\n- Hugo está en el coche cama.\n- Irene está en el coche cama.\n- La cuerda está en la segunda clase.\n- El revólver está en la locomotora.\n- El candelabro está en el coche cama.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el restaurante.\n- El forense sitúa la muerte entre las 21:45 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:15 estaba en el coche cama y Lucía no estaba allí.\n- Tomás dice que a las 21:15 estaba en la locomotora y el revólver estaba allí.\n- Hugo dice que a las 21:30 estaba en el furgón.\n- Tomás dice que a las 22:00 estaba en el furgón con Lucía.\n- Carlos dice que a las 22:45 estaba en la locomotora y el candelabro estaba allí.\n- Lucía dice que a las 22:45 estaba en el furgón y la cuerda estaba allí.",
+  "real": {
+   "culpable": "tomas",
+   "arma": "revolver",
+   "mentirosos": [
+    "hugo",
+    "tomas"
+   ]
+  },
+  "resolutor": {
+   "culpable": "tomas",
+   "arma": "revolver",
+   "explicaciones": [
+    [
+     "hugo",
+     "tomas"
+    ]
+   ],
+   "segundos": 0.0107
+  }
+ },
+ {
+  "id": "universidad_facil_s1001",
+  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1001.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "facil",
+  "num_sospechosos": 3,
+  "num_testimonios": 4,
+  "arma_dada": true,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta y Carlos.\nARMAS: veneno, candelabro y llave inglesa.\n\nA LAS 21:00:\n- Luis está en el laboratorio.\n- Carmen está en el aula magna.\n- Marta está en el laboratorio.\n- Carlos está en el laboratorio.\n- El veneno está en el laboratorio.\n- El candelabro está en la cafetería.\n- La llave inglesa está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la biblioteca.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es el candelabro.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el laboratorio.\n- Carmen dice que a las 21:45 estaba en el pasillo con Marta.\n- Marta dice que a las 21:45 estaba en el pasillo con Luis.\n- Carmen dice que a las 23:00 estaba en la cafetería.",
+  "real": {
+   "culpable": "carlos",
+   "arma": "candelabro",
+   "mentirosos": []
+  },
+  "resolutor": {
+   "culpable": "carlos",
+   "arma": "candelabro",
+   "explicaciones": [
+    []
+   ],
+   "segundos": 0.0013
+  }
+ },
+ {
+  "id": "universidad_facil_s1002",
+  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1002.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "facil",
+  "num_sospechosos": 3,
+  "num_testimonios": 4,
+  "arma_dada": true,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo y Elena.\nARMAS: veneno, candelabro y cuerda.\n\nA LAS 21:00:\n- Víctor está en la biblioteca.\n- Marta está en el aula magna.\n- Hugo está en el pasillo.\n- Elena está en el pasillo.\n- El veneno está en el aula magna.\n- El candelabro está en el despacho.\n- La cuerda está en el despacho.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el despacho.\n- El forense sitúa la muerte a las 22:30.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Marta dice que a las 21:15 estaba en el aula magna con Elena.\n- Marta dice que a las 22:30 estaba en el pasillo con Elena.\n- Elena dice que a las 22:45 estaba en el pasillo con Marta.\n- Marta dice que a las 23:00 estaba en el pasillo.",
+  "real": {
+   "culpable": "hugo",
+   "arma": "cuerda",
+   "mentirosos": []
+  },
+  "resolutor": {
+   "culpable": "hugo",
+   "arma": "cuerda",
+   "explicaciones": [
+    []
+   ],
+   "segundos": 0.0008
+  }
+ },
+ {
+  "id": "universidad_facil_s1003",
+  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1003.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "facil",
+  "num_sospechosos": 4,
+  "num_testimonios": 6,
+  "arma_dada": true,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego y Julia.\nARMAS: cuerda, veneno y revólver.\n\nA LAS 21:00:\n- Hugo está en la biblioteca.\n- Pablo está en la biblioteca.\n- Tomás está en la cafetería.\n- Diego está en el despacho.\n- Julia está en el laboratorio.\n- La cuerda está en el despacho.\n- El veneno está en el laboratorio.\n- El revólver está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en la cafetería.\n- El forense sitúa la muerte a las 22:15.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Julia dice que a las 21:30 estaba en el laboratorio.\n- Pablo dice que a las 21:30 estaba en el despacho con Diego.\n- Pablo dice que a las 21:45 estaba en el pasillo.\n- Tomás dice que a las 22:00 estaba en el pasillo con Pablo.\n- Pablo dice que a las 22:15 estaba en el pasillo.\n- Pablo dice que a las 22:15 estaba en el pasillo con Tomás.",
+  "real": {
+   "culpable": "diego",
+   "arma": "cuerda",
+   "mentirosos": []
+  },
+  "resolutor": {
+   "culpable": "diego",
+   "arma": "cuerda",
+   "explicaciones": [
+    []
+   ],
+   "segundos": 0.0013
+  }
+ },
+ {
+  "id": "universidad_facil_s1004",
+  "fichero": "evaluacion/casos/llm/caso_universidad_facil_s1004.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "facil",
+  "num_sospechosos": 3,
+  "num_testimonios": 4,
+  "arma_dada": true,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos y Lucía.\nARMAS: revólver, llave inglesa y cuerda.\n\nA LAS 21:00:\n- Víctor está en el laboratorio.\n- Tomás está en el laboratorio.\n- Carlos está en el pasillo.\n- Lucía está en el laboratorio.\n- El revólver está en la cafetería.\n- La llave inglesa está en el despacho.\n- La cuerda está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el despacho.\n- El forense sitúa la muerte a las 22:00.\n- El arma homicida es la cuerda.\n\nTESTIMONIOS (en orden de hora):\n- Tomás dice que a las 21:15 estaba en el laboratorio con Lucía.\n- Lucía dice que a las 21:30 estaba en el laboratorio con Víctor.\n- Lucía dice que a las 22:00 estaba en el pasillo con Tomás.\n- Tomás dice que a las 22:00 estaba en el pasillo con Lucía.",
+  "real": {
+   "culpable": "carlos",
+   "arma": "cuerda",
+   "mentirosos": []
+  },
+  "resolutor": {
+   "culpable": "carlos",
+   "arma": "cuerda",
+   "explicaciones": [
+    []
+   ],
+   "segundos": 0.0008
+  }
+ },
+ {
+  "id": "universidad_media_s1001",
+  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1001.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "media",
+  "num_sospechosos": 4,
+  "num_testimonios": 7,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos y Diego.\nARMAS: llave inglesa, candelabro y veneno.\n\nA LAS 21:00:\n- Luis está en el aula magna.\n- Carmen está en la biblioteca.\n- Marta está en el despacho.\n- Carlos está en el pasillo.\n- Diego está en la cafetería.\n- La llave inglesa está en la biblioteca.\n- El candelabro está en el laboratorio.\n- El veneno está en la cafetería.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la biblioteca.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:30 estaba en la biblioteca y no había nadie más.\n- Diego dice que a las 21:45 estaba en la cafetería y no había nadie más.\n- Carlos dice que a las 22:00 estaba en el laboratorio y Marta no estaba allí.\n- Carmen dice que a las 22:00 estaba en el pasillo con Marta.\n- Marta dice que a las 22:00 estaba en el pasillo con Carmen.\n- Carmen dice que a las 22:15 estaba en el pasillo con Diego.\n- Marta dice que a las 22:30 estaba en el laboratorio con Carlos.",
+  "real": {
+   "culpable": "diego",
+   "arma": "veneno",
+   "mentirosos": [
+    "diego"
+   ]
+  },
+  "resolutor": {
+   "culpable": "diego",
+   "arma": "veneno",
+   "explicaciones": [
+    [
+     "diego"
+    ]
+   ],
+   "segundos": 0.0055
+  }
+ },
+ {
+  "id": "universidad_media_s1002",
+  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1002.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "media",
+  "num_sospechosos": 4,
+  "num_testimonios": 8,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena y Diego.\nARMAS: candelabro, revólver y cuerda.\n\nA LAS 21:00:\n- Víctor está en el laboratorio.\n- Marta está en el pasillo.\n- Hugo está en el laboratorio.\n- Elena está en la biblioteca.\n- Diego está en el pasillo.\n- El candelabro está en el laboratorio.\n- El revólver está en el laboratorio.\n- La cuerda está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el pasillo.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 21:45 estaba en el despacho con Diego.\n- Marta dice que a las 21:45 estaba en el aula magna y Elena no estaba allí.\n- Elena dice que a las 22:00 estaba en el pasillo y Diego no estaba allí.\n- Diego dice que a las 22:15 estaba en el despacho y no había nadie más.\n- Hugo dice que a las 22:15 estaba en el despacho.\n- Elena dice que a las 22:30 estaba en el despacho y Hugo no estaba allí.\n- Marta dice que a las 22:45 estaba en el laboratorio y la cuerda estaba allí.\n- Marta dice que a las 23:00 estaba en el laboratorio y el revólver estaba allí.",
+  "real": {
+   "culpable": "hugo",
+   "arma": "candelabro",
+   "mentirosos": [
+    "hugo"
+   ]
+  },
+  "resolutor": {
+   "culpable": "hugo",
+   "arma": "candelabro",
+   "explicaciones": [
+    [
+     "hugo"
+    ]
+   ],
+   "segundos": 0.0053
+  }
+ },
+ {
+  "id": "universidad_media_s1003",
+  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1003.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "media",
+  "num_sospechosos": 5,
+  "num_testimonios": 6,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia y Lucía.\nARMAS: veneno, llave inglesa y cuchillo.\n\nA LAS 21:00:\n- Hugo está en el pasillo.\n- Pablo está en la cafetería.\n- Tomás está en la biblioteca.\n- Diego está en el despacho.\n- Julia está en el laboratorio.\n- Lucía está en el pasillo.\n- El veneno está en la biblioteca.\n- La llave inglesa está en el despacho.\n- El cuchillo está en la cafetería.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el laboratorio.\n- El forense sitúa la muerte entre las 21:45 y las 22:00.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Lucía dice que a las 21:15 estaba en el aula magna y Pablo no estaba allí.\n- Tomás dice que a las 21:15 estaba en la biblioteca y Diego no estaba allí.\n- Diego dice que a las 21:45 estaba en el despacho.\n- Julia dice que a las 21:45 estaba en el despacho y no había nadie más.\n- Pablo dice que a las 22:00 estaba en la cafetería y Tomás no estaba allí.\n- Tomás dice que a las 22:00 estaba en el aula magna y Julia no estaba allí.",
+  "real": {
+   "culpable": "diego",
+   "arma": "llave_inglesa",
+   "mentirosos": [
+    "diego"
+   ]
+  },
+  "resolutor": {
+   "culpable": "diego",
+   "arma": "llave_inglesa",
+   "explicaciones": [
+    [
+     "diego"
+    ]
+   ],
+   "segundos": 0.0078
+  }
+ },
+ {
+  "id": "universidad_media_s1004",
+  "fichero": "evaluacion/casos/llm/caso_universidad_media_s1004.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "media",
+  "num_sospechosos": 4,
+  "num_testimonios": 6,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía y Hugo.\nARMAS: revólver, cuerda y candelabro.\n\nA LAS 21:00:\n- Víctor está en el pasillo.\n- Tomás está en el despacho.\n- Carlos está en el pasillo.\n- Lucía está en el aula magna.\n- Hugo está en el laboratorio.\n- El revólver está en la cafetería.\n- La cuerda está en el despacho.\n- El candelabro está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el despacho.\n- El forense sitúa la muerte entre las 22:00 y las 22:15.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:30 estaba en el laboratorio con Carlos.\n- Carlos dice que a las 22:00 estaba en el aula magna con Lucía.\n- Tomás dice que a las 22:00 estaba en el laboratorio con Hugo.\n- Hugo dice que a las 22:15 estaba en el laboratorio con Tomás.\n- Lucía dice que a las 22:30 estaba en el aula magna y Tomás no estaba allí.\n- Tomás dice que a las 23:00 estaba en el laboratorio y la cuerda estaba allí.",
+  "real": {
+   "culpable": "carlos",
+   "arma": "candelabro",
+   "mentirosos": [
+    "carlos"
+   ]
+  },
+  "resolutor": {
+   "culpable": "carlos",
+   "arma": "candelabro",
+   "explicaciones": [
+    [
+     "carlos"
+    ]
+   ],
+   "segundos": 0.0041
+  }
+ },
+ {
+  "id": "universidad_dificil_s1001",
+  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1001.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "dificil",
+  "num_sospechosos": 5,
+  "num_testimonios": 6,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Luis.\nSOSPECHOSOS: Carmen, Marta, Carlos, Diego y Pablo.\nARMAS: veneno, revólver y abrecartas.\n\nA LAS 21:00:\n- Luis está en el aula magna.\n- Carmen está en la biblioteca.\n- Marta está en el despacho.\n- Carlos está en el aula magna.\n- Diego está en la cafetería.\n- Pablo está en la biblioteca.\n- El veneno está en la cafetería.\n- El revólver está en el aula magna.\n- El abrecartas está en la cafetería.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Luis en la biblioteca.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Carmen dice que a las 21:45 estaba en el pasillo y Diego no estaba allí.\n- Diego dice que a las 21:45 estaba en el pasillo con Carmen.\n- Marta dice que a las 21:45 estaba en el despacho con Carlos.\n- Carlos dice que a las 22:00 estaba en el despacho y el revólver estaba allí.\n- Carlos dice que a las 22:15 estaba en la cafetería.\n- Pablo dice que a las 23:00 estaba en el pasillo y el veneno estaba allí.",
+  "real": {
+   "culpable": "diego",
+   "arma": "abrecartas",
+   "mentirosos": [
+    "carlos",
+    "diego"
+   ]
+  },
+  "resolutor": {
+   "culpable": "diego",
+   "arma": "abrecartas",
+   "explicaciones": [
+    [
+     "carlos",
+     "diego"
+    ]
+   ],
+   "segundos": 0.0086
+  }
+ },
+ {
+  "id": "universidad_dificil_s1002",
+  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1002.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "dificil",
+  "num_sospechosos": 5,
+  "num_testimonios": 13,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Marta, Hugo, Elena, Diego y Carmen.\nARMAS: revólver, cuerda y llave inglesa.\n\nA LAS 21:00:\n- Víctor está en el despacho.\n- Marta está en la biblioteca.\n- Hugo está en el despacho.\n- Elena está en la biblioteca.\n- Diego está en el laboratorio.\n- Carmen está en el pasillo.\n- El revólver está en el despacho.\n- La cuerda está en el pasillo.\n- La llave inglesa está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el aula magna.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Elena dice que a las 22:00 estaba en el despacho con Víctor.\n- Carmen dice que a las 22:15 estaba en el aula magna con Diego.\n- Elena dice que a las 22:15 estaba en la biblioteca y no había nadie más.\n- Hugo dice que a las 22:15 estaba en el pasillo y la cuerda estaba allí.\n- Hugo dice que a las 22:15 estaba en el pasillo con Elena.\n- Hugo dice que a las 22:15 estaba en el pasillo con Víctor.\n- Diego dice que a las 22:30 estaba en la cafetería y no había nadie más.\n- Elena dice que a las 22:30 estaba en el pasillo con Carmen.\n- Hugo dice que a las 22:30 estaba en el pasillo con Carmen.\n- Hugo dice que a las 22:45 estaba en la cafetería con Elena.\n- Elena dice que a las 23:00 estaba en la cafetería y la cuerda estaba allí.\n- Elena dice que a las 23:00 estaba en la cafetería con Hugo.\n- Marta dice que a las 23:00 estaba en el despacho y el revólver estaba allí.",
+  "real": {
+   "culpable": "diego",
+   "arma": "llave_inglesa",
+   "mentirosos": [
+    "diego",
+    "elena"
+   ]
+  },
+  "resolutor": {
+   "culpable": "diego",
+   "arma": "llave_inglesa",
+   "explicaciones": [
+    [
+     "diego",
+     "elena"
+    ],
+    [
+     "diego",
+     "hugo"
+    ]
+   ],
+   "segundos": 0.0076
+  }
+ },
+ {
+  "id": "universidad_dificil_s1003",
+  "fichero": "evaluacion/casos/llm/caso_universidad_dificil_s1003.pl",
+  "origen": "generado",
+  "escenario": "universidad",
+  "dificultad": "dificil",
+  "num_sospechosos": 6,
+  "num_testimonios": 12,
+  "arma_dada": false,
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Hugo.\nSOSPECHOSOS: Pablo, Tomás, Diego, Julia, Lucía y Víctor.\nARMAS: veneno, cuchillo y abrecartas.\n\nA LAS 21:00:\n- Hugo está en la cafetería.\n- Pablo está en la cafetería.\n- Tomás está en el laboratorio.\n- Diego está en el laboratorio.\n- Julia está en el despacho.\n- Lucía está en la biblioteca.\n- Víctor está en el pasillo.\n- El veneno está en el despacho.\n- El cuchillo está en el pasillo.\n- El abrecartas está en el aula magna.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Hugo en el laboratorio.\n- El forense sitúa la muerte entre las 22:00 y las 22:30.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Diego dice que a las 21:15 estaba en la cafetería con Pablo.\n- Tomás dice que a las 21:30 estaba en el laboratorio con Diego.\n- Pablo dice que a las 22:00 estaba en la cafetería con Hugo.\n- Lucía dice que a las 22:15 estaba en el pasillo y el cuchillo estaba allí.\n- Julia dice que a las 22:30 estaba en el pasillo con Lucía.\n- Julia dice que a las 22:30 estaba en el pasillo con Tomás.\n- Pablo dice que a las 22:30 estaba en el pasillo con Julia.\n- Tomás dice que a las 22:30 estaba en el pasillo con Pablo.\n- Víctor dice que a las 22:30 estaba en la biblioteca.\n- Lucía dice que a las 22:45 estaba en el pasillo con Diego.\n- Pablo dice que a las 22:45 estaba en el pasillo con Diego.\n- Julia dice que a las 23:00 estaba en la cafetería y el veneno estaba allí.",
+  "real": {
+   "culpable": "victor",
+   "arma": "abrecartas",
+   "mentirosos": [
+    "diego",
+    "victor"
+   ]
+  },
+  "resolutor": {
+   "culpable": "victor",
+   "arma": "abrecartas",
+   "explicaciones": [
+    [
+     "diego",
+     "victor"
+    ]
+   ],
+   "segundos": 0.0124
   }
  },
  {
@@ -1239,27 +1227,35 @@
   "escenario": "universidad",
   "dificultad": "dificil",
   "num_sospechosos": 5,
-  "num_testimonios": 9,
+  "num_testimonios": 10,
   "arma_dada": false,
-  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en el despacho.\n- Tomás está en el aula magna.\n- Carlos está en el pasillo.\n- Lucía está en el laboratorio.\n- Hugo está en el pasillo.\n- Irene está en el pasillo.\n- La cuerda está en el despacho.\n- El revólver está en el pasillo.\n- El candelabro está en el pasillo.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en la biblioteca.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:30 estaba en el laboratorio.\n- Lucía dice que a las 21:30 estaba en el laboratorio y no había nadie más.\n- Carlos dice que a las 21:45 estaba en el despacho y Irene no estaba allí.\n- Tomás dice que a las 21:45 estaba en el pasillo con Irene.\n- Tomás dice que a las 22:00 estaba en el pasillo con Lucía.\n- Irene dice que a las 22:15 estaba en el laboratorio.\n- Irene dice que a las 22:30 estaba en la cafetería.\n- Carlos dice que a las 23:00 estaba en el despacho y la cuerda estaba allí.\n- Tomás dice que a las 23:00 estaba en el pasillo y el revólver estaba allí.",
+  "texto": "MAPA: la universidad.\nSalas: pasillo, aula magna, biblioteca, despacho, laboratorio y cafetería.\nPuertas (de una sala se puede pasar a otra con puerta en un cuarto de hora): pasillo - aula magna; pasillo - biblioteca; pasillo - despacho; pasillo - laboratorio; pasillo - cafetería; biblioteca - despacho.\n\nVÍCTIMA: Víctor.\nSOSPECHOSOS: Tomás, Carlos, Lucía, Hugo y Irene.\nARMAS: cuerda, revólver y candelabro.\n\nA LAS 21:00:\n- Víctor está en el laboratorio.\n- Tomás está en el aula magna.\n- Carlos está en la cafetería.\n- Lucía está en el aula magna.\n- Hugo está en la cafetería.\n- Irene está en la cafetería.\n- La cuerda está en el aula magna.\n- El revólver está en el aula magna.\n- El candelabro está en la cafetería.\n\nPISTAS DE LA POLICÍA (son ciertas):\n- A las 23:00 aparece el cuerpo de Víctor en el pasillo.\n- El forense sitúa la muerte entre las 21:15 y las 21:45.\n- No se sabe con qué arma.\n\nTESTIMONIOS (en orden de hora):\n- Hugo dice que a las 21:30 estaba en el pasillo y Lucía no estaba allí.\n- Irene dice que a las 21:45 estaba en la cafetería y Lucía no estaba allí.\n- Lucía dice que a las 21:45 estaba en la cafetería con Carlos.\n- Tomás dice que a las 21:45 estaba en la biblioteca y Lucía no estaba allí.\n- Hugo dice que a las 22:00 estaba en el despacho y no había nadie más.\n- Carlos dice que a las 22:15 estaba en la cafetería y Tomás no estaba allí.\n- Hugo dice que a las 22:15 estaba en la biblioteca y el candelabro estaba allí.\n- Tomás dice que a las 22:15 estaba en la biblioteca y el candelabro estaba allí.\n- Tomás dice que a las 22:45 estaba en el despacho y la cuerda estaba allí.\n- Hugo dice que a las 23:00 estaba en el despacho y la cuerda estaba allí.",
   "real": {
-   "culpable": "hugo",
-   "arma": "candelabro",
+   "culpable": "lucia",
+   "arma": "revolver",
    "mentirosos": [
     "hugo",
-    "irene"
+    "lucia"
    ]
   },
   "resolutor": {
-   "culpable": "hugo",
-   "arma": "candelabro",
+   "culpable": "lucia",
+   "arma": "revolver",
    "explicaciones": [
     [
+     "carlos",
+     "lucia"
+    ],
+    [
      "hugo",
-     "irene"
+     "lucia"
+    ],
+    [
+     "irene",
+     "lucia"
     ]
    ],
-   "segundos": 0.0115
+   "segundos": 0.0414
   }
  }
 ]

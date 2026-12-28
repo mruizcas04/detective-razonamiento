@@ -57,7 +57,7 @@ def cargar_env(fichero=RAIZ / ".env"):
 class ClienteLLM:
     """Cliente de chat. Uso: ClienteLLM().chat([{"role": "user", "content": "..."}])"""
 
-    def __init__(self, proveedor=None, modelo=None, temperatura=0.0, reintentos=3):
+    def __init__(self, proveedor=None, modelo=None, temperatura=0.0, reintentos=3, espera=120):
         cargar_env()
         self.proveedor = proveedor or os.environ.get("LLM_PROVEEDOR", "groq")
         if self.proveedor not in PROVEEDORES:
@@ -74,6 +74,8 @@ class ClienteLLM:
                 raise ErrorLLM(f"falta la clave {conf['clave']} (en el .env o en el entorno)")
         self.temperatura = temperatura
         self.reintentos = reintentos
+        self.espera = espera     # segundos maximos por peticion
+        self.fin = None          # finish_reason de la ultima respuesta ("length": sin tokens)
         self.tokens = 0          # tokens gastados (para la evaluacion)
 
     def chat(self, mensajes, json_salida=True, **extra):
@@ -82,6 +84,7 @@ class ClienteLLM:
         extra: campos que se anaden tal cual a la peticion (por ejemplo
         max_completion_tokens), para la evaluacion.
         """
+        self.fin = None
         cuerpo = {"model": self.modelo, "messages": mensajes, "temperature": self.temperatura}
         if json_salida:
             cuerpo["response_format"] = {"type": "json_object"}
@@ -94,10 +97,11 @@ class ClienteLLM:
                                           headers=cabeceras)
         for intento in range(self.reintentos + 1):
             try:
-                with urllib.request.urlopen(peticion, timeout=120) as r:
+                with urllib.request.urlopen(peticion, timeout=self.espera) as r:
                     datos = json.load(r)
-                self.tokens += datos.get("usage", {}).get("total_tokens", 0)
-                return datos["choices"][0]["message"]["content"]
+                self.tokens += (datos.get("usage") or {}).get("total_tokens", 0)
+                self.fin = datos["choices"][0].get("finish_reason")
+                return datos["choices"][0]["message"].get("content")
             except urllib.error.HTTPError as e:
                 detalle = e.read().decode("utf-8", "replace")[:300]
                 # 429: limite de peticiones; 5xx: fallo del servidor -> esperar y reintentar
@@ -113,6 +117,9 @@ class ClienteLLM:
                     time.sleep(2 ** (intento + 1))
                     continue
                 raise ErrorLLM(f"sin conexion con {self.url}: {e.reason}") from None
+            except TimeoutError:
+                # La respuesta tarda mas de self.espera segundos (p. ej. razonando mucho)
+                raise ErrorLLM(f"sin respuesta en {self.espera:.0f} s (timeout)") from None
         raise ErrorLLM("no se ha podido completar la peticion")
 
     def __repr__(self):

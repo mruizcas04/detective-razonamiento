@@ -44,10 +44,16 @@ REGLAS DEL JUEGO
   (21:00, 21:15, ..., 23:00).
 - De un cuarto de hora al siguiente, cada persona puede hacer como mucho una acción: quedarse
   donde está, pasar a una sala que tenga puerta con la suya, coger un arma o matar.
-- Solo el culpable toca un arma. La coge en la sala donde está el arma (esa es su acción: a esa
-  hora y en el cuarto de hora siguiente sigue en esa sala), se la queda y mata con ella. Las
-  demás armas no se mueven en toda la noche, y el arma del crimen está en su sala hasta que el
-  culpable la coge.
+- El culpable coge el arma del crimen en la sala donde está el arma (esa es su acción: a esa
+  hora y en el cuarto de hora siguiente sigue en esa sala), se la queda y mata con ella. No
+  toca ninguna otra arma.
+- Un inocente puede mover como mucho UN arma: la coge en la sala donde estaba el arma al
+  empezar la noche (a esa hora y en el cuarto de hora siguiente sigue allí), la lleva consigo y
+  la deja más tarde en otra sala (dejarla también es su acción: a esa hora y en el cuarto de
+  hora siguiente sigue allí). Cada arma la mueve como mucho un inocente. Un inocente también
+  puede mover el arma del crimen, siempre antes de que la coja el culpable, que entonces la
+  coge donde la dejó. La víctima no toca ningún arma. Mientras alguien lleva un arma, no está
+  en el suelo de ninguna sala.
 - Matar también es la acción de un cuarto de hora: a la hora del crimen el culpable y la
   víctima están en la sala del crimen, y en el cuarto de hora siguiente el culpable sigue allí.
   Para matar tiene que llevar ya el arma. La víctima no se mueve después de morir.
@@ -183,6 +189,22 @@ def fichero_respuestas(args):
     return RESULTADOS / f"llm_{nombre}.jsonl"
 
 
+def intercalar(casos):
+    """Reparte los casos por dificultad y mapa (primero los dificiles), para que
+    una ejecucion cortada por la cuota quede equilibrada."""
+    orden = {"dificil": 0, "media": 1, "facil": 2}
+    grupos = {}
+    for c in casos:
+        grupos.setdefault((orden.get(c.get("dificultad"), 3), c.get("escenario")), []).append(c)
+    claves = sorted(grupos, key=lambda k: (k[0], str(k[1])))
+    res = []
+    while any(grupos[k] for k in claves):
+        for k in claves:
+            if grupos[k]:
+                res.append(grupos[k].pop(0))
+    return res
+
+
 def ejecutar(args):
     casos = json.loads(FICHERO_CASOS.read_text(encoding="utf-8"))
     salida = fichero_respuestas(args)
@@ -192,8 +214,10 @@ def ejecutar(args):
             r = json.loads(linea)
             if r.get("error") is None:
                 hechos.add(r["id"])
-    cliente = ClienteLLM("groq", args.modelo, reintentos=8)
+    cliente = ClienteLLM(args.proveedor, args.modelo, reintentos=8, espera=args.espera)
     pendientes = [c for c in casos if c["id"] not in hechos]
+    if args.intercalar:
+        pendientes = intercalar(pendientes)
     if args.limite:
         pendientes = pendientes[:args.limite]
     print(f"{etiqueta(args)}: {len(pendientes)} casos pendientes de {len(casos)}", flush=True)
@@ -203,7 +227,9 @@ def ejecutar(args):
         t0 = time.time()
         tokens0 = cliente.tokens
         error, texto, agotado = None, None, False
-        extra = {"max_completion_tokens": args.max_tokens}
+        # Groq usa max_completion_tokens; la API compatible de Gemini, max_tokens
+        clave_max = "max_completion_tokens" if args.proveedor == "groq" else "max_tokens"
+        extra = {clave_max: args.max_tokens}
         if args.esfuerzo:
             extra["reasoning_effort"] = args.esfuerzo
         try:
@@ -211,8 +237,12 @@ def ejecutar(args):
         except ErrorLLM as e:
             error = str(e)
             # Se ha quedado sin tokens razonando antes de responder: cuenta como fallo
-            if "max completion tokens reached" in error or "json_validate_failed" in error:
+            # (o tarda mas de --espera segundos: tambien cuenta como sin respuesta)
+            if ("max completion tokens reached" in error or "json_validate_failed" in error
+                    or "(timeout)" in error):
                 error, agotado = None, True
+        if cliente.fin == "length" and not error:
+            agotado = True
         resp = extraer_json(texto) if texto else None
         fila = {"id": c["id"], "modelo": etiqueta(args), "error": error, "respuesta": resp,
                 "agotado": agotado,
@@ -222,7 +252,8 @@ def ejecutar(args):
         if error:
             seguidos += 1
             print(f"  {c['id']}: ERROR {error[:150]}", flush=True)
-            if "limit" in error.lower() and ("day" in error.lower() or "rpd" in error.lower()):
+            bajo = error.lower()
+            if ("limit" in bajo and ("day" in bajo or "rpd" in bajo)) or "exceeded your current quota" in bajo:
                 print("  limite diario alcanzado: se para (volver a lanzar mas tarde)")
                 break
             if seguidos >= 5:
@@ -290,10 +321,15 @@ def tx_sin_tildes(s):
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="python -m evaluacion.llm_vs_resolutor")
     ap.add_argument("paso", choices=["preparar", "ejecutar", "resumen"])
+    ap.add_argument("--proveedor", default="groq", help="groq, gemini, openrouter u ollama")
     ap.add_argument("--modelo", default="openai/gpt-oss-120b")
-    ap.add_argument("--max-tokens", type=int, default=6000)
+    ap.add_argument("--max-tokens", type=int, default=32000,
+                    help="tokens de salida (razonamiento incluido); el plan gratis de Groq solo admite ~6000")
+    ap.add_argument("--espera", type=float, default=600, help="segundos maximos por peticion")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre peticiones")
     ap.add_argument("--limite", type=int, help="como mucho tantos casos (para probar)")
+    ap.add_argument("--intercalar", action="store_true",
+                    help="ordena los pendientes por dificultad y mapa, intercalados")
     ap.add_argument("--esfuerzo", choices=["low", "medium", "high"],
                     help="reasoning_effort de los modelos gpt-oss (por defecto, el del proveedor)")
     a = ap.parse_args(argv)

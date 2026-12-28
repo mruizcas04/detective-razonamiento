@@ -1,37 +1,27 @@
 
-##### evaluacion/casos/escala/caso_dificil_3s_2a_s1.pl
-  ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carmen con cuchillo (esperado carmen con cuchillo, 0.00 s)
-  ok     noche del resolutor pasa comprobar
-
-##### evaluacion/casos/escala/caso_dificil_3s_2a_s10.pl
-  ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
-  ok     noche del resolutor pasa comprobar
-
-##### evaluacion/casos/escala/caso_dificil_3s_2a_s2.pl
-  ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con llave_inglesa (esperado marta con llave_inglesa, 0.00 s)
-  ok     noche del resolutor pasa comprobar
-
 ##### evaluacion/casos/escala/caso_dificil_3s_2a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
+  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_2a_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con llave_inglesa (esperado luis con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_2a_s8.pl
@@ -39,14 +29,19 @@
   ok     resolutor: sofia con candelabro (esperado sofia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
-##### evaluacion/casos/escala/caso_dificil_3s_3a_s2.pl
+##### evaluacion/casos/escala/caso_dificil_3s_2a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con candelabro (esperado sofia con candelabro, 0.00 s)
+  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
-##### evaluacion/casos/escala/caso_dificil_3s_3a_s3.pl
+##### evaluacion/casos/escala/caso_dificil_3s_3a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_3a_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con candelabro (esperado hugo con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s4.pl
@@ -56,102 +51,117 @@
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con llave_inglesa (esperado marta con llave_inglesa, 0.00 s)
+  ok     resolutor: tomas con cuerda (esperado tomas con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con revolver (esperado marta con revolver, 0.00 s)
+  ok     resolutor: sofia con candelabro (esperado sofia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_3a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
-  ok     noche del resolutor pasa comprobar
-
-##### evaluacion/casos/escala/caso_dificil_3s_4a_s3.pl
-  ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.02 s)
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_4a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con veneno (esperado luis con veneno, 0.00 s)
+  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
-##### evaluacion/casos/escala/caso_dificil_3s_4a_s5.pl
+##### evaluacion/casos/escala/caso_dificil_3s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_4a_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_5a_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_5a_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuchillo (esperado diego con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
+  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.02 s)
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_5a_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/escala/caso_dificil_3s_5a_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_3s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
-  ok     noche del resolutor pasa comprobar
-
-##### evaluacion/casos/escala/caso_dificil_3s_5a_s9.pl
-  ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.02 s)
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuchillo (esperado luis con cuchillo, 0.00 s)
+  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     resolutor: marta con veneno (esperado marta con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.02 s)
+  ok     resolutor: julia con veneno (esperado julia con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.00 s)
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con cuchillo (esperado ana con cuchillo, 0.02 s)
+  ok     resolutor: tomas con cuerda (esperado tomas con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s8.pl
@@ -161,27 +171,27 @@
 
 ##### evaluacion/casos/escala/caso_dificil_4s_2a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con abrecartas (esperado irene con abrecartas, 0.02 s)
+  ok     resolutor: luis con veneno (esperado luis con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: diego con revolver (esperado diego con revolver, 0.00 s)
+  ok     resolutor: diego con revolver (esperado diego con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     resolutor: jorge con cuerda (esperado jorge con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s4.pl
@@ -191,42 +201,42 @@
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.00 s)
+  ok     resolutor: marta con llave_inglesa (esperado marta con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_3a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.02 s)
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con abrecartas (esperado victor con abrecartas, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
+  ok     resolutor: marta con revolver (esperado marta con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s3.pl
@@ -236,97 +246,97 @@
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.00 s)
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.02 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: tomas con cuerda (esperado tomas con cuerda, 0.00 s)
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.02 s)
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_4a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
+  ok     resolutor: irene con abrecartas (esperado irene con abrecartas, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.02 s)
+  ok     resolutor: lucia con abrecartas (esperado lucia con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.02 s)
+  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con veneno (esperado victor con veneno, 0.02 s)
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_4s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con veneno (esperado luis con veneno, 0.02 s)
+  ok     resolutor: luis con veneno (esperado luis con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con veneno (esperado elena con veneno, 0.00 s)
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.02 s)
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s3.pl
@@ -341,32 +351,32 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.02 s)
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_2a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con revolver (esperado marta con revolver, 0.00 s)
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con revolver (esperado luis con revolver, 0.00 s)
+  ok     resolutor: luis con revolver (esperado luis con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s10.pl
@@ -391,22 +401,22 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.02 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con llave_inglesa (esperado marta con llave_inglesa, 0.00 s)
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.02 s)
+  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_3a_s9.pl
@@ -426,27 +436,27 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuchillo (esperado hugo con cuchillo, 0.00 s)
+  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.02 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s7.pl
@@ -456,7 +466,7 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.02 s)
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_4a_s9.pl
@@ -466,32 +476,32 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.02 s)
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.02 s)
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con cuerda (esperado carlos con cuerda, 0.02 s)
+  ok     resolutor: hugo con abrecartas (esperado hugo con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: julia con veneno (esperado julia con veneno, 0.00 s)
+  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.05 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s6.pl
@@ -501,27 +511,27 @@
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.00 s)
+  ok     resolutor: tomas con abrecartas (esperado tomas con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
+  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_5s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.02 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con llave_inglesa (esperado luis con llave_inglesa, 0.00 s)
+  ok     resolutor: luis con llave_inglesa (esperado luis con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s2.pl
@@ -531,7 +541,7 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s4.pl
@@ -541,12 +551,12 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.02 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s7.pl
@@ -561,17 +571,17 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_2a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.00 s)
+  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con revolver (esperado luis con revolver, 0.02 s)
+  ok     resolutor: luis con revolver (esperado luis con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.02 s)
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s2.pl
@@ -581,7 +591,7 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.05 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s4.pl
@@ -591,7 +601,7 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.02 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s6.pl
@@ -601,12 +611,12 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.00 s)
+  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.08 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_3a_s9.pl
@@ -616,12 +626,12 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.02 s)
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.02 s)
+  ok     resolutor: lucia con abrecartas (esperado lucia con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s2.pl
@@ -631,7 +641,7 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.02 s)
+  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s4.pl
@@ -646,72 +656,72 @@
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.00 s)
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: tomas con cuerda (esperado tomas con cuerda, 0.02 s)
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_4a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.00 s)
+  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.02 s)
+  ok     resolutor: carmen con veneno (esperado carmen con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con cuchillo (esperado carlos con cuchillo, 0.02 s)
+  ok     resolutor: hugo con veneno (esperado hugo con veneno, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     resolutor: ana con llave_inglesa (esperado ana con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con llave_inglesa (esperado luis con llave_inglesa, 0.02 s)
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_dificil_6s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s1.pl
@@ -721,7 +731,7 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s2.pl
@@ -731,12 +741,12 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.00 s)
+  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     resolutor: julia con veneno (esperado julia con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s5.pl
@@ -746,17 +756,17 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     resolutor: marta con llave_inglesa (esperado marta con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.00 s)
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_2a_s9.pl
@@ -766,57 +776,57 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.00 s)
+  ok     resolutor: carmen con cuchillo (esperado carmen con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     resolutor: diego con candelabro (esperado diego con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con veneno (esperado luis con veneno, 0.00 s)
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.02 s)
+  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_3a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.00 s)
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s10.pl
@@ -831,72 +841,72 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.00 s)
+  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: julia con veneno (esperado julia con veneno, 0.02 s)
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: julia con revolver (esperado julia con revolver, 0.00 s)
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.00 s)
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con revolver (esperado marta con revolver, 0.00 s)
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.02 s)
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_4a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.00 s)
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con candelabro (esperado hugo con candelabro, 0.02 s)
+  ok     resolutor: hugo con veneno (esperado hugo con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.00 s)
+  ok     resolutor: marta con cuerda (esperado marta con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con llave_inglesa (esperado luis con llave_inglesa, 0.00 s)
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.02 s)
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     resolutor: victor con veneno (esperado victor con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s7.pl
@@ -906,12 +916,12 @@
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_3s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.02 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s1.pl
@@ -921,12 +931,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     resolutor: diego con candelabro (esperado diego con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s3.pl
@@ -941,27 +951,27 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_2a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.02 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s1.pl
@@ -971,7 +981,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s2.pl
@@ -981,7 +991,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.02 s)
+  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s4.pl
@@ -996,12 +1006,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s8.pl
@@ -1011,12 +1021,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_3a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s10.pl
@@ -1026,7 +1036,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s3.pl
@@ -1041,7 +1051,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s6.pl
@@ -1051,7 +1061,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s8.pl
@@ -1061,7 +1071,7 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_4a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s1.pl
@@ -1071,12 +1081,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con abrecartas (esperado lucia con abrecartas, 0.00 s)
+  ok     resolutor: lucia con abrecartas (esperado lucia con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.00 s)
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s3.pl
@@ -1091,12 +1101,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     resolutor: julia con revolver (esperado julia con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s7.pl
@@ -1106,12 +1116,12 @@
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuerda (esperado jorge con cuerda, 0.00 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_4s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
+  ok     resolutor: marta con revolver (esperado marta con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s1.pl
@@ -1121,7 +1131,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con veneno (esperado elena con veneno, 0.00 s)
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s2.pl
@@ -1141,12 +1151,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.00 s)
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s7.pl
@@ -1156,7 +1166,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_2a_s9.pl
@@ -1171,7 +1181,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con veneno (esperado elena con veneno, 0.00 s)
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s2.pl
@@ -1181,12 +1191,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s5.pl
@@ -1206,12 +1216,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     resolutor: sofia con candelabro (esperado sofia con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_3a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.00 s)
+  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s1.pl
@@ -1221,12 +1231,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s3.pl
@@ -1241,7 +1251,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     resolutor: jorge con candelabro (esperado jorge con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s6.pl
@@ -1251,12 +1261,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.02 s)
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_4a_s9.pl
@@ -1266,12 +1276,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.02 s)
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s2.pl
@@ -1281,7 +1291,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.02 s)
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s4.pl
@@ -1291,7 +1301,7 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
+  ok     resolutor: hugo con cuchillo (esperado hugo con cuchillo, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s6.pl
@@ -1306,12 +1316,12 @@
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_5s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: marta con veneno (esperado marta con veneno, 0.02 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s1.pl
@@ -1321,17 +1331,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s4.pl
@@ -1341,7 +1351,7 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con cuchillo (esperado carlos con cuchillo, 0.00 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s6.pl
@@ -1351,7 +1361,7 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.02 s)
+  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_2a_s8.pl
@@ -1371,17 +1381,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carmen con veneno (esperado carmen con veneno, 0.00 s)
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s4.pl
@@ -1401,12 +1411,12 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s7.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.02 s)
+  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_3a_s9.pl
@@ -1416,17 +1426,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: jorge con cuerda (esperado jorge con cuerda, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.02 s)
+  ok     resolutor: carmen con veneno (esperado carmen con veneno, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s2.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s3.pl
@@ -1436,17 +1446,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s6.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.00 s)
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s7.pl
@@ -1461,17 +1471,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_4a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.00 s)
+  ok     resolutor: carlos con abrecartas (esperado carlos con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s1.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.02 s)
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s10.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.00 s)
+  ok     resolutor: lucia con abrecartas (esperado lucia con abrecartas, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s2.pl
@@ -1481,17 +1491,17 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s3.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.02 s)
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s4.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.02 s)
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.03 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s5.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con cuchillo (esperado carlos con cuchillo, 0.00 s)
+  ok     resolutor: carlos con cuchillo (esperado carlos con cuchillo, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s6.pl
@@ -1506,12 +1516,12 @@
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s8.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.02 s)
+  ok     resolutor: marta con veneno (esperado marta con veneno, 0.02 s)
   ok     noche del resolutor pasa comprobar
 
 ##### evaluacion/casos/escala/caso_media_6s_5a_s9.pl
   ok     comprobar(solucion) sin ERROR
-  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.02 s)
+  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.00 s)
   ok     noche del resolutor pasa comprobar
 
-=== Resumen: 909 pruebas, 0 fallos ===
+=== Resumen: 915 pruebas, 0 fallos ===

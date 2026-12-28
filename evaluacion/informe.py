@@ -5,6 +5,7 @@ Uso: python -m evaluacion.informe     (escribe evaluacion/resultados/resumen.md)
 
 import csv
 import json
+import re
 import statistics as st
 import sys
 from pathlib import Path
@@ -181,18 +182,17 @@ def seccion_traduccion(out):
 
 
 def seccion_nivel2(out):
-    ruta = RES / "generacion_nivel2.csv"
-    if not ruta.exists():
+    """Comparacion con la version anterior (v3: solo el culpable toca armas), mismas semillas."""
+    ruta = RES / "v3" / "generacion.csv"
+    v4 = leer("generacion.csv")
+    if not ruta.exists() or not v4:
         return
-    v4 = list(csv.DictReader(ruta.open(encoding="utf-8")))
-    semillas = {f["semilla"] for f in v4}
-    v3 = [f for f in leer("generacion.csv") if f["semilla"] in semillas]
-    out += ["## 6. Nivel 2: los inocentes pueden mover un arma (rama armas-nivel2)", "",
-            f"Mismas semillas ({len(semillas)} por mapa y dificultad) con el resolutor y el generador "
-            "actuales (v3) y con los del nivel 2 (v4).", ""]
+    v3 = list(csv.DictReader(ruta.open(encoding="utf-8")))
+    out += ["## 6. Comparación con la versión anterior (v3: solo el culpable toca armas)", "",
+            "Mismas semillas y especificaciones; v3 en `resultados/v3/`.", ""]
     t = []
     for d in DIFS:
-        for nombre, fs in (("v3", v3), ("v4", v4)):
+        for nombre, fs in (("v3", v3), ("nivel 2", v4)):
             x = [f for f in fs if f["dificultad"] == d]
             ok = [f for f in x if f["valido"] == "True"]
             g = [num(f, "seg_generar") for f in ok]
@@ -203,6 +203,32 @@ def seccion_nivel2(out):
                       f"{media([num(f, 'nucleo_sosp_medio') for f in ok]):.2f}"])
     out += tabla(["Dificultad", "Versión", "Válidos", "Generar: media / máx (s)",
                   "Resolver: media / máx (s)", "Testimonios", "Núcleo sospechoso"], t) + [""]
+    seccion_movimientos(out)
+
+
+def seccion_movimientos(out):
+    """Cuántas armas mueven los inocentes en los casos generados y si se ve en los testimonios."""
+    carpeta = RES.parent / "casos" / "generacion"
+    if not carpeta.exists():
+        return
+    t = []
+    for d in DIFS:
+        n = movs = crimen = vistos = 0
+        for sol in sorted(carpeta.glob(f"solucion_*_{d}_s*.pl")):
+            txt = sol.read_text(encoding="utf-8")
+            caso = (carpeta / sol.name.replace("solucion_", "caso_")).read_text(encoding="utf-8")
+            drops = re.findall(r"happens\(drop\((\w+),(\w+),(\w+)\)", txt)
+            arma = re.search(r"happens\(kill\(\w+,\w+,(\w+),", txt).group(1)
+            inicio = dict(re.findall(r"initially\(arma_en\((\w+),(\w+)\)\)", caso))
+            vistas = re.findall(r"testimonio\(\w+,arma_en\((\w+),(\w+)\),\d+\)", caso)
+            n += 1
+            movs += len(drops)
+            crimen += any(a == arma for _, a, _ in drops)
+            vistos += any(inicio.get(a) != s for a, s in vistas)
+        t.append([NOMBRE[d], n, movs, crimen, vistos])
+    out += ["Armas que mueven los inocentes en los casos generados:", ""]
+    out += tabla(["Dificultad", "Casos", "Movimientos", "Casos con el arma del crimen movida",
+                  "Casos con un arma vista fuera de su sala"], t) + [""]
 
 
 def main():

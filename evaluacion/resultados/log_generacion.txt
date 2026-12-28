@@ -1,12 +1,12 @@
 mansion      facil    validos 50/50  generar 0.01 s  resolver 0.02 s
-mansion      media    validos 50/50  generar 0.18 s  resolver 0.05 s
-mansion      dificil  validos 50/50  generar 0.71 s  resolver 0.12 s
+mansion      media    validos 50/50  generar 0.20 s  resolver 0.08 s
+mansion      dificil  validos 50/50  generar 0.78 s  resolver 0.17 s
 tren         facil    validos 50/50  generar 0.01 s  resolver 0.02 s
-tren         media    validos 50/50  generar 0.14 s  resolver 0.05 s
-tren         dificil  validos 50/50  generar 0.52 s  resolver 0.10 s
+tren         media    validos 50/50  generar 0.15 s  resolver 0.07 s
+tren         dificil  validos 50/50  generar 0.47 s  resolver 0.15 s
 universidad  facil    validos 50/50  generar 0.01 s  resolver 0.02 s
-universidad  media    validos 50/50  generar 0.25 s  resolver 0.07 s
-universidad  dificil  validos 50/50  generar 0.90 s  resolver 0.13 s
+universidad  media    validos 50/50  generar 0.20 s  resolver 0.08 s
+universidad  dificil  validos 50/50  generar 0.73 s  resolver 0.17 s
 CSV: C:\Users\mruiz\modelos_razonamiento\evaluacion\resultados\generacion.csv
 Pruebas obligatorias: 1350 pruebas, 0 fallos
-Tiempo total: 170 s
+Tiempo total: 171 s
