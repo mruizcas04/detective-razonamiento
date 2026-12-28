@@ -206,11 +206,13 @@ intervalo_a_pista(T1, T2, hora_crimen(T1, T2)).
 %  3. La historia real
 % ---------------------------------------------------------------------
 % Primero se coloca cada arma en una sala (las del plan, fijas; las
-% demás al azar). Después se elige cuándo coge el culpable el arma (Tt)
-% y se reúnen las condiciones de todas las personas: las del crimen
-% (resolutor:condiciones_hipotesis/5), las posiciones fijas del plan y
-% las de realismo. Con eso cada persona tiene, en cada instante, las
-% salas permitidas, y se elige un recorrido al azar entre ellas
+% demás al azar). Después se elige cuándo coge el culpable el arma (Tt),
+% qué armas mueven los inocentes (elegir_movimientos/7) y se reúnen las
+% condiciones de todas las personas: las del crimen
+% (resolutor:condiciones_hipotesis/5), las de los movimientos de armas
+% (resolutor:condiciones_mov/2), las posiciones fijas del plan y las de
+% realismo. Con eso cada persona tiene, en cada instante, las salas
+% permitidas, y se elige un recorrido al azar entre ellas
 % (resolutor:recorrido/3, que nunca se queda atascado). Las personas no
 % dependen unas de otras: no hace falta búsqueda.
 inventar_historia(Plan, crimen(C, _, SalaC, ArmaC, Tc)) :-
@@ -224,21 +226,78 @@ inventar_historia(Plan, crimen(C, _, SalaC, ArmaC, Tc)) :-
     findall(en(P, T, S), member([P, S, T], Posiciones), Fijos),
     realismo(C, SalaC, Tc, Realismo),
     append(Fijos, Realismo, Base),
+    (   campo_opcional(movimientos, Plan, NMov) -> true ; NMov = 0 ),
     % Cuándo coge el arma: un instante al azar entre los posibles
     Tc1 is Tc - 1,
     numlist(0, Tc1, Ts0),
     random_permutation(Ts0, Ts),
     member(Tt, Ts),
-    resolutor:condiciones_hipotesis(C, ArmaC, Tc, Tt, CH),
-    append(CH, Base, Conds),
-    resolutor:hay_recorrido(C, Conds),
+    elegir_movimientos(NMov, C, ArmaC, Tt, Base, ST, Movs),
+    resolutor:condiciones_hipotesis(C, Tc, Tt, ST, CH),
+    append(CH, Base, CondsC),
+    resolutor:hay_recorrido(C, CondsC),
     !,
+    resolutor:condiciones_movs(Movs, CM),
+    append(CM, CondsC, Conds),
     p_quedarse(PQ),
     findall(P, user:persona(P), Ps),
     maplist(resolutor:recorrido_de(Conds, PQ), Ps, Recorridos),
     forall(member(P-[S0|_], Recorridos), assertz(user:initially(at(P, S0)))),
-    resolutor:eventos(Recorridos, C, ArmaC, Tc, Tt, Eventos),
+    resolutor:eventos(Recorridos, C, ArmaC, Tc, Tt, ST, Movs, Eventos),
     forall(member(E, Eventos), assertz(user:E)).
+
+% ----- Armas que mueven los inocentes (nivel 2) -----
+% elegir_movimientos(+N, +C, +ArmaC, +Tt, +Base, -ST, -Movs): hasta N
+% movimientos mov(P, X, S0, T1, S2, T2): el inocente P coge el arma X en
+% su sala inicial S0 en T1 y la deja en otra sala S2 en T2. Cada inocente
+% mueve como mucho un arma y cada arma se mueve como mucho una vez (lo
+% mismo que supone el resolutor). Las armas se prueban en orden al azar,
+% así que a veces se mueve el arma del crimen: entonces la deja antes de
+% que el culpable la coja (T2 < Tt) y ST, la sala donde el culpable la
+% coge, es S2. Si no, ST es la sala inicial del arma.
+elegir_movimientos(N, C, ArmaC, Tt, Base, ST, Movs) :-
+    findall(P, ( user:sospechoso(P), P \== C ), Inocentes0),
+    random_permutation(Inocentes0, Inocentes),
+    findall(X, user:arma(X), Armas0),
+    random_permutation(Armas0, Armas),
+    movimientos(Armas, N, Inocentes, ArmaC, Tt, Base, Movs),
+    (   memberchk(mov(_, ArmaC, _, _, S2, _), Movs)
+    ->  ST = S2
+    ;   resolutor:sala_arma(ArmaC, ST)
+    ).
+
+movimientos(_, 0, _, _, _, _, []) :- !.
+movimientos([], _, _, _, _, _, []) :- !.
+movimientos(_, _, [], _, _, _, []) :- !.
+movimientos([X|Xs], N, [P|Ps], ArmaC, Tt, Base, Movs) :-
+    (   movimiento(P, X, ArmaC, Tt, Base, Mov)
+    ->  Movs = [Mov|Movs1],
+        N1 is N - 1,
+        movimientos(Xs, N1, Ps, ArmaC, Tt, Base, Movs1)
+    ;   movimientos(Xs, N, [P|Ps], ArmaC, Tt, Base, Movs)
+    ).
+
+% movimiento(+P, +X, +ArmaC, +Tt, +Base, -Mov): un movimiento al azar que
+% P puede hacer (tiene recorrido con sus condiciones); hasta 20 intentos.
+% Dejarla en T2 exige T2 >= T1 + 2 (la lleva al menos un instante, y
+% cambia de sala) y T2 + 1 <= último instante.
+movimiento(P, X, ArmaC, Tt, Base, Mov) :-
+    resolutor:ultimo_instante(TMax),
+    (   X == ArmaC -> T2Max is Tt - 1 ; T2Max is TMax - 1 ),
+    T1Max is T2Max - 2,
+    T1Max >= 0,
+    resolutor:sala_arma(X, S0),
+    findall(S, ( user:sala(S), S \== S0 ), Otras),
+    between(1, 20, _),
+    random_between(0, T1Max, T1),
+    T2Min is T1 + 2,
+    random_between(T2Min, T2Max, T2),
+    random_member(S2, Otras),
+    Mov = mov(P, X, S0, T1, S2, T2),
+    resolutor:condiciones_mov(Mov, CM),
+    append(CM, Base, Conds),
+    resolutor:hay_recorrido(P, Conds),
+    !.
 
 % Realismo (solo para inventar la historia; el resolutor no lo conoce):
 % nadie más que el culpable y la víctima está en la sala del crimen

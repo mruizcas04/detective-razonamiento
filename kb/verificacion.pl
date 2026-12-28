@@ -113,13 +113,31 @@ comprobar_narrativa :-
     forall(( happens(E1, T), happens(E2, T), E1 @< E2,
              actor(E1, P), actor(E2, P) ),
            format("  ERROR: ~w hace dos cosas en el instante ~w~n", [P, T])),
-    % Regla del juego: solo el culpable toca un arma; coge una y se la queda
-    forall(( happens(take(P, A, _), _), \+ culpable(P) ),
-           format("  ERROR: ~w coge ~w y no es el culpable~n", [P, A])),
-    (   findall(A, happens(take(_, A, _), _), [_, _|_])
-    ->  format("  ERROR: se coge mas de un arma~n")
-    ;   true
-    ).
+    comprobar_armas.
+
+% Reglas del juego para las armas (nivel 2):
+%  - el culpable coge solo el arma con la que mata y se la queda;
+%  - un inocente puede mover como mucho un arma: la coge y la deja
+%    después en otra sala (antes de las 23:00);
+%  - cada arma la mueve como mucho un inocente; la víctima no toca armas.
+comprobar_armas :-
+    forall(( happens(take(P, A, _), _), culpable(P),
+             \+ happens(kill(P, _, A, _), _) ),
+           format("  ERROR: el culpable ~w coge ~w y no mata con ella~n", [P, A])),
+    forall(( happens(drop(P, A, _), _), culpable(P) ),
+           format("  ERROR: el culpable ~w deja ~w (se queda el arma)~n", [P, A])),
+    forall(( happens(take(P, A, _), _), victima(P) ),
+           format("  ERROR: la victima ~w coge ~w~n", [P, A])),
+    forall(( sospechoso(P), \+ culpable(P),
+             findall(A, happens(take(P, A, _), _), [_, _|_]) ),
+           format("  ERROR: ~w mueve mas de un arma~n", [P])),
+    forall(( happens(take(P, A, S1), T1), \+ culpable(P) ),
+           (   happens(drop(P, A, S2), T2), T2 > T1, S2 \== S1
+           ->  true
+           ;   format("  ERROR: ~w coge ~w y no la deja en otra sala~n", [P, A])
+           )),
+    forall(( arma(A), findall(P, ( happens(take(P, A, _), _), \+ culpable(P) ), [_, _|_]) ),
+           format("  ERROR: ~w la mueve mas de un inocente~n", [A])).
 
 comprobar_evento(E, T) :-
     hora(T, H),

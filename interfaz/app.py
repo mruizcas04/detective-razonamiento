@@ -235,10 +235,12 @@ def pagina_caso(ruta, info):
             st.markdown(
                 "- La noche va de las 21:00 a las 23:00, en pasos de 15 minutos.\n"
                 "- En cada paso, cada persona hace como mucho **una** cosa: pasar a una "
-                "sala **vecina**, coger un arma o matar.\n"
-                "- Solo el culpable toca un arma: la coge en la sala donde está, se la "
-                "lleva y mata con ella en la sala de la víctima. Las demás armas no se "
-                "mueven en toda la noche.\n"
+                "sala **vecina**, coger un arma, dejarla o matar.\n"
+                "- El culpable coge el arma del crimen en la sala donde está, se la "
+                "lleva y mata con ella en la sala de la víctima.\n"
+                "- Un inocente puede llevarse **un** arma de su sala y dejarla en otra "
+                "(también el arma del crimen, antes de que la coja el culpable). Cada "
+                "arma la mueve como mucho un inocente; la víctima no toca ninguna.\n"
                 "- Quien dice «estaba con X» o «no había nadie más» afirma también "
                 "que él estaba allí.\n"
                 "- Se busca la explicación con **menos mentirosos** (como mucho 2).")
