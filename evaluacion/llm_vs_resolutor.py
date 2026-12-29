@@ -205,6 +205,12 @@ def intercalar(casos):
     return res
 
 
+def semilla_valida(ident, n):
+    """Los casos de ejemplo siempre; los generados, solo las n primeras semillas."""
+    m = re.search(r"_s(\d+)$", ident)
+    return m is None or int(m.group(1)) < SEMILLAS[0] + n
+
+
 def ejecutar(args):
     casos = json.loads(FICHERO_CASOS.read_text(encoding="utf-8"))
     salida = fichero_respuestas(args)
@@ -216,6 +222,8 @@ def ejecutar(args):
                 hechos.add(r["id"])
     cliente = ClienteLLM(args.proveedor, args.modelo, reintentos=8, espera=args.espera)
     pendientes = [c for c in casos if c["id"] not in hechos]
+    if args.semillas:
+        pendientes = [c for c in pendientes if semilla_valida(c["id"], args.semillas)]
     if args.intercalar:
         pendientes = intercalar(pendientes)
     if args.limite:
@@ -328,6 +336,8 @@ def main(argv=None):
     ap.add_argument("--espera", type=float, default=600, help="segundos maximos por peticion")
     ap.add_argument("--pausa", type=float, default=5, help="segundos entre peticiones")
     ap.add_argument("--limite", type=int, help="como mucho tantos casos (para probar)")
+    ap.add_argument("--semillas", type=int,
+                    help="solo las N primeras semillas de los casos generados (y los de ejemplo)")
     ap.add_argument("--intercalar", action="store_true",
                     help="ordena los pendientes por dificultad y mapa, intercalados")
     ap.add_argument("--esfuerzo", choices=["low", "medium", "high"],
