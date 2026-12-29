@@ -170,10 +170,18 @@ Generar un caso difícil lleva, de media, menos de un segundo.
 
 ## Evaluación
 
-La evaluación completa está en la rama
-[`evaluacion`](https://github.com/mruizcas04/detective-razonamiento/tree/evaluacion/evaluacion), con
-los scripts, los datos y un [resumen de
-resultados](https://github.com/mruizcas04/detective-razonamiento/blob/evaluacion/evaluacion/resultados/resumen.md).
+La evaluación está en [`evaluacion/`](evaluacion/), con los scripts, los datos y un
+[resumen de resultados](evaluacion/resultados/resumen.md). Los resultados se pueden repetir así:
+
+```bash
+python -m evaluacion.sistema generacion --semillas 50            # generador y dificultad
+python -m evaluacion.sistema escala --semillas 10                # escalabilidad
+python -m evaluacion.llm_vs_resolutor preparar                   # resolutor frente a LLMs
+python -m evaluacion.llm_vs_resolutor ejecutar --modelo openai/gpt-oss-20b --semillas 3
+python -m generator.evaluar_traduccion                           # precisión de la traducción
+python -m evaluacion.informe                                     # escribe resultados/resumen.md
+```
+
 En resumen:
 
 - **Generador:** 450 casos generados (50 por mapa y dificultad). Todos tienen culpable y arma únicos
@@ -207,6 +215,7 @@ generator/              Validación de la especificación, línea de órdenes y 
   ejemplos/             Especificaciones de ejemplo
 interfaz/               Interfaz web en Streamlit (app, frases y plano animado)
 cases/                  9 casos de ejemplo, uno por mapa y dificultad, con sus soluciones
+evaluacion/             Scripts y resultados de la evaluación
 img/                    Capturas de la interfaz para este README
 .env.ejemplo            Plantilla para la clave del LLM
 ```
