@@ -37,3 +37,23 @@ openai/gpt-oss-120b (low): 45 casos pendientes de 45
   limite diario alcanzado: se para (volver a lanzar mas tarde)
 openai/gpt-oss-120b (low): 11 casos pendientes de 45
   universidad_facil_s1002      --  culpable no, arma si, mentirosos no  (2.4 s, 2448 tok)
+openai/gpt-oss-120b (low): 10 casos pendientes de 45
+  universidad_facil_s1003      --  culpable no, arma si, mentirosos no  (3.4 s, 2803 tok)
+  universidad_facil_s1004      --  culpable no, arma si, mentirosos si  (2.1 s, 2287 tok)
+  universidad_media_s1001      --  culpable no, arma no, mentirosos no  (2.7 s, 2701 tok)
+  universidad_media_s1002: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_XXXX` service tier `on_de
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-120b (low): 7 casos pendientes de 45
+  universidad_media_s1002      --  culpable si, arma no, mentirosos no  (0.6 s, 1330 tok)
+  universidad_media_s1003      --  culpable no, arma no, mentirosos no  (2.3 s, 2416 tok)
+  universidad_media_s1004      --  culpable no, arma no, mentirosos no  (2.1 s, 2378 tok)
+  universidad_dificil_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_XXXX` service tier `on_de
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-120b (low): 4 casos pendientes de 45
+  universidad_dificil_s1001    --  culpable si, arma no, mentirosos no  (3.7 s, 3274 tok)
+  universidad_dificil_s1002    --  culpable no, arma no, mentirosos no  (1.0 s, 1657 tok)
+  universidad_dificil_s1003    --  culpable no, arma no, mentirosos no  (1.2 s, 1782 tok)
+  universidad_dificil_s1004: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_XXXX` service tier `on_de
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-120b (low): 1 casos pendientes de 45
+  universidad_dificil_s1004    --  culpable si, arma no, mentirosos no  (3.1 s, 2986 tok)

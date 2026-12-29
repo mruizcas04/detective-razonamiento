@@ -66,17 +66,17 @@ Para cada caso, con la explicación más sencilla: tamaño del núcleo de descar
 | Quién resuelve | Casos | Culpable | Arma | Culpable y arma | Mentirosos | Todo | Sin respuesta | Tiempo (mediana) | Tokens (con respuesta) |
 |---|---|---|---|---|---|---|---|---|---|
 | Resolutor | 45 | 100 % | 100 % | 100 % | 100 % | 100 % | 0 | 0.007 s | – |
-| gemini-3.8-flash | 14 | 100 % | 100 % | 100 % | 93 % | 93 % | 0 | 71.7 s | 5930 |
-| openai/gpt-oss-120b (low) | 35 | 23 % | 54 % | 17 % | 11 % | 6 % | 0 | 8.6 s | 2279 |
-| openai/gpt-oss-20b (low) | 13 | 23 % | 77 % | 23 % | 38 % | 15 % | 0 | 4.1 s | 2642 |
+| gemini-3.8-flash | 15 | 100 % | 100 % | 100 % | 93 % | 93 % | 0 | 72.3 s | 6061 |
+| openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % | 0 | 5.7 s | 2297 |
+| openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % | 0 | 2.0 s | 2159 |
 
 Solo entre los casos en los que el modelo respondió:
 
 | Modelo | Con respuesta | Culpable | Arma | Culpable y arma | Mentirosos | Todo |
 |---|---|---|---|---|---|---|
-| gemini-3.8-flash | 14 | 100 % | 100 % | 100 % | 93 % | 93 % |
-| openai/gpt-oss-120b (low) | 35 | 23 % | 54 % | 17 % | 11 % | 6 % |
-| openai/gpt-oss-20b (low) | 13 | 23 % | 77 % | 23 % | 38 % | 15 % |
+| gemini-3.8-flash | 15 | 100 % | 100 % | 100 % | 93 % | 93 % |
+| openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % |
+| openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % |
 
 «Sin respuesta»: el modelo agota los tokens de salida razonando o devuelve un JSON no válido; cuenta como fallo. El tiempo es la mediana porque alguna petición incluye la espera al límite de peticiones de Groq.
 
@@ -84,17 +84,17 @@ Acierto de **culpable y arma** por dificultad (entre paréntesis, nº de casos):
 
 | Modelo | Fácil | Media | Difícil |
 |---|---|---|---|
-| gemini-3.8-flash | 100 % (7) | 100 % (4) | 100 % (3) |
-| openai/gpt-oss-120b (low) | 38 % (13) | 0 % (11) | 9 % (11) |
-| openai/gpt-oss-20b (low) | 29 % (7) | 33 % (3) | 0 % (3) |
+| gemini-3.8-flash | 100 % (7) | 100 % (4) | 100 % (4) |
+| openai/gpt-oss-120b (low) | 33 % (15) | 0 % (15) | 7 % (15) |
+| openai/gpt-oss-20b (low) | 60 % (15) | 13 % (15) | 7 % (15) |
 
 Acierto de **culpable y arma** por mapa (entre paréntesis, nº de casos):
 
 | Modelo | Mansión | Tren | Universidad |
 |---|---|---|---|
-| gemini-3.8-flash | 100 % (8) | 100 % (3) | 100 % (3) |
-| openai/gpt-oss-120b (low) | 27 % (15) | 13 % (15) | 0 % (5) |
-| openai/gpt-oss-20b (low) | 43 % (7) | 0 % (3) | 0 % (3) |
+| gemini-3.8-flash | 100 % (9) | 100 % (3) | 100 % (3) |
+| openai/gpt-oss-120b (low) | 27 % (15) | 13 % (15) | 0 % (15) |
+| openai/gpt-oss-20b (low) | 27 % (15) | 33 % (15) | 20 % (15) |
 
 ## 5. Traducción repetida
 

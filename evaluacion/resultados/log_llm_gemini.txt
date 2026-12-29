@@ -34,3 +34,39 @@ gemini-3.8-flash: 44 casos pendientes de 45
     "message": "You exceeded your current quota, please check your plan and billing details. For more infor
   5 errores seguidos: se para
 gemini-3.8-flash: 31 casos pendientes de 45
+  mansion_dificil_s1001: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 31 casos pendientes de 45
+  mansion_dificil_s1001: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 31 casos pendientes de 45
+  mansion_dificil_s1001        OK  culpable si, arma si, mentirosos si  (116.5 s, 7888 tok)
+  tren_dificil_s1001: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
