@@ -61,22 +61,22 @@ Para cada caso, con la explicación más sencilla: tamaño del núcleo de descar
 
 ## 4. Resolutor frente a LLMs
 
-45 casos: los 9 de ejemplo y 36 generados (4 por mapa y dificultad). Cada LLM recibe las reglas y el caso en texto y responde culpable, arma y mentirosos. «Mentirosos» es correcto si coincide con alguna de las explicaciones mínimas del resolutor.
+36 casos: los 9 de ejemplo y 27 generados (semillas 1001 a 1003; 4 casos por mapa y dificultad). Cada LLM recibe las reglas y el caso en texto y responde culpable, arma y mentirosos. «Mentirosos» es correcto si coincide con alguna de las explicaciones mínimas del resolutor.
 
 | Quién resuelve | Casos | Culpable | Arma | Culpable y arma | Mentirosos | Todo | Sin respuesta | Tiempo (mediana) | Tokens (con respuesta) |
 |---|---|---|---|---|---|---|---|---|---|
-| Resolutor | 45 | 100 % | 100 % | 100 % | 100 % | 100 % | 0 | 0.007 s | – |
-| gemini-3.8-flash | 26 | 92 % | 92 % | 92 % | 88 % | 88 % | 1 | 122.0 s | 6347 |
-| openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % | 0 | 5.7 s | 2297 |
-| openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % | 0 | 2.0 s | 2159 |
+| Resolutor | 36 | 100 % | 100 % | 100 % | 100 % | 100 % | 0 | 0.006 s | – |
+| gemini-3.8-flash | 36 | 89 % | 92 % | 89 % | 86 % | 86 % | 1 | 140.4 s | 6728 |
+| openai/gpt-oss-120b (low) | 36 | 22 % | 47 % | 11 % | 8 % | 3 % | 0 | 7.0 s | 2275 |
+| openai/gpt-oss-20b (low) | 36 | 28 % | 50 % | 25 % | 25 % | 8 % | 0 | 1.8 s | 2144 |
 
 Solo entre los casos en los que el modelo respondió:
 
 | Modelo | Con respuesta | Culpable | Arma | Culpable y arma | Mentirosos | Todo |
 |---|---|---|---|---|---|---|
-| gemini-3.8-flash | 25 | 96 % | 96 % | 96 % | 92 % | 92 % |
-| openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % |
-| openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % |
+| gemini-3.8-flash | 35 | 91 % | 94 % | 91 % | 89 % | 89 % |
+| openai/gpt-oss-120b (low) | 36 | 22 % | 47 % | 11 % | 8 % | 3 % |
+| openai/gpt-oss-20b (low) | 36 | 28 % | 50 % | 25 % | 25 % | 8 % |
 
 «Sin respuesta»: el modelo agota los tokens de salida razonando o devuelve un JSON no válido; cuenta como fallo. El tiempo es la mediana porque alguna petición incluye la espera al límite de peticiones de Groq.
 
@@ -84,17 +84,25 @@ Acierto de **culpable y arma** por dificultad (entre paréntesis, nº de casos):
 
 | Modelo | Fácil | Media | Difícil |
 |---|---|---|---|
-| gemini-3.8-flash | 89 % (9) | 86 % (7) | 100 % (10) |
-| openai/gpt-oss-120b (low) | 33 % (15) | 0 % (15) | 7 % (15) |
-| openai/gpt-oss-20b (low) | 60 % (15) | 13 % (15) | 7 % (15) |
+| gemini-3.8-flash | 92 % (12) | 83 % (12) | 92 % (12) |
+| openai/gpt-oss-120b (low) | 33 % (12) | 0 % (12) | 0 % (12) |
+| openai/gpt-oss-20b (low) | 58 % (12) | 17 % (12) | 0 % (12) |
 
 Acierto de **culpable y arma** por mapa (entre paréntesis, nº de casos):
 
 | Modelo | Mansión | Tren | Universidad |
 |---|---|---|---|
-| gemini-3.8-flash | 100 % (13) | 86 % (7) | 83 % (6) |
-| openai/gpt-oss-120b (low) | 27 % (15) | 13 % (15) | 0 % (15) |
-| openai/gpt-oss-20b (low) | 27 % (15) | 33 % (15) | 20 % (15) |
+| gemini-3.8-flash | 100 % (12) | 92 % (12) | 75 % (12) |
+| openai/gpt-oss-120b (low) | 25 % (12) | 8 % (12) | 0 % (12) |
+| openai/gpt-oss-20b (low) | 33 % (12) | 25 % (12) | 17 % (12) |
+
+Con todos los casos que tiene cada modelo (de 45):
+
+| Modelo | Casos | Culpable y arma | Mentirosos |
+|---|---|---|---|
+| gemini-3.8-flash | 37 | 89 % | 86 % |
+| openai/gpt-oss-120b (low) | 45 | 13 % | 11 % |
+| openai/gpt-oss-20b (low) | 45 | 27 % | 27 % |
 
 ## 5. Traducción repetida
 

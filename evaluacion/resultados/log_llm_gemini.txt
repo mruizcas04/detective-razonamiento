@@ -115,3 +115,15 @@ gemini-3.8-flash: 19 casos pendientes de 45
     "code": 429,
     "message": "You exceeded your current quota, please check your plan and billing details. For more infor
   limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 11 casos pendientes de 45
+  tren_dificil_s1003           OK  culpable si, arma si, mentirosos si  (240.2 s, 7098 tok)
+  universidad_dificil_s1003    --  culpable no, arma si, mentirosos no  (386.5 s, 31936 tok)
+  tren_media_s1002             OK  culpable si, arma si, mentirosos si  (162.1 s, 11772 tok)
+  universidad_media_s1001      --  culpable no, arma no, mentirosos no  (109.0 s, 6060 tok)
+  tren_facil_s1002             OK  culpable si, arma si, mentirosos si  (168.5 s, 2384 tok)
+  universidad_facil_s1002      OK  culpable si, arma si, mentirosos si  (30.4 s, 1748 tok)
+  tren_media_s1003             OK  culpable si, arma si, mentirosos si  (23.0 s, 3165 tok)
+  universidad_media_s1002      OK  culpable si, arma si, mentirosos si  (115.1 s, 4158 tok)
+  tren_facil_s1003             OK  culpable si, arma si, mentirosos si  (223.6 s, 3354 tok)
+  universidad_facil_s1003      OK  culpable si, arma si, mentirosos si  (209.6 s, 3834 tok)
+  universidad_media_s1003      OK  culpable si, arma si, mentirosos si  (47.1 s, 4053 tok)

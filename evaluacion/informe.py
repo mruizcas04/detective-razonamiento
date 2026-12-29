@@ -113,24 +113,38 @@ def seccion_escala(out):
         out += tabla(["Sospechosos", "2 armas", "3 armas", "4 armas", "5 armas"], filas) + [""]
 
 
+# Casos de la comparacion principal: los 9 de ejemplo y las 3 primeras semillas
+# de los generados (4 por mapa y dificultad). Gemini no tiene los 45 por su cuota.
+SEMILLAS_LLM = 3
+
+
+def en_comparacion(ident):
+    m = re.search(r"_s(\d+)$", ident)
+    return m is None or int(m.group(1)) <= 1000 + SEMILLAS_LLM
+
+
 def seccion_llm(out):
     ruta = RES / "llm_casos.json"
     if not ruta.exists():
         return
-    casos = {c["id"]: c for c in json.loads(ruta.read_text(encoding="utf-8"))}
-    filas = []
+    todos = {c["id"]: c for c in json.loads(ruta.read_text(encoding="utf-8"))}
+    casos = {i: c for i, c in todos.items() if en_comparacion(i)}
+    filas, completos = [], {}
     for f in sorted(RES.glob("llm_*.jsonl")):
         for linea in f.read_text(encoding="utf-8").splitlines():
             r = json.loads(linea)
             if r.get("error") is None:
-                filas.append({**r, **{k: casos[r["id"]][k] for k in ("escenario", "dificultad")}})
+                completos.setdefault(r["modelo"], []).append(r)
+                if r["id"] in casos:
+                    filas.append({**r, **{k: casos[r["id"]][k] for k in ("escenario", "dificultad")}})
     if not filas:
         return
     modelos = sorted({r["modelo"] for r in filas})
     n = len(casos)
     pct = lambda xs, k: f"{100 * sum(bool(x[k]) for x in xs) / len(xs):.0f} %" if xs else "–"
     out += ["## 4. Resolutor frente a LLMs", "",
-            f"{n} casos: los 9 de ejemplo y 36 generados (4 por mapa y dificultad). Cada LLM recibe "
+            f"{n} casos: los 9 de ejemplo y {n - 9} generados (semillas 1001 a {1000 + SEMILLAS_LLM}; "
+            "4 casos por mapa y dificultad). Cada LLM recibe "
             "las reglas y el caso en texto y responde culpable, arma y mentirosos. «Mentirosos» es "
             "correcto si coincide con alguna de las explicaciones mínimas del resolutor.", ""]
     seg_res = media([c["resolutor"]["segundos"] for c in casos.values()])
@@ -162,6 +176,11 @@ def seccion_llm(out):
             t.append([m] + [f"{pct([r for r in filas if r['modelo'] == m and r[clave] == v], 'par_ok')} "
                             f"({sum(1 for r in filas if r['modelo'] == m and r[clave] == v)})" for v in valores])
         out += tabla(["Modelo"] + [NOMBRE[v] for v in valores], t) + [""]
+    t = [[m, len(rs), pct(rs, "par_ok"), pct(rs, "mentirosos_ok")]
+         for m, rs in sorted(completos.items()) if len(rs) > len([r for r in rs if r["id"] in casos])]
+    if t:
+        out += [f"Con todos los casos que tiene cada modelo (de {len(todos)}):", ""]
+        out += tabla(["Modelo", "Casos", "Culpable y arma", "Mentirosos"], t) + [""]
 
 
 def seccion_traduccion(out):
