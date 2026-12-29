@@ -1,0 +1,35 @@
+media    3 sosp 2 armas: validos 10/10  generar 0.06 s  resolver 0.022 s
+media    3 sosp 3 armas: validos 10/10  generar 0.07 s  resolver 0.028 s
+media    3 sosp 4 armas: validos 10/10  generar 0.07 s  resolver 0.038 s
+media    3 sosp 5 armas: validos 10/10  generar 0.09 s  resolver 0.040 s
+media    4 sosp 2 armas: validos 10/10  generar 0.11 s  resolver 0.043 s
+media    4 sosp 3 armas: validos 10/10  generar 0.13 s  resolver 0.057 s
+media    4 sosp 4 armas: validos 10/10  generar 0.11 s  resolver 0.062 s
+media    4 sosp 5 armas: validos 10/10  generar 0.27 s  resolver 0.097 s
+media    5 sosp 2 armas: validos 10/10  generar 0.14 s  resolver 0.056 s
+media    5 sosp 3 armas: validos 10/10  generar 0.24 s  resolver 0.086 s
+media    5 sosp 4 armas: validos 10/10  generar 0.24 s  resolver 0.102 s
+media    5 sosp 5 armas: validos 10/10  generar 0.29 s  resolver 0.126 s
+media    6 sosp 2 armas: validos 10/10  generar 0.31 s  resolver 0.096 s
+media    6 sosp 3 armas: validos 10/10  generar 0.28 s  resolver 0.146 s
+media    6 sosp 4 armas: validos 10/10  generar 0.42 s  resolver 0.181 s
+media    6 sosp 5 armas: validos 10/10  generar 0.67 s  resolver 0.223 s
+dificil  3 sosp 2 armas: validos 7/10  generar 0.39 s  resolver 0.020 s
+dificil  3 sosp 3 armas: validos 8/10  generar 0.49 s  resolver 0.032 s
+dificil  3 sosp 4 armas: validos 3/10  generar 0.86 s  resolver 0.015 s
+dificil  3 sosp 5 armas: validos 7/10  generar 0.74 s  resolver 0.049 s
+dificil  4 sosp 2 armas: validos 10/10  generar 0.27 s  resolver 0.055 s
+dificil  4 sosp 3 armas: validos 10/10  generar 0.38 s  resolver 0.077 s
+dificil  4 sosp 4 armas: validos 10/10  generar 0.31 s  resolver 0.091 s
+dificil  4 sosp 5 armas: validos 10/10  generar 0.66 s  resolver 0.135 s
+dificil  5 sosp 2 armas: validos 10/10  generar 0.37 s  resolver 0.077 s
+dificil  5 sosp 3 armas: validos 10/10  generar 0.63 s  resolver 0.128 s
+dificil  5 sosp 4 armas: validos 10/10  generar 0.50 s  resolver 0.169 s
+dificil  5 sosp 5 armas: validos 10/10  generar 0.75 s  resolver 0.195 s
+dificil  6 sosp 2 armas: validos 10/10  generar 0.53 s  resolver 0.144 s
+dificil  6 sosp 3 armas: validos 10/10  generar 1.16 s  resolver 0.189 s
+dificil  6 sosp 4 armas: validos 10/10  generar 0.83 s  resolver 0.218 s
+dificil  6 sosp 5 armas: validos 10/10  generar 1.11 s  resolver 0.300 s
+CSV: C:\Users\mruiz\modelos_razonamiento\evaluacion\resultados\escala.csv
+Pruebas obligatorias: 915 pruebas, 0 fallos
+Tiempo total: 172 s

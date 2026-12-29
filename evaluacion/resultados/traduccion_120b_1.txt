@@ -1,0 +1,26 @@
+ok     1. Hazme un caso dificil en la mansion con 5 sospechosos. El arma es el veneno y Luis no puede ser el culpable.  (1 intento(s))
+ok     2. Un caso facil, por favor.  (1 intento(s))
+ok     3. Quiero un misterio con cuatro sospechosos: Ana, Pablo, Marta y Jorge. La victima es el marques.  (1 intento(s))
+FALLO  4. Que el asesino sea Pablo y que use el candelabro en la biblioteca.  (1 intento(s))
+        esperado: {'culpable': 'pablo', 'arma_crimen': 'candelabro', 'sala_crimen': 'biblioteca'}
+        obtenido: {'escenario': 'mansion', 'culpable': 'pablo', 'arma_crimen': 'candelabro', 'sala_crimen': 'biblioteca'}
+ok     5. El crimen ocurrio a las once menos cuarto en la cocina.  (1 intento(s))
+ok     6. El forense dice que murio entre las nueve y media y las diez.  (1 intento(s))
+ok     7. Hazme un caso complicado con tres armas: cuerda, revolver y cuchillo. El arma homicida es la cuerda.  (1 intento(s))
+ok     8. Sofia y Diego mienten.  (1 intento(s))
+ok     9. Al principio de la noche el cuchillo estaba en el comedor y el veneno en el salon.  (1 intento(s))
+ok    10. Ana estuvo en la biblioteca de nueve a diez y Luis estaba en el recibidor a las diez y cuarto.  (1 intento(s))
+ok    11. Un caso en un submarino con 10 sospechosos.  (1 intento(s))
+ok    12. Quiero un caso de dificultad media con 12 testimonios.  (1 intento(s))
+ok    13. Que ni Marta ni Jorge puedan ser culpables, y que haya 6 sospechosos.  (1 intento(s))
+ok    14. Caso sencillo: la victima es el coronel y lo mataron en la sala de estar a las nueve y cuarto.  (1 intento(s))
+ok    15. Que el crimen sea a medianoche.  (1 intento(s))
+ok    16. Un caso dificil en el tren en el que el cuerpo aparezca en el coche cama.  (1 intento(s))
+ok    17. Quiero un misterio en la universidad con cuatro sospechosos; la victima se llama Irene.  (1 intento(s))
+ok    18. Que el asesinato sea en el vagon restaurante a las diez.  (1 intento(s))
+
+Modelo: groq:openai/gpt-oss-120b
+Frases traducidas exactamente: 17/18 (94 %)
+Campos correctos: 34/35 (97 %)
+Intentos medios: 1.00 | sin especificacion valida: 0
+Tokens: 35017 | tiempo: 79 s

@@ -1,0 +1,2252 @@
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con cuerda (esperado carlos con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con abrecartas (esperado jorge con abrecartas, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.05 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con abrecartas (esperado julia con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con revolver (esperado ana con revolver, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con abrecartas (esperado carmen con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con cuerda (esperado carmen con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con candelabro (esperado tomas con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con cuchillo (esperado ana con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuchillo (esperado diego con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con abrecartas (esperado irene con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con candelabro (esperado tomas con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con revolver (esperado julia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con abrecartas (esperado victor con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con abrecartas (esperado luis con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_dificil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con veneno (esperado diego con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con candelabro (esperado hugo con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con abrecartas (esperado jorge con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con abrecartas (esperado julia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con revolver (esperado carmen con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con abrecartas (esperado luis con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con revolver (esperado ana con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuchillo (esperado diego con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_facil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con abrecartas (esperado irene con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con revolver (esperado julia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con revolver (esperado ana con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con veneno (esperado julia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con veneno (esperado hugo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con veneno (esperado julia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con veneno (esperado victor con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_mansion_media_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con candelabro (esperado lucia con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con cuerda (esperado carlos con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con abrecartas (esperado ana con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con abrecartas (esperado carmen con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con veneno (esperado marta con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con veneno (esperado hugo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con cuerda (esperado carmen con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuerda (esperado tomas con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con abrecartas (esperado luis con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con candelabro (esperado tomas con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.05 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con abrecartas (esperado tomas con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_dificil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con veneno (esperado diego con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con abrecartas (esperado julia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con revolver (esperado carmen con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con abrecartas (esperado luis con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuchillo (esperado diego con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_facil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con cuchillo (esperado hugo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con candelabro (esperado marta con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con revolver (esperado julia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con revolver (esperado ana con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con cuchillo (esperado carmen con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con abrecartas (esperado jorge con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con revolver (esperado irene con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con candelabro (esperado diego con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con abrecartas (esperado hugo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con veneno (esperado victor con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_tren_media_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con cuerda (esperado carlos con cuerda, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con abrecartas (esperado carmen con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con abrecartas (esperado julia con abrecartas, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con revolver (esperado luis con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con abrecartas (esperado carmen con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con llave_inglesa (esperado irene con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con revolver (esperado pablo con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con candelabro (esperado tomas con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con cuchillo (esperado luis con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con abrecartas (esperado irene con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con veneno (esperado lucia con veneno, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con revolver (esperado elena con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuerda (esperado pablo con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con veneno (esperado elena con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con cuchillo (esperado tomas con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con abrecartas (esperado jorge con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.03 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con candelabro (esperado julia con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_dificil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con veneno (esperado irene con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con revolver (esperado victor con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con llave_inglesa (esperado carlos con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuerda (esperado elena con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuerda (esperado sofia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con veneno (esperado diego con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con candelabro (esperado ana con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con llave_inglesa (esperado elena con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con candelabro (esperado hugo con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con candelabro (esperado carlos con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con abrecartas (esperado jorge con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuerda (esperado lucia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con abrecartas (esperado julia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con revolver (esperado carmen con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con abrecartas (esperado luis con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con revolver (esperado lucia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con abrecartas (esperado marta con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con llave_inglesa (esperado jorge con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con abrecartas (esperado pablo con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: marta con cuchillo (esperado marta con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuchillo (esperado diego con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuerda (esperado irene con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con abrecartas (esperado diego con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuerda (esperado victor con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_facil_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s1.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con llave_inglesa (esperado victor con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s10.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con llave_inglesa (esperado hugo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s11.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s12.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con cuchillo (esperado irene con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s13.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con candelabro (esperado victor con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s14.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con cuchillo (esperado jorge con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s15.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuchillo (esperado julia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s16.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con veneno (esperado sofia con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s17.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s18.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s19.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con cuerda (esperado diego con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s2.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con revolver (esperado julia con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s20.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con cuchillo (esperado sofia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s21.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s22.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con revolver (esperado ana con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s23.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con veneno (esperado ana con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s24.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con revolver (esperado hugo con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s25.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con veneno (esperado pablo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s26.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carlos con veneno (esperado carlos con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s27.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con llave_inglesa (esperado carmen con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s28.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s29.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con veneno (esperado jorge con veneno, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s3.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s30.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con veneno (esperado tomas con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s31.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con candelabro (esperado pablo con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s32.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con cuchillo (esperado pablo con cuchillo, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s33.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con cuerda (esperado hugo con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s34.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: carmen con veneno (esperado carmen con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s35.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con cuerda (esperado jorge con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s36.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s37.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con cuchillo (esperado lucia con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s38.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: hugo con veneno (esperado hugo con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s39.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: ana con cuerda (esperado ana con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s4.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: lucia con llave_inglesa (esperado lucia con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s40.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con llave_inglesa (esperado julia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s41.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con abrecartas (esperado sofia con abrecartas, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s42.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: jorge con revolver (esperado jorge con revolver, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s43.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: pablo con llave_inglesa (esperado pablo con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s44.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con candelabro (esperado elena con candelabro, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s45.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con cuchillo (esperado elena con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s46.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: irene con candelabro (esperado irene con candelabro, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s47.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: diego con llave_inglesa (esperado diego con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s48.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: julia con cuerda (esperado julia con cuerda, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s49.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con llave_inglesa (esperado sofia con llave_inglesa, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s5.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con cuchillo (esperado victor con cuchillo, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s50.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: tomas con llave_inglesa (esperado tomas con llave_inglesa, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s6.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: victor con veneno (esperado victor con veneno, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s7.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: luis con cuerda (esperado luis con cuerda, 0.00 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s8.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: sofia con revolver (esperado sofia con revolver, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+##### evaluacion/casos/generacion/caso_universidad_media_s9.pl
+  ok     comprobar(solucion) sin ERROR
+  ok     resolutor: elena con abrecartas (esperado elena con abrecartas, 0.02 s)
+  ok     noche del resolutor pasa comprobar
+
+=== Resumen: 1350 pruebas, 0 fallos ===

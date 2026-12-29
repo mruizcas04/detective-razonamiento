@@ -1,0 +1,73 @@
+openai/gpt-oss-20b (low): 45 casos pendientes de 45
+  01                           OK  culpable si, arma si, mentirosos si  (0.8 s, 1431 tok)
+  02                           OK  culpable si, arma si, mentirosos si  (2.4 s, 3022 tok)
+  03                           --  culpable no, arma si, mentirosos si  (4.1 s, 4786 tok)
+  04                           --  culpable no, arma si, mentirosos si  (2.2 s, 2791 tok)
+  05                           --  culpable no, arma no, mentirosos no  (20.1 s, 2482 tok)
+  06                           --  culpable no, arma si, mentirosos si  (26.1 s, 1850 tok)
+  07                           --  culpable no, arma si, mentirosos no  (2.8 s, 3055 tok)
+  08                           --  culpable no, arma no, mentirosos no  (4.1 s, 4428 tok)
+  09                           --  culpable no, arma no, mentirosos no  (30.0 s, 1555 tok)
+  mansion_facil_s1001          --  culpable no, arma si, mentirosos no  (1.8 s, 2536 tok)
+  mansion_facil_s1002          --  culpable si, arma si, mentirosos no  (241.2 s, 1444 tok)
+  mansion_facil_s1003          --  culpable no, arma si, mentirosos no  (89.5 s, 1886 tok)
+  mansion_facil_s1004          --  culpable no, arma si, mentirosos no  (243.1 s, 3085 tok)
+  mansion_media_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 32 casos pendientes de 45
+  mansion_media_s1001          --  culpable no, arma no, mentirosos si  (2.2 s, 2944 tok)
+  mansion_media_s1002: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 31 casos pendientes de 45
+  mansion_media_s1002          --  culpable si, arma si, mentirosos no  (2.5 s, 2739 tok)
+  mansion_media_s1003          --  culpable no, arma si, mentirosos no  (1.1 s, 1710 tok)
+  mansion_media_s1004          --  culpable no, arma no, mentirosos no  (1.3 s, 1834 tok)
+  mansion_dificil_s1001        --  culpable no, arma no, mentirosos no  (301.9 s, 2070 tok)
+  mansion_dificil_s1002: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 27 casos pendientes de 45
+  mansion_dificil_s1002        --  culpable no, arma no, mentirosos no  (1.0 s, 1785 tok)
+  mansion_dificil_s1003        --  culpable no, arma no, mentirosos no  (1.3 s, 2334 tok)
+  mansion_dificil_s1004        --  culpable no, arma no, mentirosos no  (2.0 s, 2734 tok)
+  tren_facil_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 24 casos pendientes de 45
+  tren_facil_s1001             --  culpable si, arma si, mentirosos no  (1.7 s, 2189 tok)
+  tren_facil_s1002             --  culpable si, arma si, mentirosos no  (1.5 s, 1894 tok)
+  tren_facil_s1003             --  culpable si, arma si, mentirosos no  (1.0 s, 1469 tok)
+  tren_facil_s1004             --  culpable si, arma si, mentirosos no  (329.2 s, 1927 tok)
+  tren_media_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 20 casos pendientes de 45
+  tren_media_s1001             --  culpable no, arma no, mentirosos si  (0.8 s, 1467 tok)
+  tren_media_s1002             --  culpable no, arma no, mentirosos no  (1.1 s, 1838 tok)
+  tren_media_s1003             --  culpable no, arma si, mentirosos no  (0.9 s, 1748 tok)
+  tren_media_s1004: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 17 casos pendientes de 45
+  tren_media_s1004             --  culpable no, arma no, mentirosos si  (1.2 s, 1882 tok)
+  tren_dificil_s1001           --  culpable no, arma no, mentirosos no  (1.8 s, 2403 tok)
+  tren_dificil_s1002           --  culpable no, arma no, mentirosos no  (90.2 s, 1696 tok)
+  tren_dificil_s1003           --  culpable no, arma no, mentirosos no  (377.3 s, 1332 tok)
+  tren_dificil_s1004           --  culpable si, arma si, mentirosos no  (240.7 s, 2164 tok)
+  universidad_facil_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 12 casos pendientes de 45
+  universidad_facil_s1001      --  culpable si, arma si, mentirosos no  (1.4 s, 2131 tok)
+  universidad_facil_s1002      OK  culpable si, arma si, mentirosos si  (0.8 s, 1420 tok)
+  universidad_facil_s1003      --  culpable no, arma si, mentirosos si  (1.4 s, 2199 tok)
+  universidad_facil_s1004      OK  culpable si, arma si, mentirosos si  (241.6 s, 1762 tok)
+  universidad_media_s1001: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 8 casos pendientes de 45
+  universidad_media_s1001      --  culpable no, arma no, mentirosos no  (0.9 s, 1726 tok)
+  universidad_media_s1002      --  culpable si, arma no, mentirosos no  (1.1 s, 1749 tok)
+  universidad_media_s1003      --  culpable no, arma no, mentirosos no  (1.0 s, 1666 tok)
+  universidad_media_s1004      --  culpable no, arma no, mentirosos no  (376.8 s, 1434 tok)
+  universidad_dificil_s1001    --  culpable no, arma no, mentirosos no  (409.4 s, 1759 tok)
+  universidad_dificil_s1002: ERROR HTTP 429: {"error":{"message":"Rate limit reached for model `openai/gpt-oss-20b` in organization `org_XXXX` service tier `on_dem
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+openai/gpt-oss-20b (low): 3 casos pendientes de 45
+  universidad_dificil_s1002    --  culpable no, arma no, mentirosos no  (1.4 s, 2069 tok)
+  universidad_dificil_s1003    --  culpable no, arma no, mentirosos no  (0.8 s, 1590 tok)
+  universidad_dificil_s1004    --  culpable no, arma si, mentirosos si  (2.5 s, 3135 tok)
