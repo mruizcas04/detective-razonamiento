@@ -26,7 +26,7 @@ encarga de la interfaz (Streamlit), de validar las especificaciones y de llamar 
 
 - [SWI-Prolog](https://www.swi-prolog.org/download/stable) 9 o posterior, con `swipl` en el PATH
   (lo hemos probado con la 11.1).
-- Python 3.10 o posterior (lo hemos probado con la 3.14).
+- Python 3.14.
 - Opcional, para el lenguaje natural: una clave gratuita de [Groq](https://console.groq.com/keys)
   (también sirven Gemini, OpenRouter u Ollama).
 
