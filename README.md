@@ -22,6 +22,12 @@ fiables de la policía y una serie de testimonios, algunos falsos. A partir de a
 Todo el razonamiento está en SWI-Prolog, sobre un modelo del mundo en Event Calculus. Python se
 encarga de la interfaz (Streamlit), de validar las especificaciones y de llamar al LLM.
 
+<p align="center">
+  <img src="img/caso.png" width="49%" alt="Pestaña El caso: el crimen y el plano de la mansión a las 21:00">
+  <img src="img/resolver.png" width="49%" alt="Pestaña Resolver: veredicto, explicaciones y por qué alguien miente">
+</p>
+<p align="center"><em>El caso 3 en la interfaz: el plano a las 21:00 y el veredicto del resolutor.</em></p>
+
 ## Requisitos
 
 - [SWI-Prolog](https://www.swi-prolog.org/download/stable) 9 o posterior, con `swipl` en el PATH
@@ -162,6 +168,29 @@ Las reglas de las armas son las siguientes:
 Resolver cualquier caso, incluidos los motivos y la reconstrucción, lleva menos de medio segundo.
 Generar un caso difícil lleva, de media, menos de un segundo.
 
+## Evaluación
+
+La evaluación completa está en la rama
+[`evaluacion`](https://github.com/mruizcas04/detective-razonamiento/tree/evaluacion/evaluacion), con
+los scripts, los datos y un [resumen de
+resultados](https://github.com/mruizcas04/detective-razonamiento/blob/evaluacion/evaluacion/resultados/resumen.md).
+En resumen:
+
+- **Generador:** 450 casos generados (50 por mapa y dificultad). Todos tienen culpable y arma únicos
+  y pasan las 3 pruebas (1350 pruebas, 0 fallos).
+- **Resolutor frente a LLMs**, en 36 casos (4 por mapa y dificultad). Porcentaje de casos
+  acertados (los gpt-oss, con esfuerzo de razonamiento bajo):
+
+  | Quién resuelve | Culpable y arma | Mentirosos | Tiempo (mediana) |
+  |---|---|---|---|
+  | Resolutor | 100 % | 100 % | 0,006 s |
+  | Gemini 3.8 Flash | 89 % | 86 % | 140 s |
+  | gpt-oss-20b | 25 % | 25 % | 1,8 s |
+  | gpt-oss-120b | 11 % | 8 % | 7,0 s |
+
+- **Traducción de lenguaje natural:** con gpt-oss-120b, entre el 94 % y el 100 % de las frases de
+  prueba se traducen exactamente a la especificación esperada.
+
 ## Estructura
 
 ```
@@ -178,5 +207,6 @@ generator/              Validación de la especificación, línea de órdenes y 
   ejemplos/             Especificaciones de ejemplo
 interfaz/               Interfaz web en Streamlit (app, frases y plano animado)
 cases/                  9 casos de ejemplo, uno por mapa y dificultad, con sus soluciones
+img/                    Capturas de la interfaz para este README
 .env.ejemplo            Plantilla para la clave del LLM
 ```
