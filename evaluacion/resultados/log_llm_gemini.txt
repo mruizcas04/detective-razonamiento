@@ -70,3 +70,48 @@ gemini-3.8-flash: 30 casos pendientes de 45
     "code": 429,
     "message": "You exceeded your current quota, please check your plan and billing details. For more infor
   limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 30 casos pendientes de 45
+  mansion_dificil_s1002        OK  culpable si, arma si, mentirosos si  (160.0 s, 4562 tok)
+  tren_dificil_s1001           OK  culpable si, arma si, mentirosos si  (182.1 s, 3262 tok)
+  universidad_dificil_s1001    OK  culpable si, arma si, mentirosos si  (296.8 s, 5028 tok)
+  mansion_media_s1002          OK  culpable si, arma si, mentirosos si  (247.4 s, 3468 tok)
+  tren_media_s1001             --  culpable no, arma no, mentirosos no  (88.3 s, 6405 tok)
+  universidad_media_s1001: ERROR HTTP 503: [{
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. P
+  tren_facil_s1001             OK  culpable si, arma si, mentirosos si  (395.5 s, 2934 tok)
+  universidad_facil_s1001      --  culpable no, arma no, mentirosos no  (600.1 s, 0 tok)
+  mansion_dificil_s1003        OK  culpable si, arma si, mentirosos si  (231.7 s, 22697 tok)
+  tren_dificil_s1002           OK  culpable si, arma si, mentirosos si  (43.6 s, 8049 tok)
+  universidad_dificil_s1002    OK  culpable si, arma si, mentirosos si  (335.5 s, 8244 tok)
+  mansion_media_s1003          OK  culpable si, arma si, mentirosos si  (188.2 s, 3114 tok)
+  tren_media_s1002: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)
+gemini-3.8-flash: 19 casos pendientes de 45
+  mansion_dificil_s1004: ERROR HTTP 429: [{
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more infor
+  limite diario alcanzado: se para (volver a lanzar mas tarde)

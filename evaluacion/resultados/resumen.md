@@ -66,7 +66,7 @@ Para cada caso, con la explicación más sencilla: tamaño del núcleo de descar
 | Quién resuelve | Casos | Culpable | Arma | Culpable y arma | Mentirosos | Todo | Sin respuesta | Tiempo (mediana) | Tokens (con respuesta) |
 |---|---|---|---|---|---|---|---|---|---|
 | Resolutor | 45 | 100 % | 100 % | 100 % | 100 % | 100 % | 0 | 0.007 s | – |
-| gemini-3.8-flash | 15 | 100 % | 100 % | 100 % | 93 % | 93 % | 0 | 72.3 s | 6061 |
+| gemini-3.8-flash | 26 | 92 % | 92 % | 92 % | 88 % | 88 % | 1 | 122.0 s | 6347 |
 | openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % | 0 | 5.7 s | 2297 |
 | openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % | 0 | 2.0 s | 2159 |
 
@@ -74,7 +74,7 @@ Solo entre los casos en los que el modelo respondió:
 
 | Modelo | Con respuesta | Culpable | Arma | Culpable y arma | Mentirosos | Todo |
 |---|---|---|---|---|---|---|
-| gemini-3.8-flash | 15 | 100 % | 100 % | 100 % | 93 % | 93 % |
+| gemini-3.8-flash | 25 | 96 % | 96 % | 96 % | 92 % | 92 % |
 | openai/gpt-oss-120b (low) | 45 | 24 % | 47 % | 13 % | 11 % | 4 % |
 | openai/gpt-oss-20b (low) | 45 | 29 % | 51 % | 27 % | 27 % | 9 % |
 
@@ -84,7 +84,7 @@ Acierto de **culpable y arma** por dificultad (entre paréntesis, nº de casos):
 
 | Modelo | Fácil | Media | Difícil |
 |---|---|---|---|
-| gemini-3.8-flash | 100 % (7) | 100 % (4) | 100 % (4) |
+| gemini-3.8-flash | 89 % (9) | 86 % (7) | 100 % (10) |
 | openai/gpt-oss-120b (low) | 33 % (15) | 0 % (15) | 7 % (15) |
 | openai/gpt-oss-20b (low) | 60 % (15) | 13 % (15) | 7 % (15) |
 
@@ -92,7 +92,7 @@ Acierto de **culpable y arma** por mapa (entre paréntesis, nº de casos):
 
 | Modelo | Mansión | Tren | Universidad |
 |---|---|---|---|
-| gemini-3.8-flash | 100 % (9) | 100 % (3) | 100 % (3) |
+| gemini-3.8-flash | 100 % (13) | 86 % (7) | 83 % (6) |
 | openai/gpt-oss-120b (low) | 27 % (15) | 13 % (15) | 0 % (15) |
 | openai/gpt-oss-20b (low) | 27 % (15) | 33 % (15) | 20 % (15) |
 
